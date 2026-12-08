@@ -4,6 +4,8 @@ This category is for completed workshops, bootcamps, hackathons, and student pro
 
 ## Completed programs
 
-No completed workshops or programs are currently recorded here.
+| Program | Issuer | Type | Date | Evidence |
+|---|---|---|---|---|
+| [2026 NASA Space Apps Challenge — Galactic Problem Solver](hackathons/nasa-space-apps-2026/README.md) | NASA Space Apps Challenge | Participation / achievement recognition | November 14–15, 2026 | [Certificate](hackathons/nasa-space-apps-2026/certificate/galactic-problem-solver.webp) |
 
-Official organizer links and evidence will be included with each future record.
+The certificate recognizes outstanding participation and efforts to address challenges we face on Earth and in space.
