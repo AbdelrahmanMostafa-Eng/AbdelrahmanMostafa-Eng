@@ -13,10 +13,11 @@ This directory is a record of completed credentials and structured learning. Eac
 | Workshops and programs | Workshops, bootcamps, student programs, and hackathons | [Workshops and programs](workshops-and-programs/README.md) |
 | Awards and achievements | Academic, technical, and competition recognition | [Awards and achievements](awards-and-achievements/README.md) |
 
-## Current achievement
+## Current achievements
 
 | Credential | Issuer | Type | Date | Status | Evidence |
 |---|---|---|---|---|---|
+| [Galactic Problem Solver — NASA Space Apps Challenge 2026](workshops-and-programs/hackathons/nasa-space-apps-2026/README.md) | NASA Space Apps Challenge | Participation / achievement recognition | November 14–15, 2026 | Certificate issued | [Certificate image](workshops-and-programs/hackathons/nasa-space-apps-2026/certificate/galactic-problem-solver.webp) |
 | [Certificate of Achievement — Fundamentals of Agents](professional-learning/artificial-intelligence/hugging-face-agents-course/README.md) | [Hugging Face](https://huggingface.co/) | Course Achievement | December 7, 2026 | Unit 1 completed | [Certificate image](professional-learning/artificial-intelligence/hugging-face-agents-course/certificates/fundamentals-of-agents-unit-1.png) |
 
-The certificate records completion of **Unit 1: Foundations of Agents** in the [Hugging Face Agents Course](https://huggingface.co/learn/agents-course). It does not represent completion of the full course or an industry certification.
+The NASA Space Apps certificate records participation and effort; it does not represent a global competition win, a professional certification, or an employment qualification. The Hugging Face certificate records completion of **Unit 1: Foundations of Agents** in the [Hugging Face Agents Course](https://huggingface.co/learn/agents-course), not completion of the full course or an industry certification.
