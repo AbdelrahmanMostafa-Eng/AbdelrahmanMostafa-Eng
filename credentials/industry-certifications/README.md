@@ -2,6 +2,10 @@
 
 This index is for completed, provider-issued certifications, typically earned through a proctored or scored exam. Course completion certificates and practical skill assessments are recorded in their own categories.
 
+## Cisco
+
+The Cisco Networking Academy course record is listed under professional learning because it documents course completion rather than an industry certification. See the [Cisco credentials overview](cisco/README.md) for its course record and future Cisco entries.
+
 ## Completed credentials
 
 No completed industry certifications are currently recorded here.
