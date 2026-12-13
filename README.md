@@ -43,14 +43,6 @@ I'm a Grade 11 student based in Saudi Arabia, studying in a Cognia-accredited Am
 
 ---
 
-## 📜 Credentials & Professional Development
-
-I’m organizing completed learning and credentials by type. Recent records include [Cisco Networking Academy’s Introduction to Cybersecurity course](credentials/professional-learning/cybersecurity/cisco/introduction-to-cybersecurity/README.md) and [Unit 1 of the Hugging Face Agents Course](credentials/professional-learning/artificial-intelligence/hugging-face-agents-course/README.md). [Browse the credentials index](credentials/README.md).
-
-*Documentation developed with [OpenAI Codex](https://openai.com/codex/).*
-
----
-
 ## 📈 Goals for 2026–2027
 
 - ✅ Maintain 4.0 GPA
