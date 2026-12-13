@@ -206,7 +206,7 @@ Main objectives:
 | AI competitions                | 🚧 Exploring                      |
 | Open-source contributions      | 🚧 Developing                     |
 
-The goal is not simply to accumulate event certificates. The focus is on producing **real technical work, demonstrable projects, teamwork, and measurable outcomes**.
+The focus is on producing **real technical work, demonstrable projects, teamwork, and measurable outcomes**.
 
 ---
 
@@ -406,7 +406,7 @@ It represents my progress in:
 * 🤝 Community involvement
 * 🇫🇮 Aalto University preparation
 
-The objective is to build **real technical ability and real projects**, not simply collect credentials.
+The objective is to build **real technical ability and real projects**.
 
 ---
 
