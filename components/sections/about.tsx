@@ -48,10 +48,10 @@ export function About() {
                 dynamics calculators, telemetry simulators and race-strategy tooling in Python.
               </p>
               <p className="mt-6 text-pretty">
-                Lately that has widened into TypeScript and Next.js work (a live website for a biology
-                academy), a Rust toolchain experiment, and a local-first memory store for AI agents. The
-                long-term plan is a Computer Engineering degree at Aalto University, a master&apos;s in the
-                Netherlands, and eventually engineering work at ASML.
+                Lately that has widened into FieldShift, a crop-planning tool built on NASA data, a scam
+                radar called LureRadar, and tools for AI coding agents. My goal is the BSc in Computer
+                Science and AI at the University of Gothenburg, followed by a master&apos;s in Computer
+                Science at Aalto University.
               </p>
               <p className="mt-6 text-pretty">
                 Shipping publicly since {since}. Everything on this page, including the project list and

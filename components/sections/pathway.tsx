@@ -19,7 +19,7 @@ export function Pathway() {
         <SectionHeading
           eyebrow="Pathway"
           title="Where this is going."
-          description="A deliberately long-term plan: Saudi Arabia to Aalto, Aalto to the Netherlands, then ASML. The dates are real deadlines I'm working toward."
+          description="Finish high school in Saudi Arabia, study computer science and AI in Gothenburg, then apply for a master's at Aalto. These are goals: I have not been admitted to either university."
         />
 
         <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">

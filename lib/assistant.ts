@@ -1,4 +1,4 @@
-import { achievements, goals, pathway, site, skills } from "./site"
+import { achievements, goals, site, skills } from "./site"
 import type { GitHubProfile, Project } from "./github"
 import { relativeTime } from "./github"
 
@@ -30,7 +30,7 @@ const intents: Intent[] = [
     id: "who",
     patterns: [/who (are|is)/i, /about (you|him|abdelrahman)/i, /tell me about/i, /introduce/i, /\bbio\b/i],
     answer: ({ profile }) => ({
-      text: `${site.fullName} is a Grade 11 student in ${profile?.location ?? site.location} and an ${site.role.toLowerCase()}. He builds software that simulates, analyzes and optimizes systems, a lot of it inspired by Formula SAE. His GitHub bio right now: "${profile?.bio ?? "Js don't be average."}"`,
+      text: `${site.fullName} is a Grade 12 student in ${profile?.location ?? site.location} and an ${site.role.toLowerCase()}. He builds software that simulates, analyzes and optimizes systems, a lot of it inspired by Formula SAE. His GitHub bio right now: "${profile?.bio ?? "Js don't be average."}"`,
       links: [{ label: "About section", href: "#about" }],
     }),
   },
@@ -62,7 +62,7 @@ const intents: Intent[] = [
       const top = projects.slice(0, 3)
       const names = top.map((p) => p.name).join(", ")
       return {
-        text: `He has ${profile?.public_repos ?? projects.length} public repositories. The most notable right now: ${names}. Highlights include an FSAE telemetry simulator, a vehicle dynamics calculator, and a local-first memory store for AI agents.`,
+        text: `He has ${profile?.public_repos ?? projects.length} public repositories. The most notable right now: ${names}. Highlights include FieldShift (crop planning with NASA data), LureRadar (a scam radar), and Diarist (encrypted memory for AI agents).`,
         links: [
           { label: "Projects", href: "#projects" },
           ...top.slice(0, 2).map((p) => ({ label: p.name, href: p.html_url })),
@@ -105,26 +105,26 @@ const intents: Intent[] = [
     }),
   },
   {
-    id: "education",
-    patterns: [/school|grade|student|gpa|sat|act|aist|scores?|academic|study|studies/i],
-    answer: () => ({
-      text: `Grade 11 in a ${site.school}, 4.0 GPA. SAT 1530 (790 Math, 740 EBRW, superscore). AIST Math 1: 36, Biology: 34. Selected participant in the NASA Space Apps Challenge 2026.`,
-      links: [{ label: "Achievements", href: "#about" }],
-    }),
-  },
-  {
     id: "plan",
-    patterns: [/plan|future|goal|aalto|university|master|netherlands|asml|pathway|roadmap|where/i],
+    patterns: [/plan|future|goal|gothenburg|sweden|aalto|finland|university|bachelor|master|pathway|roadmap|where/i],
     answer: () => {
       const done = goals.filter((g) => g.done).length
       return {
-        text: `${pathway[1].title} (${pathway[1].when}) for Computer Engineering, then a master's in the Netherlands and engineering work at ASML. Of the ${goals.length} goals for 2026–27, ${done} are already done.`,
+        text: `The goal is the BSc in Computer Science and AI at the University of Gothenburg, with an application planned for 2027. After that, the plan is to apply for the MSc in Computer Science at Aalto University. Neither is an admission yet. Of the ${goals.length} goals for 2026–27, ${done} are already done.`,
         links: [
           { label: "Pathway", href: "#pathway" },
-          { label: "Roadmap repo", href: `${site.githubUrl}/portfolio-roadmap` },
+          { label: "Roadmap", href: `${site.githubUrl}/AbdelrahmanMostafa-Eng/blob/main/ROADMAP.md` },
         ],
       }
     },
+  },
+  {
+    id: "education",
+    patterns: [/school|grade|student|gpa|sat|act|aist|scores?|academic|study|studies/i],
+    answer: () => ({
+      text: `Grade 12 in a ${site.school}, 4.0 GPA. SAT 1490 in one sitting (780 Math, 710 EBRW). AIST Math 1: 36, Biology: 34.`,
+      links: [{ label: "Achievements", href: "#about" }],
+    }),
   },
   {
     id: "achievements",
@@ -166,7 +166,7 @@ export function answer(question: string, ctx: Context): Answer {
     if (intent.patterns.some((p) => p.test(q))) return intent.answer(ctx)
   }
   return {
-    text: "I can answer questions about who Abdelrahman is, his projects, skills, academic results, the pathway to Aalto, and how to contact him. Try one of the suggestions below.",
+    text: "I can answer questions about who Abdelrahman is, his projects, skills, academic results, the plan for university, and how to contact him. Try one of the suggestions below.",
     links: [
       { label: "Projects", href: "#projects" },
       { label: "Contact", href: "#contact" },
