@@ -103,7 +103,7 @@ def main():
     draw(shares)
     alt = ", ".join(f"{name} {share}%" for name, share in shares)
     chips = "\n".join(
-        f'<kbd><img src="assets/icons/languages/{slug(name)}.svg" alt="" width="10">'
+        f'<kbd><img src="assets/icons/languages/{slug(name)}.svg" alt="" width="10" align="absmiddle">'
         f"&nbsp;{name}&nbsp;{share}%</kbd>"
         for name, share in shares
     )

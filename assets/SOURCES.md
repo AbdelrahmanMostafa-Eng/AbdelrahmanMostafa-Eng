@@ -7,7 +7,7 @@ All logos belong to their owners and are used only to identify them.
 | Logos | Source |
 | :--- | :--- |
 | University of Gothenburg | The university's seal, from an image supplied by the profile owner; cropped to the circle, with its white background kept inside |
-| Aalto University | Official logo served by [aalto.fi](https://www.aalto.fi/en), in its English black and white versions, unaltered |
+| Aalto University | Official logo served by [aalto.fi](https://www.aalto.fi/en), in its black and white versions. Only the A! symbol is used, without the name under it, so that it sits in the middle |
 | Claude, v0, OpenAI Codex, Cursor, Google Antigravity, Manus | [Lobe Icons](https://github.com/lobehub/lobe-icons) |
 | GitHub Copilot | [Octicons](https://github.com/primer/octicons), GitHub's own icon set (MIT License) |
 | Docker | [SVG Logos](https://github.com/gilbarbara/logos) |
@@ -19,6 +19,7 @@ Files ending in `-dark` are for GitHub's dark theme. Two of them are adjusted so
 ## Icons
 
 - **Technology and link icons** (`assets/icons/tech/`, `assets/icons/stack/`, `assets/icons/links/`): the logos above, most of them set on a matching tile. Labels are in [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License.
+- **Goals bar** (`assets/icons/ui/goals-bar.svg`): made for this profile. Update it by hand when a goal is done.
 - **Section icons** (`assets/icons/ui/`): [Octicons](https://github.com/primer/octicons), GitHub's own icon set (MIT License).
 - **Project icons** (`assets/icons/projects/`): the real icons of Pharaohs, Diarist, LureRadar and FieldShift, taken from their repositories. Projects without an icon use a plain Octicon.
 - **Language bar** (`assets/icons/languages/`): drawn by `.github/scripts/update-readme.py` from GitHub's language counts for the projects listed in that script.
