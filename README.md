@@ -115,17 +115,17 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <table>
 <!-- live:activity -->
 <tr>
-<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 702 contributions in the last year" width="1000"></picture></td>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 685 contributions in the last year" width="1000"></picture></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>702</strong><br><sub>contributions in the last year</sub></td>
-<td align="center" width="25%"><strong>53</strong><br><sub>active days</sub></td>
+<td align="center" width="25%"><strong>685</strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong>51</strong><br><sub>active days</sub></td>
 <td align="center" width="25%"><strong>15</strong><br><sub>days in the current streak</sub></td>
 <td align="center" width="25%"><strong>15</strong><br><sub>days in the longest streak</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>382</strong><br><sub>commits</sub></td>
-<td align="center" width="25%"><strong>111</strong><br><sub>pull requests opened</sub></td>
+<td align="center" width="25%"><strong>365</strong><br><sub>commits</sub></td>
+<td align="center" width="25%"><strong>112</strong><br><sub>pull requests opened</sub></td>
 <td align="center" width="25%"><strong>78</strong><br><sub>issues opened</sub></td>
 <td align="center" width="25%"><strong>20</strong><br><sub>pull request reviews</sub></td>
 </tr>
@@ -140,14 +140,13 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <tr>
 <td colspan="2">
 <!-- live:languages -->
-<img src="assets/icons/languages/bar.svg" alt="Python 73%, TypeScript 11%, JavaScript 6%, CSS 5%, Astro 4%, Other 1%" width="1000" height="10">
+<img src="assets/icons/languages/bar.svg" alt="Python 75%, TypeScript 12%, JavaScript 6%, CSS 5%, Astro 2%" width="1000" height="10">
 <br>
-<kbd><img src="assets/icons/languages/python.svg" alt="" width="10" align="absmiddle">&nbsp;Python&nbsp;73%</kbd>
-<kbd><img src="assets/icons/languages/typescript.svg" alt="" width="10" align="absmiddle">&nbsp;TypeScript&nbsp;11%</kbd>
+<kbd><img src="assets/icons/languages/python.svg" alt="" width="10" align="absmiddle">&nbsp;Python&nbsp;75%</kbd>
+<kbd><img src="assets/icons/languages/typescript.svg" alt="" width="10" align="absmiddle">&nbsp;TypeScript&nbsp;12%</kbd>
 <kbd><img src="assets/icons/languages/javascript.svg" alt="" width="10" align="absmiddle">&nbsp;JavaScript&nbsp;6%</kbd>
 <kbd><img src="assets/icons/languages/css.svg" alt="" width="10" align="absmiddle">&nbsp;CSS&nbsp;5%</kbd>
-<kbd><img src="assets/icons/languages/astro.svg" alt="" width="10" align="absmiddle">&nbsp;Astro&nbsp;4%</kbd>
-<kbd><img src="assets/icons/languages/other.svg" alt="" width="10" align="absmiddle">&nbsp;Other&nbsp;1%</kbd>
+<kbd><img src="assets/icons/languages/astro.svg" alt="" width="10" align="absmiddle">&nbsp;Astro&nbsp;2%</kbd>
 <!-- /live -->
 <br><sub>Share of code in the five projects above with public code, by GitHub's count. Updates automatically.</sub>
 </td>
