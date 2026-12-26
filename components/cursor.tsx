@@ -15,6 +15,10 @@ import { grainPaths, knot } from "@/lib/knot"
 // printed three times, each time blended with the page in another way (see
 // .cursor in globals.css): what is not quite light gets darker, then lime and
 // black change places, and what is left of blue goes.
+//
+// Around a box the grains belong to the box. When it moves they move with it, all
+// at once, and as long as it scrolls with the page so do the drawings, which the
+// browser does by itself. Only their way to another box takes time.
 const INKS = ["#404040", "#c9ff1f", "#ffff28"]
 
 const GRAINS = 150
@@ -28,8 +32,18 @@ const typing = "input, textarea"
 type Form =
   | { kind: "knot" }
   | { kind: "gyro"; radius: number }
-  | { kind: "field"; box: DOMRect }
-  | { kind: "current"; box: DOMRect; round: number }
+  | { kind: "field"; box: DOMRect; of: Element }
+  | { kind: "current"; box: DOMRect; of: Element; round: number }
+
+/** Whether an element scrolls with the page, or stays where it is on the screen. */
+function scrolls(element: Element | null) {
+  for (let e = element; e; e = e.parentElement) {
+    const { position, top } = getComputedStyle(e)
+    if (position === "fixed") return false
+    if (position === "sticky" && Math.abs(e.getBoundingClientRect().top - parseFloat(top)) < 1) return false
+  }
+  return true
+}
 
 /** The place `s` pixels along the edge of a rounded box, starting at the top left. */
 function edge(s: number, left: number, top: number, w: number, h: number, r: number): [number, number] {
@@ -82,6 +96,12 @@ export function Cursor() {
     let wide = 0
     let high = 0
     let roomy = 0
+    // What the grains surround, where it was in the picture before, and whether it scrolls with the page.
+    let held: Element | null = null
+    let was = { left: 0, top: 0, scroll: 0 }
+    let along = false
+    // The dialog they are in.
+    let host: Element | null = null
 
     const resize = () => {
       ratio = Math.min(devicePixelRatio, 2)
@@ -91,11 +111,14 @@ export function Cursor() {
 
     /** Prints the grains, which lie between these edges. */
     const print = (paths: ReturnType<typeof grainPaths>, edges: number[], time: number) => {
-      // To whole pixels of the screen, or everything would be blurred.
-      const left = Math.floor(Math.max(edges[0] - 3, 0) * ratio) / ratio
-      const top = Math.floor(Math.max(edges[1] - 3, 0) * ratio) / ratio
+      // Fastened to the page, the drawing can be scrolled before the next one is made, so it goes on a little
+      // outside the screen.
+      const spare = along ? 128 : 0
+      const down = along ? scrollY : 0
+      let left = Math.max(edges[0] - 3, 0)
+      let top = Math.max(edges[1] - 3, -spare) + down
       const w = Math.ceil(Math.max(Math.min(edges[2] + 4, innerWidth) - left, 1) / 64) * 64
-      const h = Math.ceil(Math.max(Math.min(edges[3] + 4, innerHeight) - top, 1) / 64) * 64
+      const h = Math.ceil(Math.max(Math.min(edges[3] + 4, innerHeight + spare) + down - top, 1) / 64) * 64
       if (w > wide - 192 && h > high - 192) roomy = time
       const fits = w <= wide && h <= high && time - roomy < 600
       if (!fits) {
@@ -104,6 +127,10 @@ export function Cursor() {
         high = grow ? Math.max(h, high) : h
         roomy = time
       }
+      // Not over the end of the page, which would make it longer, and to whole pixels of the screen, or everything
+      // would be blurred.
+      left = Math.floor(Math.min(left, innerWidth - wide) * ratio) / ratio
+      top = Math.floor((along ? Math.min(top, document.body.offsetHeight - 1 - high) : top) * ratio) / ratio
       layers.forEach(({ canvas, pen }, i) => {
         if (fits) {
           pen.setTransform(1, 0, 0, 1, 0, 0)
@@ -114,22 +141,23 @@ export function Cursor() {
           canvas.style.width = `${wide}px`
           canvas.style.height = `${high}px`
         }
+        canvas.style.position = along ? "absolute" : ""
         canvas.style.transform = `translate(${left}px, ${top}px)`
-        pen.setTransform(ratio, 0, 0, ratio, -left * ratio, -top * ratio)
+        pen.setTransform(ratio, 0, 0, ratio, -left * ratio, (down - top) * ratio)
         paths.fill(pen, INKS[i], strength)
       })
     }
 
     const form = (): Form => {
       const field = over?.closest(typing)
-      if (field) return { kind: "field", box: field.getBoundingClientRect() }
+      if (field) return { kind: "field", box: field.getBoundingClientRect(), of: field }
       const link = over?.closest(clickable)
       if (link) {
         // A row as wide as the page is circled at its plus sign.
         const target = link.matches("summary") ? (link.querySelector(".plus") ?? link) : link
         const box = target.getBoundingClientRect()
         if (box.width && box.width < innerWidth * 0.6 && box.height < innerHeight * 0.75) {
-          return { kind: "current", box, round: target === link ? round : box.width }
+          return { kind: "current", box, of: target, round: target === link ? round : box.width }
         }
         return { kind: "knot" }
       }
@@ -189,6 +217,28 @@ export function Cursor() {
       return [mouse.x + x * size * squeeze, mouse.y + y * size * squeeze, near]
     }
 
+    /** Carries the grains along with the box they surround, so that they never trail behind it. */
+    const carry = (shape: Form) => {
+      const now = "box" in shape ? shape : null
+      const box = now?.box
+      const scroll = scrollY
+      if (box && now.of === held) {
+        const x = box.left - was.left
+        const y = box.top - was.top
+        for (let k = 0; (x || y) && k < grains.length; k += 5) {
+          grains[k] += x
+          grains[k + 1] += y
+        }
+        // A panel that sticks scrolls with the page only at times.
+        const rolled = scroll - was.scroll
+        if (Math.abs(rolled) > 1) along = host === null && Math.abs(y + rolled) < Math.abs(y)
+      } else {
+        held = now?.of ?? null
+        along = host === null && !!held && scrolls(held)
+      }
+      if (box) was = { left: box.left, top: box.top, scroll }
+    }
+
     const loop = (time: number) => {
       const passed = Math.min(Math.max(time - last, 0), 34)
       last = time
@@ -199,7 +249,7 @@ export function Cursor() {
       clock += passed * pace
 
       const shape = form()
-      const held = shape.kind === "current" || shape.kind === "field"
+      carry(shape)
       const paths = grainPaths()
       const edges = [Infinity, Infinity, -Infinity, -Infinity]
       let going = 0
@@ -239,7 +289,6 @@ export function Cursor() {
     }
 
     // An open dialog lies above everything else on the page, so the sand has to be brought up there as well.
-    let host: Element | null = null
     const lift = (dialog: Element | null) => {
       if (dialog === host) return
       host = dialog
@@ -304,12 +353,16 @@ export function Cursor() {
     for (const [name, listener] of events) addEventListener(name, listener, { passive: true })
     addEventListener("scroll", wake, { passive: true })
     addEventListener("resize", resize)
+    // Whatever makes the page longer or shorter may move the box as well.
+    const page = new ResizeObserver(wake)
+    page.observe(document.body)
     root.addEventListener("pointerleave", leave)
     return () => {
       cancelAnimationFrame(frame)
       for (const [name, listener] of events) removeEventListener(name, listener)
       removeEventListener("scroll", wake)
       removeEventListener("resize", resize)
+      page.disconnect()
       root.removeEventListener("pointerleave", leave)
     }
   }, [])
