@@ -189,9 +189,11 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <td width="84%">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/claude-dark.svg"><img src="assets/icons/tech/claude.svg" alt="Claude" width="68"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/copilot-dark.svg"><img src="assets/icons/tech/copilot.svg" alt="GitHub Copilot" width="68"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/v0-dark.svg"><img src="assets/icons/tech/v0.svg" alt="v0" width="68"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/codex-dark.svg"><img src="assets/icons/tech/codex.svg" alt="OpenAI Codex" width="68"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/others-dark.svg"><img src="assets/icons/tech/others.svg" alt="And others" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/cursor-dark.svg"><img src="assets/icons/tech/cursor.svg" alt="Cursor" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/antigravity-dark.svg"><img src="assets/icons/tech/antigravity.svg" alt="Google Antigravity" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/manus-dark.svg"><img src="assets/icons/tech/manus.svg" alt="Manus" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/v0-dark.svg"><img src="assets/icons/tech/v0.svg" alt="v0" width="68"></picture>
 </td>
 </tr>
 </table>
