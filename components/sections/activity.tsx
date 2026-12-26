@@ -4,7 +4,7 @@ import { useMemo, useState, type PointerEvent } from "react"
 import { day, useLive, type Calendar } from "@/lib/live"
 import { site } from "@/lib/site"
 import { Ago, Fact, titleOf } from "../live"
-import { Label } from "../ui"
+import { Label, vars } from "../ui"
 
 const STEP = 15
 const SIZE = 12
@@ -66,9 +66,11 @@ function Heatmap({ calendar, weeks }: { calendar: Calendar; weeks?: number }) {
             {month.name}
           </text>
         ))}
-        {paths.map((path, level) => (
-          <path key={level} data-l={level} d={path} />
-        ))}
+        <g className="days">
+          {paths.map((path, level) => (
+            <path key={level} data-l={level} d={path} />
+          ))}
+        </g>
         {spot !== null && <rect x={x - 0.75} y={y - 0.75} width={SIZE + 1.5} height={SIZE + 1.5} />}
       </svg>
       {spot !== null && (
@@ -85,6 +87,23 @@ function Heatmap({ calendar, weeks }: { calendar: Calendar; weeks?: number }) {
       )}
     </div>
   )
+}
+
+/** The busiest day and month, worked out from the same numbers as the squares. */
+function records({ from, counts }: Calendar) {
+  const start = Date.parse(from)
+  const best = counts.indexOf(Math.max(...counts))
+  const months = new Map<string, number>()
+  counts.forEach((count, i) => {
+    const date = new Date(start + i * DAY)
+    const name = `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`
+    months.set(name, (months.get(name) ?? 0) + count)
+  })
+  const [month, inMonth] = [...months].reduce((a, b) => (b[1] > a[1] ? b : a))
+  return [
+    { name: "Busiest day", when: day(new Date(start + best * DAY).toISOString()), count: counts[best] },
+    { name: "Busiest month", when: month, count: inMonth },
+  ]
 }
 
 export function Activity() {
@@ -148,6 +167,16 @@ export function Activity() {
             </div>
           ))}
         </dl>
+        <dl className="records mono">
+          {records(calendar).map((record) => (
+            <div key={record.name}>
+              <dt className="mut">{record.name}</dt>
+              <dd>
+                {record.when}, <span className="acc">{record.count}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div className="g4 fold trio gap">
@@ -170,7 +199,7 @@ export function Activity() {
             {pushes.map((repo) => (
               <li key={repo.name}>
                 <a className="link" href={repo.url} target="_blank" rel="noreferrer">
-                  {repo.name}
+                  {titleOf(repo.name)}
                 </a>
                 <span className="mut">
                   <Ago iso={repo.pushedAt} />
@@ -182,15 +211,15 @@ export function Activity() {
         <div data-r>
           <h3 className="h3">Languages</h3>
           <div className="langs para" aria-hidden="true">
-            {live.languages.map((language) => (
-              <span key={language.name} style={{ flexGrow: language.share, background: language.colour }} />
+            {live.languages.map((language, i) => (
+              <span key={language.name} className="shade" style={{ flexGrow: language.share, ...vars({ "--i": i }) }} />
             ))}
           </div>
           <ul className="rows mono para">
-            {live.languages.map((language) => (
+            {live.languages.map((language, i) => (
               <li key={language.name}>
                 <span className="key">
-                  <i style={{ background: language.colour }} />
+                  <i className="shade" style={vars({ "--i": i })} />
                   {language.name}
                 </span>
                 <span className="mut">{language.share}%</span>

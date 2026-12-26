@@ -25,7 +25,7 @@
   --ink: #070806;
   --bone: #f2f1e6;
   --lime: #c9ff1f;
-  --flame: #ff4a1c;
+  --pad: clamp(5rem, 9.5vw, 10rem);
   --gut: clamp(1rem, 2.7vw, 2.5rem);
   --head: 4rem;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -34,7 +34,7 @@
   interpolate-size: allow-keywords;
 }
 
-/* Every section picks a tone. Lime speaks on dark, orange on light. */
+/* Every section picks a tone. The one accent is lime, in a deep step where the page is light. */
 .ink {
   --bg: var(--ink);
   --bg2: #12140f;
@@ -52,23 +52,24 @@
   --fg: #0b0c09;
   --mut: #5c5d53;
   --line: rgb(11 12 9 / 0.14);
-  --acc: #f0410f;
-  --acc-t: #b5310a;
-  --on-acc: #0b0c09;
+  --acc: #587c00;
+  --acc-t: #456200;
+  --on-acc: #fbfff0;
 }
 
-.flame {
-  --bg: var(--flame);
-  --bg2: #ff6a42;
+.loud {
+  --bg: var(--lime);
+  --bg2: #d9ff63;
   --fg: #0b0c09;
-  --mut: #3b1206;
+  --mut: #35420a;
   --line: rgb(11 12 9 / 0.28);
-  --acc: #fff8ec;
+  --acc: #0b0c09;
   --acc-t: #0b0c09;
-  --on-acc: #0b0c09;
+  --on-acc: #f4f3e8;
 }
 
-.dark .bone {
+/* Dark is the standard, light is a choice. */
+html:not(.light) .bone {
   --bg: #0d0f0b;
   --bg2: #171a13;
   --fg: #f4f3e8;
@@ -79,17 +80,9 @@
   --on-acc: var(--ink);
 }
 
-.dark .flame {
-  --bg: var(--lime);
-  --bg2: #d9ff63;
-  --mut: #35420a;
-  --acc: #0b0c09;
-  --on-acc: #f4f3e8;
-}
-
 .ink,
 .bone,
-.flame {
+.loud {
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -111,11 +104,20 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--ink);
+  color-scheme: dark;
+}
+
+html.light {
   color-scheme: light;
 }
 
-html.dark {
-  color-scheme: dark;
+/* The line under the header shows how far down the page is, so no bar is needed. */
+* {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -231,7 +233,7 @@ svg {
 
 .mono {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: clamp(0.75rem, 0.48rem + 0.32vw, 0.875rem);
   line-height: 1.45;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -290,11 +292,7 @@ svg {
 
 .sec {
   position: relative;
-  padding: clamp(5rem, 9.5vw, 10rem) var(--gut);
-}
-
-.sec.tight {
-  padding-top: 0;
+  padding: var(--pad) var(--gut);
 }
 
 /* The four column lines that run through the whole page. */
@@ -305,6 +303,47 @@ svg {
   background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%;
   border-right: 1px solid var(--line);
   pointer-events: none;
+}
+
+/* They pass behind the content, so none of them runs through a word, a logo or a field. */
+.sec.lines
+  :is(
+    .h1,
+    .h2,
+    .h3,
+    .lead,
+    .label,
+    p,
+    .quote,
+    .actions,
+    .board,
+    .groups,
+    .card,
+    .scores,
+    .acc-list,
+    .steps,
+    .todo,
+    .rows,
+    .social,
+    .form
+  ),
+.foot.lines :is(p, nav, .daily) {
+  background-color: var(--bg);
+}
+
+/* What lies on one of those boxes needs no background of its own. */
+.sec.lines :is(.board, .groups, .card, .acc-list, .steps, .form) :is(.h2, .h3, .lead, .label, p, .rows, .actions) {
+  background: none;
+}
+
+.sec.lines :is(.h1, .h2, h3.h3) {
+  width: fit-content;
+}
+
+/* The points of the opening object already fill this one, so the lines only start it. */
+.hero.lines::before {
+  -webkit-mask: linear-gradient(#000 var(--head), transparent calc(var(--head) + 5rem));
+  mask: linear-gradient(#000 var(--head), transparent calc(var(--head) + 5rem));
 }
 
 .sec > *,
@@ -357,12 +396,12 @@ svg {
   container-type: inline-size;
 }
 
-.when-dark,
-.dark .when-light {
+.when-light,
+.light .when-dark {
   display: none;
 }
 
-.dark .when-dark {
+.light .when-light {
   display: block;
 }
 
@@ -747,6 +786,8 @@ svg {
 
 .hero h1 {
   grid-column: 1 / 4;
+  /* The first line, down to the comma, fits into three columns. */
+  font-size: clamp(2.65rem, 5.9vw, 7rem);
 }
 
 .hero h1 b {
@@ -801,10 +842,13 @@ svg {
 .object {
   position: absolute !important;
   z-index: 0;
-  right: 8%;
-  bottom: 0;
-  width: min(57vw, 90vh);
+  right: 22%;
+  bottom: 3%;
+  width: min(44vw, 78vh);
   aspect-ratio: 1;
+  /* It sinks behind the name instead of ending there. */
+  -webkit-mask: linear-gradient(#000 66%, transparent 88%);
+  mask: linear-gradient(#000 66%, transparent 88%);
   opacity: 0;
   transition: opacity 1.4s;
   touch-action: pan-y;
@@ -824,13 +868,40 @@ svg {
   z-index: 1;
 }
 
-.shape {
-  position: absolute;
-  right: calc(var(--gut) - 8vw);
-  bottom: 21%;
-  display: flex;
-  gap: 0.6rem;
-  white-space: nowrap;
+/* The names of the four shapes, in the last column, just above the big name. */
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: space-between;
+  align-self: flex-end;
+  width: 25%;
+  margin-top: auto;
+  padding-top: 1rem;
+  background: var(--bg);
+}
+
+.shapes button {
+  text-align: left;
+}
+
+.shapes button {
+  min-height: 2rem;
+  text-transform: inherit;
+  color: var(--mut);
+  transition: color 0.25s;
+}
+
+.shapes button i {
+  font-style: normal;
+}
+
+.shapes button:hover,
+.shapes button[aria-pressed="true"] {
+  color: var(--fg);
+}
+
+.shapes button[aria-pressed="true"] i {
+  color: var(--acc);
 }
 
 .card {
@@ -847,7 +918,7 @@ svg {
 }
 
 .intro-row .lead {
-  max-width: 34rem;
+  max-width: min(34rem, 34vw);
 }
 
 .start {
@@ -866,8 +937,7 @@ svg {
 }
 
 .hero .name {
-  margin-top: auto;
-  padding: clamp(2rem, 4vh, 3.5rem) 0 clamp(1rem, 2vh, 1.5rem);
+  padding: clamp(0.75rem, 1.8vh, 1.25rem) 0 clamp(1rem, 2vh, 1.5rem);
 }
 
 .card header {
@@ -908,10 +978,14 @@ svg {
   font-size: calc(100cqw / var(--w));
   font-weight: 800;
   line-height: 0.72;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
+  /* The letters are taller than their line, and must not cover what is above. */
+  pointer-events: none;
+  /* Takes back the space in front of the first letter, so its edge meets the margin. */
+  margin-left: calc(var(--lead, 0) * -1em);
 }
 
 .fade {
@@ -983,7 +1057,6 @@ svg {
 
 .photo {
   width: 100%;
-  max-width: 17rem;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -1044,12 +1117,12 @@ svg {
   display: flex;
   flex-direction: column;
   padding: calc(var(--head) + 2rem) var(--gut) 2rem;
-  background: linear-gradient(115deg, #070806 30%, #23261c);
+  background: linear-gradient(115deg, #070806 30%, #1c2212);
   border-top: 1px solid var(--line);
 }
 
 .panel ~ .panel {
-  background: linear-gradient(115deg, #0c0d0a 30%, #2b2015);
+  background: linear-gradient(115deg, #0a0c08 30%, #232d12);
 }
 
 .panel .g4 {
@@ -1203,11 +1276,11 @@ svg {
 }
 
 .tag.asks {
-  background: #ffc21f;
+  background: #ffc94d;
 }
 
 .tag.refuses {
-  background: var(--flame);
+  background: #ff8272;
 }
 
 .tag.runs {
@@ -1325,6 +1398,10 @@ details[open] .plus::after {
   opacity: 1;
 }
 
+.acc-list.at-once details::details-content {
+  transition: none;
+}
+
 .inside {
   padding: 0.5rem 0 2.5rem;
 }
@@ -1408,7 +1485,16 @@ details[open] .plus::after {
   color: var(--fg);
   transition:
     background-color 0.6s,
-    color 0.6s;
+    color 0.6s,
+    opacity 0.35s;
+}
+
+.cell svg {
+  transition: transform 0.5s var(--out);
+}
+
+.cell:hover svg {
+  transform: translateY(-3px) scale(1.08);
 }
 
 .cell:hover {
@@ -1423,7 +1509,67 @@ details[open] .plus::after {
 }
 
 .cell .mono {
-  font-size: 0.6875rem;
+  font-size: clamp(0.6875rem, 0.42rem + 0.3vw, 0.8125rem);
+}
+
+/* One group picked: the rest steps back. */
+.picked .cell:not(.hit) {
+  opacity: 0.22;
+}
+
+.picked .cell.hit {
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 9%, transparent);
+}
+
+.picked .cell.hit:hover {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+
+.groups button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  text-transform: inherit;
+  text-align: left;
+  color: var(--fg);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.groups li + li {
+  border-left: 1px solid var(--line);
+}
+
+.groups li {
+  display: grid;
+}
+
+.groups button span {
+  color: var(--mut);
+}
+
+.groups button:hover,
+.groups button[aria-pressed="true"] {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+
+.groups button:hover span,
+.groups button[aria-pressed="true"] span {
+  color: inherit;
 }
 
 .hatch {
@@ -1486,6 +1632,16 @@ details[open] .plus::after {
   position: relative;
 }
 
+/* The year fills in from January on. */
+.js .heat .days {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s var(--in-out) 0.1s;
+}
+
+.js .heat.on .days {
+  clip-path: inset(0);
+}
+
 .plot svg {
   width: 100%;
   height: auto;
@@ -1517,8 +1673,21 @@ details[open] .plus::after {
 }
 
 .legend svg {
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.records {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 3rem;
+  padding: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.records div {
+  display: flex;
+  gap: 0.75rem;
 }
 
 .figures {
@@ -1557,6 +1726,11 @@ details[open] .plus::after {
   height: 0.75rem;
 }
 
+/* One hue, from the most used language to the least. */
+.shade {
+  background: color-mix(in srgb, var(--acc) calc(100% - var(--i) * 17%), color-mix(in srgb, var(--fg) 14%, var(--bg)));
+}
+
 /* ---------- Achievements ---------- */
 
 .year {
@@ -1576,6 +1750,10 @@ details[open] .plus::after {
 }
 
 .win {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
   padding: 1.6rem 0 1.75rem;
   border-top: 1px solid var(--line);
 }
@@ -1591,8 +1769,11 @@ details[open] .plus::after {
 
 .ruler {
   height: 1.1rem;
-  background: repeating-linear-gradient(to right, var(--fg) 0 1px, transparent 1px calc(100% / 48));
-  opacity: 0.45;
+  /* The first quarter is the step I am on. */
+  background:
+    repeating-linear-gradient(to right, var(--acc) 0 1px, transparent 1px calc(100% / 12)) 0 0 / 25% 100% no-repeat,
+    repeating-linear-gradient(to right, var(--mut) 0 1px, transparent 1px calc(100% / 48));
+  border-right: 1px solid var(--mut);
   -webkit-mask: linear-gradient(#000 45%, transparent 45%);
   mask: linear-gradient(#000 45%, transparent 45%);
 }
@@ -1736,17 +1917,17 @@ details[open] .plus::after {
   text-underline-offset: 3px;
 }
 
-.flame .btn {
+.loud .btn {
   background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
 }
 
-.flame .btn .px {
+.loud .btn .px {
   color: inherit;
 }
 
-.flame .btn:hover {
+.loud .btn:hover {
   color: var(--on-acc);
 }
 
@@ -1781,6 +1962,59 @@ details[open] .plus::after {
   margin-bottom: 0.75rem;
 }
 
+.sign .mark {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.sign p + p {
+  max-width: 26rem;
+  margin-top: 0.75rem;
+}
+
+.daily {
+  margin-top: clamp(3.5rem, 7vw, 7rem);
+}
+
+.daily svg {
+  width: 100%;
+  height: clamp(6rem, 13vw, 14rem);
+  touch-action: pan-y;
+}
+
+.daily path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.daily .none {
+  stroke: color-mix(in srgb, var(--fg) 26%, transparent);
+  stroke-width: 1px;
+}
+
+.daily .some {
+  stroke: var(--acc);
+  stroke-width: clamp(1.5px, 0.16vw, 3px);
+}
+
+.daily .spot {
+  stroke: var(--fg);
+  stroke-width: clamp(2px, 0.2vw, 4px);
+}
+
+.daily figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
 .link.off {
   background-size: 0 1px;
 }
@@ -1792,13 +2026,12 @@ details[open] .plus::after {
 
 .legal {
   gap: 0.5rem 0;
-  margin-top: clamp(3rem, 7vw, 7rem);
-  padding: 1rem 0;
+  padding: 0.9rem 0 1.5rem;
   border-top: 1px solid var(--line);
 }
 
-.foot .mega {
-  margin-bottom: -0.09em;
+.legal > :last-child {
+  text-align: right;
 }
 
 .lost {
@@ -1828,53 +2061,29 @@ details[open] .plus::after {
 
 /* ---------- Assistant ---------- */
 
-.dock {
-  position: fixed;
-  right: var(--gut);
-  bottom: 1.25rem;
-  z-index: 40;
-  display: flex;
-  gap: 0.4rem;
-  background: none;
-}
-
 .ask {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   padding: 0 1rem;
-  background: var(--bg);
-  border: 1px solid rgb(244 243 232 / 0.28);
+  white-space: nowrap;
+  border: 1px solid var(--line);
   border-bottom: 2px solid var(--acc);
-  transition: transform 0.4s var(--out);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 .ask:hover {
-  transform: translateY(-3px);
+  background: var(--acc);
+  color: var(--on-acc);
 }
 
 .ask svg,
 .chat .icon svg {
   width: 1rem;
   height: 1rem;
-}
-
-.ask.up {
-  padding: 0 0.85rem;
-}
-
-.dock {
-  transition:
-    opacity 0.35s,
-    transform 0.5s var(--out),
-    visibility 0.35s;
-}
-
-.dock.off {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(1rem);
 }
 
 .chat header {
@@ -1912,12 +2121,12 @@ details[open] .plus::after {
 
 .chat {
   position: fixed;
-  inset: auto var(--gut) 1.25rem auto;
+  inset: calc(var(--head) + 0.75rem) var(--gut) auto auto;
   z-index: 60;
   display: flex;
   flex-direction: column;
   width: min(25rem, calc(100vw - 2 * var(--gut)));
-  height: min(36rem, calc(100dvh - 2.5rem));
+  height: min(36rem, calc(100dvh - var(--head) - 1.5rem));
   border: 1px solid rgb(244 243 232 / 0.28);
   border-bottom: 2px solid var(--acc);
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
@@ -1927,7 +2136,7 @@ details[open] .plus::after {
 @keyframes pop {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(-16px);
   }
 }
 
@@ -1971,7 +2180,93 @@ details[open] .plus::after {
   border-color: var(--acc);
 }
 
+/* ---------- Cursor ---------- */
+
+/* The core of the cursor is drawn by the browser itself, so it keeps up with the hand.
+   Over a link it opens into a ring. The sand around it is components/cursor.tsx. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root,
+  .ink,
+  .bone {
+    --core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%23c9ff1f' stroke='%23070806' stroke-width='1.6'/%3E%3C/svg%3E");
+    --core-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23070806' stroke-width='4.4'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23c9ff1f' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23c9ff1f'/%3E%3C/svg%3E");
+  }
+
+  .loud {
+    --core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%230b0c09' stroke='%23c9ff1f' stroke-width='1.6'/%3E%3C/svg%3E");
+    --core-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23c9ff1f' stroke-width='4.4'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%230b0c09' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%230b0c09'/%3E%3C/svg%3E");
+  }
+
+  html,
+  .ink,
+  .bone,
+  .loud {
+    cursor:
+      var(--core) 12 12,
+      default;
+  }
+
+  a,
+  button,
+  summary,
+  label {
+    cursor:
+      var(--core-link) 12 12,
+      pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  width: 100%;
+  height: 100%;
+  background: none;
+  pointer-events: none;
+}
+
+@media print {
+  .cursor {
+    display: none;
+  }
+}
+
+/* ---------- Short screens ---------- */
+
+/* The introduction runs down beside the buttons and the shapes, so the name still fits. */
+@media (min-width: 64rem) and (max-height: 52rem) {
+  .hero {
+    min-height: max(100svh, 40rem);
+    padding-top: calc(var(--head) + 1.5rem);
+  }
+
+  .intro-row {
+    align-items: start;
+    margin-top: 1.25rem;
+  }
+
+  .intro-row .lead {
+    margin-bottom: -4rem;
+  }
+}
+
 /* ---------- Smaller screens ---------- */
+
+@media (min-width: 64rem) and (max-width: 75rem) {
+  .header .clock {
+    visibility: hidden;
+  }
+
+  .shapes {
+    grid-template-columns: auto;
+  }
+}
 
 @media (max-width: 75rem) {
   .tools nav {
@@ -2017,6 +2312,10 @@ details[open] .plus::after {
   .hero .live,
   .hero .name {
     order: 1;
+  }
+
+  .hero .live {
+    margin-top: 1.5rem;
   }
 
   .hero .lead,
@@ -2090,9 +2389,36 @@ details[open] .plus::after {
     margin: 1rem 0;
   }
 
-  .shape {
-    right: 0;
-    bottom: 2%;
+  .hero .shapes {
+    order: 1;
+    align-self: stretch;
+    width: auto;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .groups li + li {
+    border-left: 0;
+  }
+
+  .groups li:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--line);
+  }
+
+  .groups li:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .win {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foot .sign {
+    grid-column: 1 / -1;
   }
 
   .label {
@@ -2128,6 +2454,10 @@ details[open] .plus::after {
     font-size: 1rem;
   }
 
+  .hero h1 {
+    font-size: min(2.65rem, 10.7vw);
+  }
+
   .board {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -2153,6 +2483,30 @@ details[open] .plus::after {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .groups li:nth-child(n) {
+    border-left: 0;
+  }
+
+  .groups li:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .groups li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .groups button {
+    padding: 0 0.75rem;
+  }
+
+  .legal > :last-child {
+    text-align: left;
+  }
+
   .acc-list.cards summary {
     padding-right: 3.5rem;
   }
@@ -2167,10 +2521,6 @@ details[open] .plus::after {
 
   .panel .pad {
     padding-right: 0;
-  }
-
-  .ask.up {
-    display: none;
   }
 
   .split {

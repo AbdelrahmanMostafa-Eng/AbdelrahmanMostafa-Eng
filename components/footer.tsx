@@ -1,49 +1,58 @@
+"use client"
+
 import { asset } from "@/lib/asset"
 import { mainProjects, moreProjects, nav, site } from "@/lib/site"
-import { Clock, Pushed } from "./live"
-import { Mega } from "./ui"
+import { Clock, Pushed, useNetworks } from "./live"
+import { YearLine } from "./year-line"
 
 export function Footer({ home = true }: { home?: boolean }) {
+  const networks = useNetworks()
   const link = (hash: string) => (home ? hash : asset(`/${hash}`))
+  const columns = [
+    { name: "On this page", links: nav.map((item) => ({ name: item.label, url: link(item.href) })) },
+    {
+      name: "Projects",
+      links: [
+        ...[...mainProjects, ...moreProjects.slice(0, 2)].map((project) => ({
+          name: project.title,
+          url: project.site ?? site.githubUrl,
+        })),
+        { name: "This site's source", url: site.sourceUrl },
+      ],
+    },
+    { name: "Elsewhere", links: [...networks, { name: "Email", url: `mailto:${site.email}` }] },
+  ]
   return (
     <footer className="foot ink lines" data-tone="ink">
       <div className="g4 half">
-        <div className="c2 pad">
-          <p className="mono mut">Write to me</p>
-          <a className="mail" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
+        <div className="sign pad">
+          <span className="mark" aria-hidden="true">
+            {site.initials}
+          </span>
+          <p className="h3">{site.name}</p>
+          <p className="mut">Security tools, web apps and race car simulators.</p>
         </div>
-        <nav aria-label="Footer">
-          <p className="mono mut head">On this page</p>
-          <ul>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a className="link off" href={link(item.href)}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Projects">
-          <p className="mono mut head">Projects</p>
-          <ul>
-            {[...mainProjects, ...moreProjects.slice(0, 2)].map((project) => (
-              <li key={project.repo}>
-                <a className="link off" href={project.site} target="_blank" rel="noreferrer">
-                  {project.title}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a className="link off" href={site.sourceUrl} target="_blank" rel="noreferrer">
-                This site&apos;s source
-              </a>
-            </li>
-          </ul>
-        </nav>
+        {columns.map((column) => (
+          <nav key={column.name} aria-label={column.name}>
+            <p className="mono mut head">{column.name}</p>
+            <ul>
+              {column.links.map(({ name, url }) => (
+                <li key={name}>
+                  <a
+                    className="link off"
+                    href={url}
+                    {...(url.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
+
+      <YearLine />
 
       <div className="g4 half mono mut legal">
         <p>© 2026 {site.name}</p>
@@ -58,9 +67,6 @@ export function Footer({ home = true }: { home?: boolean }) {
             Back to the top
           </a>
         </p>
-      </div>
-      <div data-clear>
-        <Mega w={4.37}>Mostafa</Mega>
       </div>
     </footer>
   )

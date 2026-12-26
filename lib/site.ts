@@ -5,9 +5,9 @@ export const site = {
   fullName: "Abdelrahman Mostafa Abouelkhair",
   initials: "AM",
   role: "Aspiring Computer Scientist and Engineer",
-  headline: "Tools that keep AI agents in check, and simulations of real machines.",
+  headline: "Security tools, web apps and race car simulators.",
   description:
-    "Abdelrahman Mostafa is a Grade 12 student in Saudi Arabia who builds security tools, encrypted memory for AI coding agents and engineering simulations. Creator of Pharaohs and Diarist.",
+    "Abdelrahman Mostafa is a Grade 12 student in Saudi Arabia who builds security tools, web apps and engineering simulators. Creator of Pharaohs, Diarist, FieldShift and LureRadar.",
   location: "Saudi Arabia",
   timezone: "Asia/Riyadh",
   url: "https://abdelrahmanmostafa-eng.vercel.app",
@@ -193,22 +193,10 @@ export const moreProjects = [
 
 export const disciplines = [
   {
-    title: "AI agent safety",
-    body: "Checks and memory for tools that act on their own: rate a command before it runs, keep a record of what was decided, and leave the risky calls to a person.",
-    tools: ["python", "sqlite", "claude", "codex"],
-    seen: ["Pharaohs", "Diarist"],
-  },
-  {
     title: "Cybersecurity",
     body: "Scam and phishing detection that explains its score, encryption at rest, secret scanning and blocklists people can use straight away.",
     tools: ["python", "docker", "githubactions", "pytest"],
     seen: ["LureRadar", "Pharaohs", "Diarist"],
-  },
-  {
-    title: "Simulation and vehicle dynamics",
-    body: "Where I started. Models of braking, grip, aerodynamics and race strategy, inspired by Formula SAE.",
-    tools: ["python", "numpy", "matplotlib"],
-    seen: ["FSAE Telemetry Simulator", "Vehicle Dynamics Calculator"],
   },
   {
     title: "Web development",
@@ -217,54 +205,71 @@ export const disciplines = [
     seen: ["FieldShift", "LureRadar", "This site"],
   },
   {
+    title: "Simulation and vehicle dynamics",
+    body: "Where I started. Models of braking, grip, aerodynamics and race strategy, inspired by Formula SAE.",
+    tools: ["python", "numpy", "matplotlib"],
+    seen: ["FSAE Telemetry Simulator", "Vehicle Dynamics Calculator"],
+  },
+  {
     title: "Telemetry and data analysis",
     body: "Turning raw numbers into something you can decide with: lap comparisons, climate records and clear charts.",
     tools: ["python", "numpy", "matplotlib", "typescript"],
     seen: ["FieldShift", "FSAE Telemetry Simulator"],
   },
+  {
+    title: "Developer tools",
+    body: "Command-line tools for people who code with AI: rate a command before it runs, keep an encrypted record of what was decided, and leave the risky calls to a person.",
+    tools: ["python", "sqlite", "claude", "codex"],
+    seen: ["Pharaohs", "Diarist"],
+  },
 ]
 
 export const learning = ["C++", "embedded systems", "the fundamentals of AI and machine learning", "systems design"]
 
-export const toolkit: { id: string; name: string }[] = [
-  { id: "python", name: "Python" },
-  { id: "typescript", name: "TypeScript" },
-  { id: "javascript", name: "JavaScript" },
-  { id: "rust", name: "Rust" },
-  { id: "cplusplus", name: "C++" },
-  { id: "nextjs", name: "Next.js" },
-  { id: "react", name: "React" },
-  { id: "astro", name: "Astro" },
-  { id: "tailwindcss", name: "Tailwind" },
-  { id: "threejs", name: "Three.js" },
-  { id: "maplibre", name: "MapLibre" },
-  { id: "numpy", name: "NumPy" },
-  { id: "matplotlib", name: "Matplotlib" },
-  { id: "sqlite", name: "SQLite" },
-  { id: "postgresql", name: "PostgreSQL" },
-  { id: "prisma", name: "Prisma" },
-  { id: "supabase", name: "Supabase" },
-  { id: "git", name: "Git" },
-  { id: "github", name: "GitHub" },
-  { id: "githubactions", name: "Actions" },
-  { id: "vscode", name: "VS Code" },
-  { id: "docker", name: "Docker" },
-  { id: "vercel", name: "Vercel" },
-  { id: "pypi", name: "PyPI" },
-  { id: "npm", name: "npm" },
-  { id: "pytest", name: "pytest" },
-  { id: "vitest", name: "Vitest" },
-  { id: "playwright", name: "Playwright" },
+/** The order is the order on the board. */
+export const groups = ["Languages", "Web", "Data", "Tools", "Testing", "AI agents"] as const
+
+export type Tool = { id: string; name: string; group: (typeof groups)[number] }
+
+export const toolkit: Tool[] = [
+  { id: "python", name: "Python", group: "Languages" },
+  { id: "typescript", name: "TypeScript", group: "Languages" },
+  { id: "javascript", name: "JavaScript", group: "Languages" },
+  { id: "rust", name: "Rust", group: "Languages" },
+  { id: "cplusplus", name: "C++", group: "Languages" },
+  { id: "nextjs", name: "Next.js", group: "Web" },
+  { id: "react", name: "React", group: "Web" },
+  { id: "astro", name: "Astro", group: "Web" },
+  { id: "tailwindcss", name: "Tailwind", group: "Web" },
+  { id: "threejs", name: "Three.js", group: "Web" },
+  { id: "maplibre", name: "MapLibre", group: "Web" },
+  { id: "numpy", name: "NumPy", group: "Data" },
+  { id: "matplotlib", name: "Matplotlib", group: "Data" },
+  { id: "sqlite", name: "SQLite", group: "Data" },
+  { id: "postgresql", name: "PostgreSQL", group: "Data" },
+  { id: "prisma", name: "Prisma", group: "Data" },
+  { id: "supabase", name: "Supabase", group: "Data" },
+  { id: "git", name: "Git", group: "Tools" },
+  { id: "github", name: "GitHub", group: "Tools" },
+  { id: "githubactions", name: "Actions", group: "Tools" },
+  { id: "vscode", name: "VS Code", group: "Tools" },
+  { id: "docker", name: "Docker", group: "Tools" },
+  { id: "vercel", name: "Vercel", group: "Tools" },
+  { id: "pypi", name: "PyPI", group: "Tools" },
+  { id: "npm", name: "npm", group: "Tools" },
+  { id: "pytest", name: "pytest", group: "Testing" },
+  { id: "vitest", name: "Vitest", group: "Testing" },
+  { id: "playwright", name: "Playwright", group: "Testing" },
 ]
 
-export const agents: { id: string; name: string }[] = [
-  { id: "claude", name: "Claude" },
-  { id: "copilot", name: "Copilot" },
-  { id: "codex", name: "Codex" },
-  { id: "cursor", name: "Cursor" },
-  { id: "antigravity", name: "Antigravity" },
-  { id: "manus", name: "Manus" },
-  { id: "v0", name: "v0" },
+export const agents: Tool[] = [
+  { id: "claude", name: "Claude", group: "AI agents" },
+  { id: "copilot", name: "Copilot", group: "AI agents" },
+  { id: "codex", name: "Codex", group: "AI agents" },
+  { id: "cursor", name: "Cursor", group: "AI agents" },
+  { id: "antigravity", name: "Antigravity", group: "AI agents" },
+  { id: "manus", name: "Manus", group: "AI agents" },
+  { id: "v0", name: "v0", group: "AI agents" },
 ]
 
 export const achievements: {

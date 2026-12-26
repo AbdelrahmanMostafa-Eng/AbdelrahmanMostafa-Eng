@@ -178,7 +178,7 @@ const intents: Intent[] = [
   {
     patterns: [/who (are|is)|about (you|abdelrahman)|introduce|\bbio\b|yourself/i],
     answer: ({ profile }) => ({
-      text: `I'm ${site.fullName}, a Grade 12 student in ${profile.location ?? site.location}. I write security tools, memory for coding agents and engineering simulators. My GitHub bio says "${profile.bio?.trim() ?? "Js don't be average."}"`,
+      text: `I'm ${site.fullName}, a Grade 12 student in ${profile.location ?? site.location}. I build security tools, web apps and engineering simulators. My GitHub bio says "${profile.bio?.trim() ?? "Js don't be average."}"`,
       links: [{ label: "About", href: "#about" }],
     }),
   },
