@@ -2,9 +2,7 @@
 
 <h1>Abdelrahman Mostafa</h1>
 
-**Aspiring computer scientist and engineer**
-
-I build security tools, tools that make AI coding agents safer to use, and simulations.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typing-dark.svg"><img src="assets/icons/typing.svg" alt="Aspiring computer scientist and engineer. I make AI coding agents safer to use. I build security tools and simulations. Goal: Computer Science and AI, Gothenburg." width="577"></picture>
 
 <p>
 <a href="https://github.com/AbdelrahmanMostafa-Eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/github-dark.svg"><img src="assets/icons/links/github.svg" alt="GitHub" width="106"></picture></a>
@@ -12,6 +10,8 @@ I build security tools, tools that make AI coding agents safer to use, and simul
 <a href="https://www.instagram.com/abdelrahman_abouelkhair/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/instagram-dark.svg"><img src="assets/icons/links/instagram.svg" alt="Instagram" width="129"></picture></a>
 <a href="https://abdelrahmanmostafa-eng.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/portfolio-dark.svg"><img src="assets/icons/links/portfolio.svg" alt="Portfolio" width="118"></picture></a>
 </p>
+
+<p><img src="https://komarev.com/ghpvc/?username=AbdelrahmanMostafa-Eng&label=Profile+views&color=0969da&style=flat-square" alt="Profile views"></p>
 
 <table>
 <tr>
