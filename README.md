@@ -1,150 +1,263 @@
-# 👋 Hi, I'm Abdelrahman Mostafa
+<div align="center">
 
-**Aspiring Computer Engineer • Future Aalto Student • FSAE Enthusiast • Motorsport • Big Tech • Netherlands Masters Pathway**
+<h1>Abdelrahman Mostafa</h1>
 
-I'm a Grade 11 student based in Saudi Arabia, studying in a Cognia-accredited American curriculum school. I'm passionate about building software that simulates, analyzes, and optimizes systems — with a long‑term goal of working at a top tech company like **ASML**, and pursuing a master's degree in the **Netherlands**.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typing-dark.svg"><img src="assets/icons/typing.svg" alt="Aspiring computer scientist and engineer. I make AI coding agents safer to use. I build security tools and simulations. Goal: Computer Science and AI, Gothenburg." width="577"></picture>
 
----
+<p>
+<a href="https://github.com/AbdelrahmanMostafa-Eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/github-dark.svg"><img src="assets/icons/links/github.svg" alt="GitHub" width="106"></picture></a>
+<a href="https://www.linkedin.com/in/abdelrahmanmostafa-eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/linkedin-dark.svg"><img src="assets/icons/links/linkedin.svg" alt="LinkedIn" width="117"></picture></a>
+<a href="https://www.instagram.com/abdelrahman_abouelkhair/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/instagram-dark.svg"><img src="assets/icons/links/instagram.svg" alt="Instagram" width="129"></picture></a>
+<a href="https://abdelrahmanmostafa-eng.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/portfolio-dark.svg"><img src="assets/icons/links/portfolio.svg" alt="Portfolio" width="118"></picture></a>
+</p>
 
-## 🎯 My Academic & Career Pathway
+<p><img src="https://komarev.com/ghpvc/?username=AbdelrahmanMostafa-Eng&label=Profile+views&color=0969da&style=flat" alt="Profile views"></p>
 
-- **Jan 2027:** Apply to **Aalto University**  
-  *Bachelor of Science and Technology in **Computer Engineering***  
-  *Interests: Embedded Systems • Artificial Intelligence • Systems Design • Motorsport Applications*
+<table>
+<tr>
+<td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/location-dark.svg"><img src="assets/icons/ui/location.svg" alt="location icon" width="22" align="absmiddle"></picture><br><strong>Saudi Arabia</strong><br><sub>from Egypt</sub></td>
+<td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture><br><strong>GPA 4.0</strong><br><sub>American curriculum</sub></td>
+<td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture><br><strong>SAT 1490</strong><br><sub>in one sitting</sub></td>
+<td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goal-dark.svg"><img src="assets/icons/ui/goal.svg" alt="goal icon" width="22" align="absmiddle"></picture><br><strong>Gothenburg</strong><br><sub>goal, applying 2027</sub></td>
+</tr>
+</table>
 
-- **During University:**  
-  Gain hands-on experience through projects, research, internships, and competitive programming — aiming for opportunities at top tech companies
+<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-achievements">Achievements</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
 
-- **After Graduation:**  
-  Pursue a **master's degree in the Netherlands** in a field like Computer Engineering, AI, or Embedded Systems
+</div>
 
-- **Long‑Term Vision:**  
-  Work as a software or systems engineer at **ASML** — contributing to impactful technology while staying connected to my passion for motorsport and simulation
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/person-dark.svg"><img src="assets/icons/ui/person.svg" alt="person icon" width="24" align="absmiddle"></picture>&nbsp; About me</h2>
 
----
+I am a Grade 12 student in a Cognia-accredited American curriculum school. I like building software that simulates, analyses and secures real systems.
 
-## 🛠️ Technologies I'm Learning
+My main work now is security and tools for AI coding agents. I am also into motorsport and Formula SAE, and have built telemetry and vehicle dynamics tools.
 
-**Languages:** Python, C++, JavaScript, TypeScript
+**Interests**
 
-**Tools:** Git, GitHub, VS Code, Claude
+<p>
+<kbd>Computer science</kbd>
+<kbd>Artificial intelligence</kbd>
+<kbd>Software engineering</kbd>
+<kbd>Cybersecurity</kbd>
+<kbd>Secure systems</kbd>
+<kbd>Systems design</kbd>
+<kbd>Web development</kbd>
+<kbd>Embedded systems</kbd>
+<kbd>Data analysis</kbd>
+<kbd>Simulation</kbd>
+<kbd>Vehicle dynamics</kbd>
+<kbd>Motorsport technology</kbd>
+</p>
 
-**Interests:** Vehicle dynamics, data analysis, simulation, embedded systems, web development, AI/ML, systems design, cybersecurity
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; Main projects</h2>
 
----
+<table>
+<tr>
+<th width="50%" align="left"><a href="https://pharaohs-agents.vercel.app"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="32" align="absmiddle"></a>&nbsp; Pharaohs</th>
+<th width="50%" align="left"><a href="https://diarist-agents.vercel.app"><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="32" align="absmiddle"></a>&nbsp; Diarist</th>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<p><strong>A risk check for AI coding agents</strong><br>Rates each command before an agent runs it, then lets it run, asks you first, or refuses. The same text always gets the same rating.</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="check circle icon" width="16" align="absmiddle"></picture>&nbsp; <code>ls -la</code> runs<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/alert-fill-dark.svg"><img src="assets/icons/ui/alert-fill.svg" alt="alert icon" width="16" align="absmiddle"></picture>&nbsp; <code>git push --force</code> asks you first<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/x-circle-fill-dark.svg"><img src="assets/icons/ui/x-circle-fill.svg" alt="x circle icon" width="16" align="absmiddle"></picture>&nbsp; <code>rm -rf ~</code> is refused</p>
+<p><kbd><img src="assets/icons/stack/python.svg" alt="" width="12" align="absmiddle">&nbsp;Python</kbd> <kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stack/astro-dark.svg"><img src="assets/icons/stack/astro.svg" alt="" width="12" align="absmiddle"></picture>&nbsp;Astro</kbd> <kbd><img src="assets/icons/stack/typescript.svg" alt="" width="12" align="absmiddle">&nbsp;TypeScript</kbd></p>
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a><br><sub>Latest release: <!-- live:pharaohs --><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/releases/tag/v1.0.0">v1.0.0</a>, 25 December 2026<!-- /live --></sub></p>
+<p><a href="https://pharaohs-agents.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Source</a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs#install">Install</a></p>
+</td>
+<td width="50%" valign="top">
+<p><strong>Encrypted, local memory for AI coding agents</strong><br>Record a decision once, and later sessions can read it back. Memories stay encrypted inside the project, with no server or account.</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="16" align="absmiddle"></picture>&nbsp; <code>diarist record</code> saves a decision<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/history-dark.svg"><img src="assets/icons/ui/history.svg" alt="history icon" width="16" align="absmiddle"></picture>&nbsp; <code>diarist recall</code> shows recent ones<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/search-dark.svg"><img src="assets/icons/ui/search.svg" alt="search icon" width="16" align="absmiddle"></picture>&nbsp; <code>diarist search</code> finds them locally</p>
+<p><kbd><img src="assets/icons/stack/python.svg" alt="" width="12" align="absmiddle">&nbsp;Python</kbd> <kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stack/sqlite-dark.svg"><img src="assets/icons/stack/sqlite.svg" alt="" width="12" align="absmiddle"></picture>&nbsp;SQLite</kbd> <kbd><img src="assets/icons/stack/pypi.svg" alt="" width="12" align="absmiddle">&nbsp;PyPI</kbd></p>
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a><br><sub>Latest release: <!-- live:diarist --><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist/releases/tag/v2.2.0">v2.2.0</a>, 25 December 2026<!-- /live --></sub></p>
+<p><a href="https://diarist-agents.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Source</a> · <a href="https://pypi.org/project/diarist/">PyPI</a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist#install">Install</a></p>
+</td>
+</tr>
+</table>
 
-## 🌟 Achievements & Involvement
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/repo-dark.svg"><img src="assets/icons/ui/repo.svg" alt="repo icon" width="24" align="absmiddle"></picture>&nbsp; More projects</h2>
 
-- **4.0 GPA** (Grade 11, American Diploma)
-- **SAT:** 1530 (790 Math, 740 EBRW) - SuperScoring 
-- **ACT Subject Tests (AIST):** Math 1 — 36 | Biology — 34
-- **NASA Space Apps Challenge 2026** — Selected participant
-- **Cognia-Accredited School** — Egyptian equivalency path secured for AUC
+<table>
+<tr>
+<td width="42%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift"><strong>FieldShift</strong></a></td>
+<td width="58%">Decision aid for farmers, built for the NASA Space Apps Challenge 2026. <a href="https://fieldshift-theta.vercel.app">Live&nbsp;site</a></td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar"><strong>LureRadar</strong></a></td>
+<td width="58%">Radar for scam links and fake game downloads. <a href="https://lureradar.vercel.app">Live&nbsp;site</a></td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator"><strong>FSAE Telemetry Simulator</strong></a></td>
+<td width="58%">Simulates and plots race car telemetry</td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/vehicle-dynamics-calculator.svg" alt="Vehicle Dynamics Calculator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator"><strong>Vehicle Dynamics Calculator</strong></a></td>
+<td width="58%">Braking, weight transfer, tyre and aero calculations</td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon"><strong>Torqon</strong></a></td>
+<td width="58%">Automotive AI platform, in development, no public code yet</td>
+</tr>
+</table>
 
----
+<a href="https://github.com/AbdelrahmanMostafa-Eng?tab=repositories">See all repositories</a>
 
-## 📈 Goals for 2026–2027
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/trophy-dark.svg"><img src="assets/icons/ui/trophy.svg" alt="trophy icon" width="24" align="absmiddle"></picture>&nbsp; Achievements</h2>
 
-- ✅ Maintain 4.0 GPA
-- ✅ Achieve 1500+ SAT
-- ⏳ Complete 100+ volunteer hours (Schoolhouse)
-- ⏳ Build and launch home services app
-- ⏳ Apply to Aalto by **Jan 7, 2027** (early admission)
-- ⏳ Secure strong scholarship (target: 100% tuition)
-- ⏳ Build projects that strengthen my path toward **Big tech + Netherlands master's**
+<table>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>GPA 4.0</strong></td><td width="58%">Grade 12, American Diploma</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT 1490</strong></td><td width="58%">780 Math and 710 Reading and Writing, in one sitting</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150⁠–⁠200+ hours</td></tr>
+</table>
 
-#### 📅 My Complete Roadmap to AUC (2026–2027)
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
-```mermaid
-gantt
-    title 🎓 Aalto Computer Engineering — Master Roadmap
-    dateFormat YYYY-MM-DD
-    axisFormat %b %Y
-    todayMarker off
+<table>
+<tr>
+<td colspan="2">
+<!-- live:languages -->
+<img src="assets/icons/languages/bar.svg" alt="Python 73%, TypeScript 11%, JavaScript 6%, CSS 5%, Astro 4%, Other 1%" width="1000" height="10">
+<br>
+<kbd><img src="assets/icons/languages/python.svg" alt="" width="10" align="absmiddle">&nbsp;Python&nbsp;73%</kbd>
+<kbd><img src="assets/icons/languages/typescript.svg" alt="" width="10" align="absmiddle">&nbsp;TypeScript&nbsp;11%</kbd>
+<kbd><img src="assets/icons/languages/javascript.svg" alt="" width="10" align="absmiddle">&nbsp;JavaScript&nbsp;6%</kbd>
+<kbd><img src="assets/icons/languages/css.svg" alt="" width="10" align="absmiddle">&nbsp;CSS&nbsp;5%</kbd>
+<kbd><img src="assets/icons/languages/astro.svg" alt="" width="10" align="absmiddle">&nbsp;Astro&nbsp;4%</kbd>
+<kbd><img src="assets/icons/languages/other.svg" alt="" width="10" align="absmiddle">&nbsp;Other&nbsp;1%</kbd>
+<!-- /live -->
+<br><sub>Share of code in the six projects above with public code, by GitHub's count. Updates automatically.</sub>
+</td>
+</tr>
+<tr>
+<td width="16%"><strong>Languages</strong></td>
+<td width="84%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/python-dark.svg"><img src="assets/icons/tech/python.svg" alt="Python" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/typescript-dark.svg"><img src="assets/icons/tech/typescript.svg" alt="TypeScript" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/javascript-dark.svg"><img src="assets/icons/tech/javascript.svg" alt="JavaScript" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/rust-dark.svg"><img src="assets/icons/tech/rust.svg" alt="Rust" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/cplusplus-dark.svg"><img src="assets/icons/tech/cplusplus.svg" alt="C++" width="68"></picture>
+</td>
+</tr>
+<tr>
+<td width="16%"><strong>Web</strong></td>
+<td width="84%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/nextjs-dark.svg"><img src="assets/icons/tech/nextjs.svg" alt="Next.js" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/react-dark.svg"><img src="assets/icons/tech/react.svg" alt="React" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/astro-dark.svg"><img src="assets/icons/tech/astro.svg" alt="Astro" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/tailwindcss-dark.svg"><img src="assets/icons/tech/tailwindcss.svg" alt="Tailwind CSS" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/threejs-dark.svg"><img src="assets/icons/tech/threejs.svg" alt="Three.js" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/maplibre-dark.svg"><img src="assets/icons/tech/maplibre.svg" alt="MapLibre" width="68"></picture>
+</td>
+</tr>
+<tr>
+<td width="16%"><strong>Data</strong></td>
+<td width="84%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/numpy-dark.svg"><img src="assets/icons/tech/numpy.svg" alt="NumPy" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/matplotlib-dark.svg"><img src="assets/icons/tech/matplotlib.svg" alt="Matplotlib" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/sqlite-dark.svg"><img src="assets/icons/tech/sqlite.svg" alt="SQLite" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/postgresql-dark.svg"><img src="assets/icons/tech/postgresql.svg" alt="PostgreSQL" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/prisma-dark.svg"><img src="assets/icons/tech/prisma.svg" alt="Prisma" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/supabase-dark.svg"><img src="assets/icons/tech/supabase.svg" alt="Supabase" width="68"></picture>
+</td>
+</tr>
+<tr>
+<td width="16%"><strong>Tools</strong></td>
+<td width="84%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/git-dark.svg"><img src="assets/icons/tech/git.svg" alt="Git" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/github-dark.svg"><img src="assets/icons/tech/github.svg" alt="GitHub" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/githubactions-dark.svg"><img src="assets/icons/tech/githubactions.svg" alt="GitHub Actions" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/vscode-dark.svg"><img src="assets/icons/tech/vscode.svg" alt="Visual Studio Code" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/docker-dark.svg"><img src="assets/icons/tech/docker.svg" alt="Docker" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/vercel-dark.svg"><img src="assets/icons/tech/vercel.svg" alt="Vercel" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/pypi-dark.svg"><img src="assets/icons/tech/pypi.svg" alt="PyPI" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/npm-dark.svg"><img src="assets/icons/tech/npm.svg" alt="npm" width="68"></picture>
+</td>
+</tr>
+<tr>
+<td width="16%"><strong>Testing</strong></td>
+<td width="84%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/pytest-dark.svg"><img src="assets/icons/tech/pytest.svg" alt="pytest" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/vitest-dark.svg"><img src="assets/icons/tech/vitest.svg" alt="Vitest" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/playwright-dark.svg"><img src="assets/icons/tech/playwright.svg" alt="Playwright" width="68"></picture>
+</td>
+</tr>
+<tr>
+<td width="16%"><strong>AI agents</strong></td>
+<td width="84%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/claude-dark.svg"><img src="assets/icons/tech/claude.svg" alt="Claude" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/copilot-dark.svg"><img src="assets/icons/tech/copilot.svg" alt="GitHub Copilot" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/codex-dark.svg"><img src="assets/icons/tech/codex.svg" alt="OpenAI Codex" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/cursor-dark.svg"><img src="assets/icons/tech/cursor.svg" alt="Cursor" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/antigravity-dark.svg"><img src="assets/icons/tech/antigravity.svg" alt="Google Antigravity" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/manus-dark.svg"><img src="assets/icons/tech/manus.svg" alt="Manus" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/v0-dark.svg"><img src="assets/icons/tech/v0.svg" alt="v0" width="68"></picture>
+</td>
+</tr>
+</table>
 
-    section 🎯 1. SAT & Academic Preparation
-    Current SAT — 1470                 :done, 2026-03-14, 1d
-    SAT Preparation                    :active, 2026-09-11, 2026-11-30
-    SAT Retake                         :2026-10-01, 2026-11-30
-    Target: 1550+                     :milestone, 2026-11-30, 1d
+<details>
+<summary>Where I have used them</summary>
 
-    section 🌐 2. Profile Building
-    Schoolhouse Tutoring               :active, 2026-09-11, 2027-03-01
-    Build 150–200+ Volunteer Hours    :active, 2026-09-11, 2027-03-01
-    NASA Space Apps Challenge 2026    :2026-10-01, 2026-10-31
-    GitHub Development                :active, 2026-09-11, 2027-03-01
-    Torqon Development                :active, 2026-09-11, 2027-03-01
+| Technology | Projects |
+| :--- | :--- |
+| Python | Pharaohs, Diarist, LureRadar, FSAE Telemetry Simulator, Vehicle Dynamics Calculator |
+| TypeScript | FieldShift, [Bioacademy](https://github.com/AbdelrahmanMostafa-Eng/drminasamuel), LureRadar and Pharaohs sites, portfolio site |
+| JavaScript | Diarist site, FieldShift scripts |
+| Rust | [BioEnv](https://github.com/AbdelrahmanMostafa-Eng/bioenv) |
+| C++ | Learning, no public repository yet |
+| Next.js | FieldShift, Bioacademy, portfolio site |
+| Astro | LureRadar and Pharaohs sites |
+| Three.js | Portfolio site |
+| MapLibre | FieldShift |
+| PostgreSQL, Prisma | Bioacademy |
+| Supabase | Supported database host for Bioacademy |
+| Docker | LureRadar, Bioacademy |
+| Playwright | Pharaohs site tests |
+| v0 | Portfolio site |
+| OpenAI Codex | Pharaohs, Diarist, portfolio site |
 
-    section 🏫 3. Aalto Research & Verification
-    Confirm American Diploma Eligibility :active, 2026-09-11, 2026-09-30
-    Confirm Group I                    :active, 2026-09-11, 2026-09-30
-    Contact Aalto Admissions           :2026-09-11, 2026-09-30
-    Monitor 2027 Admission Criteria    :active, 2026-09-11, 2027-01-07
-    Review Computer Engineering        :active, 2026-09-11, 2027-01-07
-    Review Excellence Scholarship     :active, 2026-09-11, 2027-01-07
+</details>
 
-    section 📄 4. Application Preparation
-    Gather American Diploma Documents  :2026-11-01, 2026-12-15
-    Prepare Official Transcript        :2026-11-01, 2026-12-15
-    Verify SAT Score                  :2026-11-01, 2027-01-05
-    Prepare Application Information     :2026-12-01, 2027-01-05
-    Final Application Check            :2027-01-05, 2027-01-06
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/book-dark.svg"><img src="assets/icons/ui/book.svg" alt="book icon" width="24" align="absmiddle"></picture>&nbsp; Education and direction</h2>
 
-    section 🚨 5. Aalto Application
-    Application Opens — Jan 7          :milestone, 2027-01-07, 1d
-    Submit Aalto Application            :2027-01-07, 2027-01-10
-    Apply for Excellence Scholarship   :2027-01-07, 2027-01-10
-    Application Deadline — Jan 22      :milestone, 2027-01-22, 1d
+<table>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="36" align="absmiddle"></picture></td>
+<td width="82%"><strong>High school</strong>, Saudi Arabia · 2026⁠–⁠2027<br>Grade 12, American Diploma, Cognia-accredited school. AP exams are not available through my school.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/university-of-gothenburg.png"><img src="assets/logos/universities/university-of-gothenburg.png" alt="University of Gothenburg seal" width="56" align="absmiddle"></picture></td>
+<td width="82%"><strong>University of Gothenburg</strong>, Sweden&nbsp;· applying in 2027<br><a href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai">BSc Computer Science and AI</a>, my main goal</td>
+</tr>
+<tr>
+<td width="18%" align="center"><img src="assets/logos/universities/aalto-symbol.svg" alt="Aalto University logo" width="56" align="absmiddle"></td>
+<td width="82%"><strong>Aalto University</strong>, Finland&nbsp;· after my bachelor's<br><a href="https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology">MSc Computer Science</a>, Secure Systems</td>
+</tr>
+</table>
 
-    section ⏳ 6. Waiting for Results
-    Aalto Selection Period             :2027-01-23, 2027-04-30
-    Admission Decision                 :2027-03-01, 2027-04-30
-    Excellence Scholarship Decision    :2027-03-01, 2027-04-30
+During my bachelor's I want to build strong foundations and substantial projects, pursue research and internships, and explore international exchange.
 
-    section ✅ 7. After Acceptance
-    Accept Aalto Study Place           :2027-04-01, 2027-05-15
-    Confirm Scholarship                :2027-04-01, 2027-05-15
-    Begin Finland Preparation          :2027-04-01, 2027-06-30
+<sub>These are goals. I have not been admitted to either university, and neither endorses this profile. More in my <a href="ROADMAP.md">roadmap</a>.</sub>
 
-    section 🛂 8. Finland Residence Permit
-    Prepare Residence Permit Documents :2027-04-01, 2027-04-30
-    Apply for Student Residence Permit :2027-04-15, 2027-05-31
-    Arrange Required Insurance         :2027-04-15, 2027-05-31
-    Wait for Residence Permit          :2027-05-01, 2027-07-31
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/checklist-dark.svg"><img src="assets/icons/ui/checklist.svg" alt="checklist icon" width="24" align="absmiddle"></picture>&nbsp; Goals for 2026–2027</h2>
 
-    section 🏠 9. AYY Housing
-    Research AYY Housing              :2026-11-01, 2027-01-31
-    Prepare AYY Housing Application    :2027-03-01, 2027-04-30
-    Apply for AYY Housing             :2027-04-01, 2027-05-31
-    Secure AYY Studio / 1-Room        :2027-04-01, 2027-07-31
+<table>
+<tr>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 7 goals done" width="1000" height="10"></picture><br><sub>2 of 7 done</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Reach 150⁠–⁠200+ volunteer hours<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
+</tr>
+</table>
 
-    section 💰 10. Financial Preparation
-    Plan Finland Living Costs          :2027-03-01, 2027-04-30
-    Prepare Required Funds             :2027-03-01, 2027-06-30
-    Plan Moving Costs                  :2027-05-01, 2027-07-31
-    Prepare Emergency Fund             :2027-05-01, 2027-08-01
+<div align="center">
 
-    section ✈️ 11. Move to Finland
-    Plan Move                          :2027-05-01, 2027-06-30
-    Book Flight                        :2027-06-01, 2027-07-31
-    Final Travel Preparation           :2027-07-01, 2027-08-20
-    Arrive in Finland                  :2027-08-15, 2027-08-25
-    Move into AYY Housing              :2027-08-15, 2027-08-30
+<sub>This repository also holds the source of my portfolio site. Icon and logo sources are in <a href="assets/SOURCES.md">assets/SOURCES.md</a>.</sub>
 
-    section 🎓 12. Aalto Begins
-    Aalto Registration                :2027-08-15, 2027-08-31
-    Orientation                       :2027-08-20, 2027-09-05
-    First Day at Aalto 🎓              :milestone, 2027-09-01, 1d
-```
-
----
-
-## 📫 Connect With Me
-
-* **GitHub:** ``AbdelrahmanMostafa-Eng``
-* **LinkedIn:** ``www.linkedin.com/in/abdelrahmanmostafa-eng`` 
-* **Instagram:** ``abdelrahman_abouelkhair``
-
----
-
-🚀 *Thanks for visiting my profile! I'm building a future in computer engineering, big tech, and beyond — one project at a time.*
+</div>

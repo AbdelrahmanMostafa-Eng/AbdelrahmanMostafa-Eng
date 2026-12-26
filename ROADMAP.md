@@ -1,423 +1,79 @@
-# 📘 Portfolio Roadmap (2026–2027)
-
-This repository documents my journey from high school student to future **Computer Engineering student at Aalto University**, with a long-term goal of building advanced software and systems, working at a leading technology company such as **ASML**, and eventually pursuing a master's degree in the Netherlands or another leading European technology university.
-
-I am currently building a strong academic, technical, project, and extracurricular profile around **computer engineering, AI, software engineering, embedded systems, simulation, and systems design**.
-
----
-
-## 🎯 Goals Overview
-
-### **2026**
-
-* ✅ Maintain a **4.0 GPA**
-* 🎯 Improve SAT score toward **1550+**
-* 🚧 Continue building a strong technical GitHub portfolio
-* 🚧 Develop and expand **Torqon**, my automotive AI platform
-* 🚧 Continue developing engineering/simulation projects
-* 🚧 Build **150–200+ volunteer hours** through Schoolhouse.world
-* 🚀 Participate in **NASA Space Apps Challenge 2026**
-* 🚧 Participate in additional coding, AI, and engineering competitions/hackathons
-* 🚧 Build projects demonstrating AI, software engineering, systems design, and engineering skills
-* 🚧 Finalize Aalto eligibility and admission-group research
-* 🚧 Prepare all materials required for the **January 2027 Aalto application**
-
-### **2027**
-
-* 🎓 Apply to **Aalto University Bachelor's Programme in Science and Technology**
-* 🎯 Apply specifically for **Computer Engineering**
-* 🎯 Apply for the **Aalto University Excellence Scholarship**
-* 🚧 Complete high-school graduation requirements
-* 🚧 Finalize portfolio and GitHub projects
-* 🚧 Prepare for relocation to Finland if admitted
-* 🏠 Research and apply for **AYY student housing**
-* 💰 Prepare financially for living in Finland
-* 🇫🇮 Begin studies at Aalto University in **August–September 2027**, if admitted
-
-### **Long-Term**
-
-* 🎓 Complete Aalto Computer Engineering BSc + MSc pathway
-* 💻 Develop expertise in software, embedded systems, AI, computer architecture, and systems engineering
-* 🏎️ Continue combining technology with automotive/motorsport applications
-* 💼 Pursue internships, research, and engineering opportunities at major technology companies
-* 🎓 Consider a specialized master's/research pathway in Europe if appropriate
-* 🏢 Pursue a long-term engineering career at **ASML or another leading technology company**
-
----
-
-# 🎓 Target University
-
-## Aalto University
-
-**Target programme:**
-Bachelor of Science (Technology) + Master of Science (Technology)
-
-**Study option:**
-**Computer Engineering**
-
-**Language:** English
-
-**Duration:** 3 + 2 years
-
-**Application period:** **7–22 January 2027**
-
-**Expected studies:** August–September 2027
-
-Aalto describes Computer Engineering as combining hardware and software, including areas such as low-level programming, microelectronics, computer architecture, embedded systems, and hardware acceleration.
-
-### Admission Path
-
-Because I am completing an American high-school diploma outside Finland, my current Aalto application pathway is:
-
-**American Diploma → Admission Round A → Admission Group I → SAT/ACT-based admission**
-
-Aalto's current 2027 information states that applicants with an upper-secondary qualification completed outside Finland, including a high-school diploma, can apply through Admission Round A, where admission is based on SAT or ACT results.
-
-### Current Aalto Target
-
-* 🎯 **Computer Engineering**
-* 🎯 Strong SAT score
-* 🎯 Strong academic record
-* 🎯 Strong technical portfolio
-* 🎯 Meaningful extracurricular involvement
-* 🎯 Competitive scholarship application
-
----
-
-# 📊 Academic Profile
-
-| Category              | Current Status                               |
-| :-------------------- | :------------------------------------------- |
-| **School**            | American Diploma                             |
-| **Accreditation**     | Cognia-accredited school                     |
-| **Location**          | Saudi Arabia                                 |
-| **GPA**               | 4.0                                          |
-| **SAT**               | 600 EBRW + 790 Math — current single sitting |
-| **SAT Goal**          | 1550+                                        |
-| **Math Goal**         | Maintain 790–800                             |
-| **English Goal**      | Major improvement toward 760–800             |
-| **Target University** | Aalto University                             |
-| **Target Major**      | Computer Engineering                         |
-
-**Important:** the old README listed a 1530 superscored SAT. The roadmap should no longer present that as the current Aalto score because my current Aalto strategy is based on the score that Aalto will actually consider under its applicable rules.
-
-Aalto's current 2027 page states that SAT/ACT applicants are ranked based on their test results and that the SAT minimum is 1350 total with at least 700 in Mathematics.
-
----
-
-# 🏗️ Technical Portfolio
-
-## 1. Automotive / Motorsport Engineering
-
-| Project                            | Status       |
-| :--------------------------------- | :----------- |
-| Vehicle Dynamics Calculator        | ✅ Completed  |
-| FSAE Telemetry Simulator           | ✅ Completed  |
-| FSAE Electronics Simulator         | ✅ Completed  |
-| Additional engineering simulations | 🚧 Expanding |
-
-These projects demonstrate interests in:
-
-* Vehicle dynamics
-* Engineering simulation
-* Data analysis
-* Telemetry
-* Electronics
-* Systems thinking
-* Programming
-
----
-
-## 2. Torqon — Automotive AI Platform
-
-**Status:** 🚧 Active development
-
-Torqon is my main large-scale software project: an **AI-powered automotive platform** focused on:
-
-* Automotive diagnostics
-* Performance analysis
-* Tuning
-* Modifications
-* AI recommendations
-* Vehicle information
-* Automotive data
-* AI-assisted interaction
-* Visual vehicle customization
-* Automotive enthusiast tools
-
-### Technical direction
-
-* Next.js
-* React / React Native
-* TypeScript / JavaScript
-* Python
-* Supabase
-* AI APIs
-* GitHub
-* Cloud services
-* Database systems
-* AI/ML integration
-
-### Portfolio objective
-
-Build Torqon as a serious software product rather than simply a school project, demonstrating:
-
-**Software Engineering + AI + Product Design + Databases + APIs + Systems Thinking**
-
----
-
-# 🌐 GitHub & Open Source
-
-**Status:** 🚧 Active
-
-Main objectives:
-
-* Maintain a professional GitHub profile
-* Build technically substantial repositories
-* Improve project documentation
-* Create reusable software
-* Explore AI/agent systems
-* Contribute to open-source projects
-* Collaborate with other developers and AI-assisted development tools
-* Demonstrate consistent development activity
-
-### Main technical interests
-
-* AI
-* Machine learning
-* Software engineering
-* Agent systems
-* Computer engineering
-* Embedded systems
-* Simulation
-* Data analysis
-* Cybersecurity
-* Systems design
-
----
-
-# 🏆 Competitions & Hackathons
-
-| Activity                       | Status                            |
-| :----------------------------- | :-------------------------------- |
-| NASA Space Apps Challenge 2026 | 🚀 Planned/Participating          |
-| Online coding/AI hackathons    | 🚧 Seeking suitable opportunities |
-| Engineering competitions       | 🚧 Exploring                      |
-| AI competitions                | 🚧 Exploring                      |
-| Open-source contributions      | 🚧 Developing                     |
-
-The focus is on producing **real technical work, demonstrable projects, teamwork, and measurable outcomes**.
-
----
-
-# 🌟 Current Achievements
-
-| Achievement               | Details                                      |
-| :------------------------ | :------------------------------------------- |
-| **GPA**                   | 4.0                                          |
-| **SAT**                   | 600 EBRW + 790 Math — current score          |
-| **SAT Target**            | 1550+                                        |
-| **School**                | Cognia-accredited American curriculum school |
-| **NASA Space Apps**       | 2026 participation planned                   |
-| **GitHub**                | Active technical portfolio                   |
-| **Engineering Projects**  | Vehicle dynamics, telemetry, electronics     |
-| **Main Software Project** | Torqon                                       |
-| **Volunteer Goal**        | 150–200+ hours                               |
-
----
-
-# 🛠️ Skills I'm Developing
-
-| Area                    | Technologies / Topics                             |
-| :---------------------- | :------------------------------------------------ |
-| **Programming**         | Python, C++, JavaScript, TypeScript               |
-| **Web Development**     | Next.js, React, full-stack development            |
-| **Databases**           | Supabase, PostgreSQL concepts                     |
-| **AI/ML**               | AI APIs, ML fundamentals, AI applications         |
-| **Engineering**         | Vehicle dynamics, simulation, systems engineering |
-| **Embedded Systems**    | Electronics, telemetry, low-level systems         |
-| **Data**                | Data analysis, visualization, telemetry           |
-| **Development Tools**   | Git, GitHub, VS Code, Claude                      |
-| **Systems**             | Architecture, APIs, software systems              |
-| **Cybersecurity**       | Fundamentals                                      |
-| **Product Development** | UI/UX, product architecture, deployment           |
-
----
-
-# 📅 Complete Roadmap: September 2026 → Aalto
-
-```mermaid
-gantt
-    title 🎓 Aalto Computer Engineering — 2027 Application Roadmap
-    dateFormat YYYY-MM-DD
-    axisFormat %b %Y
-    todayMarker off
-
-    section 📚 1. Academic Preparation
-    Maintain 4.0 GPA                  :active, 2026-09-24, 2027-06-01
-    SAT Preparation                   :active, 2026-09-24, 2026-11-30
-    SAT Retake / Improvement          :2026-10-01, 2026-11-30
-    Target: 1550+                     :milestone, 2026-11-30, 1d
-
-    section 💻 2. Technical Portfolio
-    GitHub Development                :active, 2026-09-24, 2027-01-07
-    Torqon Development                :active, 2026-09-24, 2027-01-07
-    Engineering Projects              :active, 2026-09-24, 2027-01-07
-    AI / Coding Projects              :active, 2026-09-24, 2027-01-07
-
-    section 🏆 3. Competitions & Activities
-    Schoolhouse Volunteering          :active, 2026-09-24, 2027-03-01
-    Build 150–200+ Hours              :active, 2026-09-24, 2027-03-01
-    NASA Space Apps 2026              :2026-10-01, 2026-10-31
-    Online Hackathons                 :active, 2026-09-24, 2027-01-07
-    Open Source / GitHub              :active, 2026-09-24, 2027-01-07
-
-    section 🎓 4. Aalto Research
-    Verify 2027 Admission Rules       :done, 2026-09-24, 2026-10-15
-    Confirm American Diploma Path     :done, 2026-09-24, 2026-10-15
-    Review Admission Group I         :active, 2026-09-24, 2027-01-07
-    Review Computer Engineering      :active, 2026-09-24, 2027-01-07
-    Review Scholarship Requirements  :active, 2026-09-24, 2027-01-07
-
-    section 📄 5. Application Preparation
-    Prepare Academic Documents        :2026-11-01, 2026-12-20
-    Verify SAT Score Submission       :2026-11-01, 2027-01-29
-    Prepare Application Information   :2026-12-01, 2027-01-05
-    Final Application Review          :2027-01-02, 2027-01-06
-
-    section 🚀 6. Aalto Application
-    Application Opens                 :milestone, 2027-01-07, 1d
-    Submit Aalto Application          :2027-01-07, 2027-01-15
-    Apply for Excellence Scholarship  :2027-01-07, 2027-01-22
-    Application Deadline              :milestone, 2027-01-22, 1d
-
-    section ⏳ 7. Admission Results
-    SAT/ACT Admission Results         :2027-01-23, 2027-03-31
-    Admission Decision                :milestone, 2027-03-31, 1d
-    Scholarship Decision              :2027-03-31, 2027-04-30
-
-    section 🏠 8. Finland Preparation
-    Research AYY Housing              :2026-11-01, 2027-04-01
-    Prepare Housing Application       :2027-03-01, 2027-05-01
-    Apply for AYY Housing             :2027-04-01, 2027-06-01
-    Plan Finland Living Costs         :2027-03-01, 2027-06-01
-    Prepare Residence Permit          :2027-04-01, 2027-06-01
-
-    section ✈️ 9. Move to Finland
-    Residence Permit Process          :2027-04-01, 2027-07-31
-    Final Travel Preparation          :2027-06-01, 2027-08-20
-    Arrive in Finland                 :2027-08-15, 2027-08-31
-    Aalto Orientation                 :2027-08-20, 2027-09-05
-    First Day at Aalto                :milestone, 2027-09-01, 1d
-```
-
----
-
-# 🎯 2026 Priority Stack
-
-My priorities from now until the Aalto application are:
-
-### **Priority 1 — Academics**
-
-Maintain the 4.0 GPA and improve the SAT toward 1550+.
-
-### **Priority 2 — Aalto Application**
-
-Make sure every requirement for the 2027 application is understood and completed correctly.
-
-### **Priority 3 — Technical Portfolio**
-
-Continue developing Torqon and build additional technically meaningful projects.
-
-### **Priority 4 — Extracurricular Profile**
-
-Continue Schoolhouse volunteering and participate in relevant coding, AI, engineering, and hackathon activities.
-
-### **Priority 5 — Evidence of Technical Ability**
-
-Make GitHub projects polished, documented, reproducible, and demonstrably useful.
-
----
-
-# 🇫🇮 Aalto → Computer Engineering → Long-Term Path
-
-```text
-2026
-│
-├── 4.0 GPA
-├── SAT improvement
-├── Torqon
-├── Engineering projects
-├── GitHub development
-├── NASA Space Apps
-├── Hackathons
-└── Schoolhouse volunteering
-        │
-        ▼
-January 2027
-│
-└── Aalto University Application
-        │
-        ▼
-Admission Group I
-        │
-        ▼
-Computer Engineering
-        │
-        ▼
-Aalto University
-2027–2032
-        │
-        ├── Software Engineering
-        ├── Embedded Systems
-        ├── AI / ML
-        ├── Computer Architecture
-        ├── Systems Design
-        ├── Research
-        ├── Internships
-        └── Advanced Projects
-        │
-        ▼
-European Master's / Advanced Study
-        │
-        ▼
-ASML / Leading Technology Company
-        │
-        ▼
-Software / Systems / Computer Engineering Career
-```
-
----
-
-# 🚀 Repository Purpose
-
-This repository exists to document the development of my technical profile and keep me accountable throughout my journey toward Computer Engineering.
-
-It represents my progress in:
-
-* 🎓 Academic achievement
-* 💻 Software engineering
-* 🤖 Artificial intelligence
-* 🔧 Computer engineering
-* 🏎️ Motorsport technology
-* 📊 Simulation and data analysis
-* 🌐 Open source and GitHub
-* 🏆 Competitions and hackathons
-* 🤝 Community involvement
-* 🇫🇮 Aalto University preparation
-
-The objective is to build **real technical ability and real projects**.
-
----
-
-# 📫 Connect With Me
-
-**GitHub:** `AbdelrahmanMostafa-Eng`
-
-**LinkedIn:** `www.linkedin.com/in/abdelrahmanmostafa-eng`
-
-**Instagram:** `abdelrahman_abouelkhair`
-
----
-
-🚀 *Building toward Computer Engineering, AI, systems, and the future of technology — one project at a time.*
+<div align="center">
+
+<h1>Roadmap</h1>
+
+**My plan from high school to a master's in Computer Science**
+
+<a href="#-the-path">Path</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a> &nbsp;·&nbsp; <a href="#-what-i-am-building">Building</a> &nbsp;·&nbsp; <a href="#-academic-profile">Academic profile</a>
+
+<a href="README.md">Back to my profile</a>
+
+</div>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goal-dark.svg"><img src="assets/icons/ui/goal.svg" alt="goal icon" width="24" align="absmiddle"></picture>&nbsp; The path</h2>
+
+<table>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="36" align="absmiddle"></picture></td>
+<td width="82%"><strong>Finish high school</strong> · 2026⁠–⁠2027<br>Complete Grade 12 and prepare my university application.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/university-of-gothenburg.png"><img src="assets/logos/universities/university-of-gothenburg.png" alt="University of Gothenburg seal" width="56" align="absmiddle"></picture></td>
+<td width="82%"><strong>Apply to the University of Gothenburg</strong>, Sweden · 2027<br><a href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai">BSc Computer Science and AI</a>, my main goal.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="36" align="absmiddle"></picture></td>
+<td width="82%"><strong>During my bachelor's</strong><br>Build strong foundations and substantial projects, pursue research and internships, and explore international exchange.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><img src="assets/logos/universities/aalto-symbol.svg" alt="Aalto University logo" width="56" align="absmiddle"></td>
+<td width="82%"><strong>Apply to Aalto University</strong>, Finland · after my bachelor's<br><a href="https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology">MSc Computer Science</a>, with a focus on Secure Systems.</td>
+</tr>
+</table>
+
+<sub>These are goals. I have not been admitted to either university, and neither endorses this profile. Dates and requirements are on the programme pages.</sub>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/checklist-dark.svg"><img src="assets/icons/ui/checklist.svg" alt="checklist icon" width="24" align="absmiddle"></picture>&nbsp; Goals for 2026–2027</h2>
+
+<table>
+<tr>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 7 goals done" width="1000" height="10"></picture><br><sub>2 of 7 done</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Reach 150⁠–⁠200+ volunteer hours on Schoolhouse.world<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
+</tr>
+</table>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; What I am building</h2>
+
+I plan to keep building projects across AI, security, software and engineering.
+
+<table>
+<tr>
+<td width="30%"><strong>AI agents</strong></td>
+<td width="70%"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Pharaohs</a>, a risk check for AI coding agents<br><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Diarist</a>, encrypted, local memory for AI coding agents</td>
+</tr>
+<tr>
+<td width="30%"><strong>Security</strong></td>
+<td width="70%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar">LureRadar</a>, a radar for scam links and fake game downloads</td>
+</tr>
+<tr>
+<td width="30%"><strong>Data</strong></td>
+<td width="70%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers, built for the NASA Space Apps Challenge 2026</td>
+</tr>
+<tr>
+<td width="30%"><strong>Motorsport and cars</strong></td>
+<td width="70%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator">FSAE Telemetry Simulator</a>, simulates and plots race car telemetry<br><img src="assets/icons/projects/vehicle-dynamics-calculator.svg" alt="Vehicle Dynamics Calculator icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator">Vehicle Dynamics Calculator</a>, braking, weight transfer, tyre and aero<br><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon">Torqon</a>, an automotive AI platform, in development</td>
+</tr>
+</table>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="24" align="absmiddle"></picture>&nbsp; Academic profile</h2>
+
+<table>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/book-dark.svg"><img src="assets/icons/ui/book.svg" alt="book icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>School</strong></td><td width="58%">Cognia-accredited American curriculum school in Saudi Arabia</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>GPA</strong></td><td width="58%">4.0</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT</strong></td><td width="58%">1490 in one sitting: 780 Math and 710 Reading and Writing</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/checklist-dark.svg"><img src="assets/icons/ui/checklist.svg" alt="checklist icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>AP exams</strong></td><td width="58%">Not available through my school</td></tr>
+</table>

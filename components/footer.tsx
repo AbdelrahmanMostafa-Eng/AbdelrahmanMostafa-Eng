@@ -33,8 +33,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted text-pretty">
-              {site.headline} Based in {profile?.location ?? site.location}, heading for Aalto University in
-              2027.
+              {site.headline} Based in {profile?.location ?? site.location}, aiming for
+              Computer Science and AI at the University of Gothenburg.
             </p>
             <div className="mt-6 flex items-center gap-2">
               {social.map((s) => (
@@ -73,8 +73,8 @@ export function Footer() {
               <FooterLink href={`${site.githubUrl}/AbdelrahmanMostafa-Eng/blob/main/ROADMAP.md`}>Portfolio Roadmap (2026–27)</FooterLink>
               <FooterLink href="https://schoolhouse.world">Schoolhouse.world tutoring</FooterLink>
               <FooterLink href="https://www.spaceappschallenge.org">NASA Space Apps Challenge</FooterLink>
-              <FooterLink href="https://www.aalto.fi/en/study-options/computer-engineering-bachelor-of-science-and-master-of-science-technology">
-                Aalto Computer Engineering
+              <FooterLink href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai">
+                Gothenburg Computer Science and AI
               </FooterLink>
               {site.resumeUrl && <FooterLink href={site.resumeUrl}>Resume</FooterLink>}
             </ul>

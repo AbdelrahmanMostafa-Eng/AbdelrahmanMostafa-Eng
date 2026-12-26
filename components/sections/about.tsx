@@ -44,18 +44,18 @@ export function About() {
               <p className="text-pretty">
                 I&apos;m <span className="text-foreground">{site.fullName}</span>, a Grade 12 student in{" "}
                 {profile?.location ?? site.location}, studying in a {site.school}. I write software that
-                simulates, analyzes and optimizes systems, most of it inspired by Formula SAE: vehicle
+                simulates, analyzes and optimizes systems, and I started with Formula SAE: vehicle
                 dynamics calculators, telemetry simulators and race-strategy tooling in Python.
               </p>
               <p className="mt-6 text-pretty">
-                Lately that has widened into TypeScript and Next.js work (a live website for a biology
-                academy), a Rust toolchain experiment, and a local-first memory store for AI agents. The
-                long-term plan is a Computer Engineering degree at Aalto University, a master&apos;s in the
-                Netherlands, and eventually engineering work at ASML.
+                My main projects now are Pharaohs, a risk check for AI coding agents, and Diarist, which
+                gives them encrypted, local memory. My goal is the BSc in Computer
+                Science and AI at the University of Gothenburg, followed by a master&apos;s in Computer
+                Science at Aalto University.
               </p>
               <p className="mt-6 text-pretty">
-                Shipping publicly since {since}. Everything on this page, including the project list and
-                bio, is read from my GitHub account when you load it.
+                Shipping publicly since {since}. The project details and bio on this page are
+                read from my GitHub account when you load it.
               </p>
             </Reveal>
 

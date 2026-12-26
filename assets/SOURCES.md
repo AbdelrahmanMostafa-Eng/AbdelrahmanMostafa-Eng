@@ -1,0 +1,26 @@
+# Icon and logo sources
+
+## Logos
+
+All logos belong to their owners and are used only to identify them.
+
+| Logos | Source |
+| :--- | :--- |
+| University of Gothenburg | The university's seal, from an image supplied by the profile owner; cropped to the circle, with its white background kept inside |
+| Aalto University | Official logo served by [aalto.fi](https://www.aalto.fi/en), in black. Only the A! symbol is used, without the name under it, centred on a white circle so that it reads in light and dark mode |
+| Claude, v0, OpenAI Codex, Cursor, Google Antigravity, Manus | [Lobe Icons](https://github.com/lobehub/lobe-icons) |
+| GitHub Copilot | [Octicons](https://github.com/primer/octicons), GitHub's own icon set (MIT License) |
+| Docker | [SVG Logos](https://github.com/gilbarbara/logos) |
+| MapLibre, Instagram | [Simple Icons](https://simpleicons.org), in the listed brand colour |
+| All others | [Devicon](https://devicon.dev) (MIT License, copyright 2015 konpa) |
+
+Files ending in `-dark` are for GitHub's dark theme. Two of them are adjusted so they stay readable: the SQLite feather is lighter, and Codex has no white square behind it.
+
+## Icons
+
+- **Technology and link icons** (`assets/icons/tech/`, `assets/icons/stack/`, `assets/icons/links/`): the logos above, most of them set on a matching tile. Labels are in [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License.
+- **Goals bar** (`assets/icons/ui/goals-bar.svg`): made for this profile. Used in the README and the roadmap. Update it by hand when a goal is done.
+- **Section icons** (`assets/icons/ui/`): [Octicons](https://github.com/primer/octicons), GitHub's own icon set (MIT License).
+- **Project icons** (`assets/icons/projects/`): the real icons of Pharaohs, Diarist, LureRadar and FieldShift, taken from their repositories. Projects without an icon use a plain Octicon.
+- **Language bar** (`assets/icons/languages/`): drawn by `.github/scripts/update-readme.py` from GitHub's language counts for the projects listed in that script.
+- **Typed line** (`assets/icons/typing.svg`): made for this profile. The lettering is [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License.
