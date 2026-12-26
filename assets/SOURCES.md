@@ -7,7 +7,7 @@ All logos belong to their owners and are used only to identify them.
 | Logos | Source |
 | :--- | :--- |
 | University of Gothenburg | The university's seal, from an image supplied by the profile owner; cropped to the circle, with its white background kept inside |
-| Aalto University | Official logo served by [aalto.fi](https://www.aalto.fi/en), in its black and white versions. Only the A! symbol is used, without the name under it, so that it sits in the middle |
+| Aalto University | Official logo served by [aalto.fi](https://www.aalto.fi/en), in black. Only the A! symbol is used, without the name under it, centred on a white circle so that it reads in light and dark mode |
 | Claude, v0, OpenAI Codex, Cursor, Google Antigravity, Manus | [Lobe Icons](https://github.com/lobehub/lobe-icons) |
 | GitHub Copilot | [Octicons](https://github.com/primer/octicons), GitHub's own icon set (MIT License) |
 | Docker | [SVG Logos](https://github.com/gilbarbara/logos) |

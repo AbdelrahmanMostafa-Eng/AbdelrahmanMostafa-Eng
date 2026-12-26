@@ -235,7 +235,7 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <td width="82%"><strong>University of Gothenburg</strong>, Sweden&nbsp;· applying in 2027<br><a href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai">BSc Computer Science and AI</a>, my main goal</td>
 </tr>
 <tr>
-<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/aalto-university-dark.svg"><img src="assets/logos/universities/aalto-university.svg" alt="Aalto University logo" width="56" align="absmiddle"></picture></td>
+<td width="18%" align="center"><img src="assets/logos/universities/aalto-symbol.svg" alt="Aalto University logo" width="56" align="absmiddle"></td>
 <td width="82%"><strong>Aalto University</strong>, Finland&nbsp;· after my bachelor's<br><a href="https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology">MSc Computer Science</a>, Secure Systems</td>
 </tr>
 </table>

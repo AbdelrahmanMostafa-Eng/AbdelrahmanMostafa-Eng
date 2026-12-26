@@ -26,7 +26,7 @@
 <td width="82%"><strong>During my bachelor's</strong><br>Build strong foundations and substantial projects, pursue research and internships, and explore international exchange.</td>
 </tr>
 <tr>
-<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/aalto-university-dark.svg"><img src="assets/logos/universities/aalto-university.svg" alt="Aalto University logo" width="56" align="absmiddle"></picture></td>
+<td width="18%" align="center"><img src="assets/logos/universities/aalto-symbol.svg" alt="Aalto University logo" width="56" align="absmiddle"></td>
 <td width="82%"><strong>Apply to Aalto University</strong>, Finland · after my bachelor's<br><a href="https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology">MSc Computer Science</a>, with a focus on Secure Systems.</td>
 </tr>
 </table>
