@@ -41,7 +41,7 @@
 <tr>
 <td width="60%" valign="top">
 <br>
-<img src="assets/logos/universities/university-of-gothenburg.svg" alt="University of Gothenburg logo" width="112">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/university-of-gothenburg.png"><img src="assets/logos/universities/university-of-gothenburg.png" alt="University of Gothenburg seal" width="120"></picture>
 <br><br>
 <strong>University of Gothenburg</strong>, Sweden<br>
 <a href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai">BSc Computer Science and AI</a>
