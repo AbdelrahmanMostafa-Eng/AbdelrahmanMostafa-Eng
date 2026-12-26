@@ -41,6 +41,12 @@ export function index(live: Live, networks: { name: string; url: string }[]): Fo
       href: `#${project.repo.toLowerCase()}`,
       words: `${project.line} ${project.body} ${project.stack.join(" ")}`,
     })),
+    {
+      label: "Résumé",
+      hint: "Page and PDF",
+      href: "/resume/",
+      words: "resume cv curriculum vitae download print education skills",
+    },
     { label: "About me", hint: "Section", href: "#about", words: "who bio student grade school gpa sat act scores" },
     {
       label: "Skills",

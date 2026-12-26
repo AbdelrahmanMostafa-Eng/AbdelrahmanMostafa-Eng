@@ -3184,9 +3184,233 @@ details[open] .plus::after {
 /* ---------- On paper ---------- */
 
 /* Dark ink on white, everything shown, and nothing that floats over the text. */
+/* ---------- Résumé ---------- */
+
+/* A sheet of paper in both themes. Every size is in em, so the PDF only sets the font size. */
+.paper {
+  --fg: #0b0c09;
+  --mut: #4d4e46;
+  --line: rgb(11 12 9 / 0.22);
+  max-width: 68rem;
+  margin: clamp(2rem, 5vh, 3.5rem) auto 0;
+  padding: 3.6em 3.4em 3.2em;
+  font-size: clamp(0.9rem, 0.35vw + 0.75rem, 1.05rem);
+  line-height: 1.4;
+  color: var(--fg);
+  background: #fcfbf4;
+}
+
+.paper > header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.2em 2.5em;
+  align-items: end;
+  padding-bottom: 1.3em;
+  border-bottom: 3px solid var(--fg);
+}
+
+.paper .name {
+  max-width: 12em;
+  font-size: 2.7em;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.paper > header div > p + p {
+  max-width: 36em;
+  margin-top: 1em;
+}
+
+.paper .mono {
+  font-size: 0.78em;
+}
+
+.paper .mono:not(h2) {
+  text-transform: none;
+}
+
+.paper > header li {
+  line-height: 1.65;
+}
+
+.paper a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.paper a:hover {
+  text-decoration-color: currentColor;
+}
+
+.paper section {
+  display: grid;
+  grid-template-columns: 8.2em 1fr;
+  gap: 0 1.2em;
+  padding: 0.95em 0 1em;
+  border-bottom: 1px solid var(--line);
+}
+
+.paper section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.paper h2 {
+  display: flex;
+  gap: 0.7em;
+  align-items: baseline;
+  height: fit-content;
+  line-height: 1.8;
+}
+
+.paper h2::before {
+  content: "";
+  width: 0.72em;
+  height: 0.72em;
+  background: var(--lime);
+  outline: 1px solid var(--fg);
+}
+
+.paper .entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1.5em;
+  align-items: baseline;
+}
+
+.paper .entry + .entry {
+  margin-top: 0.75em;
+}
+
+.paper h3 {
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.paper h3 span {
+  margin-left: 0.7em;
+  font-weight: 400;
+}
+
+.paper .entry > :is(p, ul) {
+  grid-column: 1 / -1;
+}
+
+.paper .entry > p,
+.paper dd span {
+  color: var(--mut);
+}
+
+.paper .entry li {
+  position: relative;
+  margin-top: 0.18em;
+  padding-left: 1em;
+}
+
+.paper .entry li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 0.3em;
+  height: 0.3em;
+  background: var(--fg);
+}
+
+.paper .entry + dl {
+  margin-top: 0.35em;
+}
+
+.paper dl > div {
+  display: grid;
+  grid-template-columns: 12.6em 1fr;
+  gap: 0 0.6em;
+}
+
+.paper dt {
+  font-weight: 600;
+}
+
+.title h1.smaller {
+  margin-top: 0.12em;
+  font-size: clamp(3.4rem, 11vw, 11rem);
+}
+
+@media (max-width: 760px) {
+  .paper {
+    margin-inline: -0.35rem;
+    padding: 1.8em 1.4em;
+  }
+
+  .paper > header,
+  .paper section,
+  .paper .entry,
+  .paper dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper .name {
+    font-size: 2.1em;
+  }
+
+  .paper h2 {
+    margin-bottom: 0.6em;
+  }
+
+  .paper h3 span {
+    display: block;
+    margin-left: 0;
+  }
+
+  .paper dl > div + div {
+    margin-top: 0.5em;
+  }
+
+  .paper a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@page resume {
+  size: A4;
+  margin: 0;
+}
+
 @media print {
   * {
     print-color-adjust: exact;
+  }
+
+  /* On this page only the sheet itself is printed. */
+  body:has(.paper) :is(.header, .foot, .crumb, .title) {
+    display: none;
+  }
+
+  .cover:has(.paper) {
+    padding: 0;
+  }
+
+  .paper {
+    page: resume;
+    max-width: none;
+    margin: 0;
+    padding: 13mm 14mm 0;
+    font-size: 8.9pt;
+    line-height: 1.43;
+    background: #fff;
+  }
+
+  .paper section {
+    padding-block: 1.2em 1.25em;
+  }
+
+  .cover:has(.paper)::before {
+    display: none;
   }
 
   .ink,
