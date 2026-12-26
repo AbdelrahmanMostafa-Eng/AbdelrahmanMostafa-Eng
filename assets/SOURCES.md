@@ -18,7 +18,7 @@ Files ending in `-dark` are for GitHub's dark theme. Two of them are adjusted so
 
 ## Icons
 
-- **Technology and link icons** (`assets/icons/tech/`, `assets/icons/stack/`, `assets/icons/links/`): the logos above, most of them set on a matching tile. Labels are in [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License.
+- **Technology and link icons** (`assets/icons/tech/`, `assets/icons/stack/`, `assets/icons/links/`): the logos above, most of them set on a matching tile. Labels are in [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License. The gem on the Portfolio button is the logo of my own site (`public/mark.svg`).
 - **Goals bar** (`assets/icons/ui/goals-bar.svg`): made for this profile. Used in the README and the roadmap. Update it by hand when a goal is done.
 - **Section icons** (`assets/icons/ui/`): [Octicons](https://github.com/primer/octicons), GitHub's own icon set (MIT License).
 - **Project icons** (`assets/icons/projects/`): the real icons of Pharaohs, Diarist and FieldShift, taken from their repositories. Projects without an icon use a plain Octicon.
