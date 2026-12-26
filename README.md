@@ -40,6 +40,13 @@ My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-
 <kbd><img src="assets/logos/tech/typescript.svg" alt="TypeScript logo" width="16" height="16" align="absmiddle">&nbsp;TypeScript</kbd>
 <kbd><img src="assets/logos/tech/claude.svg" alt="Claude logo" width="16" height="16" align="absmiddle">&nbsp;Claude</kbd>
 </p>
+
+<p><a href="https://pharaohs-agents.vercel.app"><img src="assets/screenshots/pharaohs.jpg" alt="The Pharaohs live site. Its headline reads: Weigh the task before the agent acts." width="100%"></a></p>
+
+```bash
+curl -LsSf https://pharaohs-agents.vercel.app/install.sh | sh
+```
+
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Repository</a>&nbsp; · &nbsp;<a href="https://pharaohs-agents.vercel.app">Live&nbsp;site</a></p>
 
 <br>
@@ -58,6 +65,16 @@ My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-
 <kbd><img src="assets/logos/tech/pypi.svg" alt="PyPI logo" width="16" height="16" align="absmiddle">&nbsp;PyPI</kbd>
 <kbd><img src="assets/logos/tech/githubactions.svg" alt="GitHub Actions logo" width="16" height="16" align="absmiddle">&nbsp;GitHub&nbsp;Actions</kbd>
 </p>
+
+<p><a href="https://diarist-agents.vercel.app"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/diarist-dark.png">
+<img src="assets/screenshots/diarist-light.png" alt="The Diarist live site, showing a stored memory as bytes on disk and as readable output" width="100%">
+</picture></a></p>
+
+```bash
+pipx install diarist
+```
+
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Repository</a>&nbsp; · &nbsp;<a href="https://diarist-agents.vercel.app">Live&nbsp;site</a>&nbsp; · &nbsp;<a href="https://pypi.org/project/diarist/">PyPI</a></p>
 
 ### Other projects

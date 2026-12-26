@@ -16,3 +16,5 @@ Files ending in `-dark` are light versions for GitHub's dark theme.
 ## Artwork
 
 The panels in `assets/art/` were made for this profile. Their lettering is outlined from [Geist and Geist Mono](https://github.com/vercel/geist-font), under the SIL Open Font License. The terminal panels show real output from Pharaohs 1.0.0 and Diarist 2.2.0; the long ciphertext is cut short with "...".
+
+The images in `assets/screenshots/` are captures of the Pharaohs and Diarist live sites, taken on 26 December 2026.
