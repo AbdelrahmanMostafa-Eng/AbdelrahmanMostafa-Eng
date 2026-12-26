@@ -1,4 +1,6 @@
-# Logo sources
+# Asset sources
+
+## Logos
 
 All logos belong to their owners and are used only to identify them.
 
@@ -13,6 +15,9 @@ All logos belong to their owners and are used only to identify them.
 
 Files ending in `-dark` are light versions for GitHub's dark theme.
 
-## Header
+## Figures
 
-The name in `assets/header/` is set in [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License, and saved as outlines.
+The figures in `assets/figures/` were drawn for this profile. Their lettering is [Barlow](https://github.com/jpt/barlow) and [IBM Plex Mono](https://github.com/IBM/plex), both under the SIL Open Font License, saved as outlines.
+
+- **Pharaohs:** ratings and Claude Code hook answers from version 1.0.0 with its standard profile. For a low-risk command the hook prints nothing, which lets it run.
+- **Diarist:** the ciphertext was read from a database written by version 2.2.0, and is cut short with "...".
