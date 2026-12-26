@@ -1,56 +1,94 @@
-<p><picture>
-<source media="(max-width: 600px)" srcset="assets/figures/header-mobile.svg">
-<img src="assets/figures/header.svg" alt="Abdelrahman Mostafa, aspiring computer scientist and engineer. Based in Saudi Arabia, from Egypt. GPA 4.0. SAT 1490 in one sitting. Goal, applying in 2027: BSc Computer Science and AI, University of Gothenburg." width="100%">
-</picture></p>
+<div align="center">
 
-I build security tools, tools that make AI coding agents safer to use, and simulations. I am finishing high school and preparing to study computer science and AI in Sweden.
+<h1>Abdelrahman Mostafa</h1>
 
-<a href="https://github.com/AbdelrahmanMostafa-Eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/social/github-dark.svg"><img src="assets/logos/social/github.svg" alt="GitHub logo" width="20" height="20" align="absmiddle"></picture></a>&nbsp;&nbsp;<a href="https://github.com/AbdelrahmanMostafa-Eng">GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/abdelrahmanmostafa-eng"><img src="assets/logos/social/linkedin.svg" alt="LinkedIn logo" width="20" height="20" align="absmiddle"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/abdelrahmanmostafa-eng">LinkedIn</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://www.instagram.com/abdelrahman_abouelkhair/"><img src="assets/logos/social/instagram.svg" alt="Instagram logo" width="20" height="20" align="absmiddle"></a>&nbsp;&nbsp;<a href="https://www.instagram.com/abdelrahman_abouelkhair/">Instagram</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://abdelrahmanmostafa-eng.vercel.app"><strong>Portfolio</strong></a>
+**Aspiring computer scientist and engineer**
 
-## Selected work
+I build security tools, tools that make AI coding agents safer to use, and simulations.
 
-### Pharaohs
+<p>
+<a href="https://github.com/AbdelrahmanMostafa-Eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/github-dark.svg"><img src="assets/icons/links/github.svg" alt="GitHub" width="106"></picture></a>
+<a href="https://www.linkedin.com/in/abdelrahmanmostafa-eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/linkedin-dark.svg"><img src="assets/icons/links/linkedin.svg" alt="LinkedIn" width="117"></picture></a>
+<a href="https://www.instagram.com/abdelrahman_abouelkhair/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/instagram-dark.svg"><img src="assets/icons/links/instagram.svg" alt="Instagram" width="129"></picture></a>
+<a href="https://abdelrahmanmostafa-eng.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/portfolio-dark.svg"><img src="assets/icons/links/portfolio.svg" alt="Portfolio" width="118"></picture></a>
+</p>
 
-**A risk check for AI coding agents.** It rates what an agent is about to do, lists the controls the task needs, and can stop a dangerous command before it runs.
+<table>
+<tr>
+<td align="center" width="25%"><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/location-dark.svg"><img src="assets/icons/ui/location.svg" alt="location icon" width="22" align="absmiddle"></picture><br><strong>Saudi Arabia</strong><br><sub>from Egypt</sub><br><br></td>
+<td align="center" width="25%"><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture><br><strong>GPA 4.0</strong><br><sub>American curriculum</sub><br><br></td>
+<td align="center" width="25%"><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/trophy-dark.svg"><img src="assets/icons/ui/trophy.svg" alt="trophy icon" width="22" align="absmiddle"></picture><br><strong>SAT 1490</strong><br><sub>in one sitting</sub><br><br></td>
+<td align="center" width="25%"><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goal-dark.svg"><img src="assets/icons/ui/goal.svg" alt="goal icon" width="22" align="absmiddle"></picture><br><strong>Gothenburg</strong><br><sub>goal, applying 2027</sub><br><br></td>
+</tr>
+</table>
 
-<p><picture>
-<source media="(max-width: 600px)" srcset="assets/figures/pharaohs-mobile.svg">
-<img src="assets/figures/pharaohs.svg" alt="What Pharaohs answers in Claude Code. ls -la is low risk and runs. git push --force origin main is high risk and gets ask. rm -rf ~ is critical and gets deny." width="100%">
-</picture></p>
+</div>
 
-Python with no runtime dependencies. The same text always gets the same rating, with no AI model call.
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; Main projects</h2>
 
-**[Try it live](https://pharaohs-agents.vercel.app)** · [Source](https://github.com/AbdelrahmanMostafa-Eng/pharaohs) · [Install](https://github.com/AbdelrahmanMostafa-Eng/pharaohs#install)
+<table>
+<tr>
+<td width="50%" valign="top">
+<br>
+<a href="https://pharaohs-agents.vercel.app"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="56"></a>
+<h3>Pharaohs</h3>
+<strong>A risk check for AI coding agents</strong>
+<br><br>
+Rates a command from low to critical before an agent runs it, then lets it run, asks you first, or refuses. The same text always gets the same rating, with no AI model call.
+<br><br>
+<kbd>Python</kbd> <kbd>Astro</kbd> <kbd>TypeScript</kbd>
+<br><br>
+<a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+<br><br>
+<a href="https://pharaohs-agents.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Source</a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs#install">Install</a>
+<br><br>
+</td>
+<td width="50%" valign="top">
+<br>
+<a href="https://diarist-agents.vercel.app"><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="56"></a>
+<h3>Diarist</h3>
+<strong>Encrypted, local memory for AI coding agents</strong>
+<br><br>
+Record a decision once, and later sessions can read it back. Memories stay encrypted in a database inside the project, with no server and no account.
+<br><br>
+<kbd>Python</kbd> <kbd>SQLite</kbd> <kbd>PyPI</kbd>
+<br><br>
+<a href="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+<br><br>
+<a href="https://diarist-agents.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Source</a> · <a href="https://pypi.org/project/diarist/">PyPI</a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist#install">Install</a>
+<br><br>
+</td>
+</tr>
+</table>
 
-### Diarist
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/repo-dark.svg"><img src="assets/icons/ui/repo.svg" alt="repo icon" width="24" align="absmiddle"></picture>&nbsp; More projects</h2>
 
-**Encrypted, local memory for AI coding agents.** Record a decision once, and later sessions can read it back. There is no server and no account.
+<table>
+<tr>
+<td width="42%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift"><strong>FieldShift</strong></a></td>
+<td width="58%">Decision aid for farmers, built for the NASA Space Apps Challenge 2026</td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar"><strong>LureRadar</strong></a></td>
+<td width="58%">Radar for scam links and fake game downloads</td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator"><strong>FSAE Telemetry Simulator</strong></a></td>
+<td width="58%">Simulates and plots race car telemetry</td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/vehicle-dynamics-calculator.svg" alt="Vehicle Dynamics Calculator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator"><strong>Vehicle Dynamics Calculator</strong></a></td>
+<td width="58%">Braking, weight transfer, tyre and aero calculations</td>
+</tr>
+<tr>
+<td width="42%"><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon"><strong>Torqon</strong></a></td>
+<td width="58%">Automotive AI platform, in development with no public code yet</td>
+</tr>
+</table>
 
-<p><picture>
-<source media="(max-width: 600px)" srcset="assets/figures/diarist-mobile.svg">
-<img src="assets/figures/diarist.svg" alt="How Diarist stores a memory. The recorded text, Use SQLite for the local memory store, is encrypted, kept on disk as ciphertext, and decrypted when a later session reads it." width="100%">
-</picture></p>
+<a href="https://github.com/AbdelrahmanMostafa-Eng?tab=repositories">See all repositories</a>
 
-Python and SQLite, published on PyPI. The memory stays inside the project it belongs to.
-
-**[Live site](https://diarist-agents.vercel.app)** · [Source](https://github.com/AbdelrahmanMostafa-Eng/diarist) · [PyPI](https://pypi.org/project/diarist/) · [Install](https://github.com/AbdelrahmanMostafa-Eng/diarist#install)
-
-### Also built
-
-| Project | What it is |
-| :--- | :--- |
-| [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift) | Decision aid for farmers, built for the NASA Space Apps Challenge 2026 |
-| [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar) | Radar for scam links and fake game downloads |
-| [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator) | Simulates and plots race car telemetry |
-| [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) | Braking, weight transfer, tyre and aero calculations |
-| [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) | Automotive AI platform, in development with no public code yet |
-
-[All repositories](https://github.com/AbdelrahmanMostafa-Eng?tab=repositories)
-
-## Education and direction
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="24" align="absmiddle"></picture>&nbsp; Education and direction</h2>
 
 <table>
 <tr>
@@ -65,7 +103,7 @@ GPA 4.0. SAT 1490 in one sitting: 780 Math, 710 Reading and Writing. AP exams ar
 </td>
 </tr>
 <tr>
-<td width="24%" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/university-of-gothenburg.png"><img src="assets/logos/universities/university-of-gothenburg.png" alt="University of Gothenburg seal" width="120"></picture><br><br></td>
+<td width="24%" valign="top"><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/university-of-gothenburg.png"><img src="assets/logos/universities/university-of-gothenburg.png" alt="University of Gothenburg seal" width="112"></picture><br><br></td>
 <td width="76%" valign="top">
 <br>
 <strong>University of Gothenburg, Sweden</strong><br>
@@ -90,71 +128,68 @@ Where I aim to apply after my bachelor's.
 
 These are goals. I have not been admitted to either university, and neither endorses this profile. More in my [roadmap](ROADMAP.md).
 
-## Toolkit
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<strong>Languages</strong><br>
-<kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="20" height="20" align="absmiddle">&nbsp;Python</kbd>
-<kbd><img src="assets/logos/tech/typescript.svg" alt="TypeScript logo" width="20" height="20" align="absmiddle">&nbsp;TypeScript</kbd>
-<kbd><img src="assets/logos/tech/javascript.svg" alt="JavaScript logo" width="20" height="20" align="absmiddle">&nbsp;JavaScript</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/rust-dark.svg"><img src="assets/logos/tech/rust.svg" alt="Rust logo" width="20" height="20" align="absmiddle"></picture>&nbsp;Rust</kbd>
-<kbd><img src="assets/logos/tech/cplusplus.svg" alt="C++ logo" width="20" height="20" align="absmiddle">&nbsp;C++</kbd>
-<br><br>
-</td>
-<td width="50%" valign="top">
-<strong>Web</strong><br>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/nextjs-dark.svg"><img src="assets/logos/tech/nextjs.svg" alt="Next.js logo" width="20" height="20" align="absmiddle"></picture>&nbsp;Next.js</kbd>
-<kbd><img src="assets/logos/tech/react.svg" alt="React logo" width="20" height="20" align="absmiddle">&nbsp;React</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/astro-dark.svg"><img src="assets/logos/tech/astro.svg" alt="Astro logo" width="20" height="20" align="absmiddle"></picture>&nbsp;Astro</kbd>
-<kbd><img src="assets/logos/tech/tailwindcss.svg" alt="Tailwind CSS logo" width="20" height="20" align="absmiddle">&nbsp;Tailwind&nbsp;CSS</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/threejs-dark.svg"><img src="assets/logos/tech/threejs.svg" alt="Three.js logo" width="20" height="20" align="absmiddle"></picture>&nbsp;Three.js</kbd>
-<kbd><img src="assets/logos/tech/maplibre.svg" alt="MapLibre logo" width="20" height="20" align="absmiddle">&nbsp;MapLibre</kbd>
-<br><br>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<strong>Data</strong><br>
-<kbd><img src="assets/logos/tech/numpy.svg" alt="NumPy logo" width="20" height="20" align="absmiddle">&nbsp;NumPy</kbd>
-<kbd><img src="assets/logos/tech/matplotlib.svg" alt="Matplotlib logo" width="20" height="20" align="absmiddle">&nbsp;Matplotlib</kbd>
-<kbd><img src="assets/logos/tech/sqlite.svg" alt="SQLite logo" width="20" height="20" align="absmiddle">&nbsp;SQLite</kbd>
-<kbd><img src="assets/logos/tech/postgresql.svg" alt="PostgreSQL logo" width="20" height="20" align="absmiddle">&nbsp;PostgreSQL</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/prisma-dark.svg"><img src="assets/logos/tech/prisma.svg" alt="Prisma logo" width="20" height="20" align="absmiddle"></picture>&nbsp;Prisma</kbd>
-<kbd><img src="assets/logos/tech/supabase.svg" alt="Supabase logo" width="20" height="20" align="absmiddle">&nbsp;Supabase</kbd>
-<br><br>
-</td>
-<td width="50%" valign="top">
-<strong>Tools</strong><br>
-<kbd><img src="assets/logos/tech/git.svg" alt="Git logo" width="20" height="20" align="absmiddle">&nbsp;Git</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/social/github-dark.svg"><img src="assets/logos/social/github.svg" alt="GitHub logo" width="20" height="20" align="absmiddle"></picture>&nbsp;GitHub</kbd>
-<kbd><img src="assets/logos/tech/githubactions.svg" alt="GitHub Actions logo" width="20" height="20" align="absmiddle">&nbsp;GitHub&nbsp;Actions</kbd>
-<kbd><img src="assets/logos/tech/vscode.svg" alt="Visual Studio Code logo" width="20" height="20" align="absmiddle">&nbsp;VS&nbsp;Code</kbd>
-<kbd><img src="assets/logos/tech/docker.svg" alt="Docker logo" width="20" height="20" align="absmiddle">&nbsp;Docker</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/vercel-dark.svg"><img src="assets/logos/tech/vercel.svg" alt="Vercel logo" width="20" height="20" align="absmiddle"></picture>&nbsp;Vercel</kbd>
-<kbd><img src="assets/logos/tech/pypi.svg" alt="PyPI logo" width="20" height="20" align="absmiddle">&nbsp;PyPI</kbd>
-<kbd><img src="assets/logos/tech/npm.svg" alt="npm logo" width="20" height="20" align="absmiddle">&nbsp;npm</kbd>
-<br><br>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<strong>Testing</strong><br>
-<kbd><img src="assets/logos/tech/pytest.svg" alt="pytest logo" width="20" height="20" align="absmiddle">&nbsp;pytest</kbd>
-<kbd><img src="assets/logos/tech/vitest.svg" alt="Vitest logo" width="20" height="20" align="absmiddle">&nbsp;Vitest</kbd>
-<kbd><img src="assets/logos/tech/playwright.svg" alt="Playwright logo" width="20" height="20" align="absmiddle">&nbsp;Playwright</kbd>
-<br><br>
-</td>
-<td width="50%" valign="top">
-<strong>AI</strong><br>
-<kbd><img src="assets/logos/tech/claude.svg" alt="Claude logo" width="20" height="20" align="absmiddle">&nbsp;Claude</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/v0-dark.svg"><img src="assets/logos/tech/v0.svg" alt="v0 logo" width="20" height="20" align="absmiddle"></picture>&nbsp;v0</kbd>
-<kbd><img src="assets/logos/tech/codex.svg" alt="OpenAI Codex logo" width="20" height="20" align="absmiddle">&nbsp;OpenAI&nbsp;Codex</kbd>
-<br><br>
-</td>
-</tr>
-</table>
+**Languages**
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/python-dark.svg"><img src="assets/icons/tech/python.svg" alt="Python" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/typescript-dark.svg"><img src="assets/icons/tech/typescript.svg" alt="TypeScript" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/javascript-dark.svg"><img src="assets/icons/tech/javascript.svg" alt="JavaScript" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/rust-dark.svg"><img src="assets/icons/tech/rust.svg" alt="Rust" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/cplusplus-dark.svg"><img src="assets/icons/tech/cplusplus.svg" alt="C++" width="92"></picture>
+</p>
+
+**Web**
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/nextjs-dark.svg"><img src="assets/icons/tech/nextjs.svg" alt="Next.js" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/react-dark.svg"><img src="assets/icons/tech/react.svg" alt="React" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/astro-dark.svg"><img src="assets/icons/tech/astro.svg" alt="Astro" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/tailwindcss-dark.svg"><img src="assets/icons/tech/tailwindcss.svg" alt="Tailwind CSS" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/threejs-dark.svg"><img src="assets/icons/tech/threejs.svg" alt="Three.js" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/maplibre-dark.svg"><img src="assets/icons/tech/maplibre.svg" alt="MapLibre" width="92"></picture>
+</p>
+
+**Data**
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/numpy-dark.svg"><img src="assets/icons/tech/numpy.svg" alt="NumPy" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/matplotlib-dark.svg"><img src="assets/icons/tech/matplotlib.svg" alt="Matplotlib" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/sqlite-dark.svg"><img src="assets/icons/tech/sqlite.svg" alt="SQLite" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/postgresql-dark.svg"><img src="assets/icons/tech/postgresql.svg" alt="PostgreSQL" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/prisma-dark.svg"><img src="assets/icons/tech/prisma.svg" alt="Prisma" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/supabase-dark.svg"><img src="assets/icons/tech/supabase.svg" alt="Supabase" width="92"></picture>
+</p>
+
+**Tools**
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/git-dark.svg"><img src="assets/icons/tech/git.svg" alt="Git" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/github-dark.svg"><img src="assets/icons/tech/github.svg" alt="GitHub" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/githubactions-dark.svg"><img src="assets/icons/tech/githubactions.svg" alt="GitHub Actions" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/vscode-dark.svg"><img src="assets/icons/tech/vscode.svg" alt="Visual Studio Code" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/docker-dark.svg"><img src="assets/icons/tech/docker.svg" alt="Docker" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/vercel-dark.svg"><img src="assets/icons/tech/vercel.svg" alt="Vercel" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/pypi-dark.svg"><img src="assets/icons/tech/pypi.svg" alt="PyPI" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/npm-dark.svg"><img src="assets/icons/tech/npm.svg" alt="npm" width="92"></picture>
+</p>
+
+**Testing**
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/pytest-dark.svg"><img src="assets/icons/tech/pytest.svg" alt="pytest" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/vitest-dark.svg"><img src="assets/icons/tech/vitest.svg" alt="Vitest" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/playwright-dark.svg"><img src="assets/icons/tech/playwright.svg" alt="Playwright" width="92"></picture>
+</p>
+
+**AI**
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/claude-dark.svg"><img src="assets/icons/tech/claude.svg" alt="Claude" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/v0-dark.svg"><img src="assets/icons/tech/v0.svg" alt="v0" width="92"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/codex-dark.svg"><img src="assets/icons/tech/codex.svg" alt="OpenAI Codex" width="92"></picture>
+</p>
 
 <details>
 <summary>Where I have used them</summary>
@@ -179,12 +214,12 @@ These are goals. I have not been admitted to either university, and neither endo
 
 </details>
 
-## Interests
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/telescope-dark.svg"><img src="assets/icons/ui/telescope.svg" alt="telescope icon" width="24" align="absmiddle"></picture>&nbsp; Interests</h2>
 
-- **Computing:** computer science, artificial intelligence, software engineering, systems design
-- **Security and systems:** cybersecurity, secure systems, embedded systems
-- **Data and motorsport:** data analysis, simulation, vehicle dynamics, motorsport technology
+<table>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/cpu-dark.svg"><img src="assets/icons/ui/cpu.svg" alt="cpu icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Computing</strong></td><td>Computer science, artificial intelligence, software engineering, systems design</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/shield-lock-dark.svg"><img src="assets/icons/ui/shield-lock.svg" alt="shield lock icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Security and systems</strong></td><td>Cybersecurity, secure systems, embedded systems</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/graph-dark.svg"><img src="assets/icons/ui/graph.svg" alt="graph icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Data and motorsport</strong></td><td>Data analysis, simulation, vehicle dynamics, motorsport technology</td></tr>
+</table>
 
-<br>
-
-<sub>This repository also holds the source of my portfolio site. Logo and figure sources are listed in <a href="assets/SOURCES.md">assets/SOURCES.md</a>.</sub>
+<sub>This repository also holds the source of my portfolio site. Icon and logo sources are in <a href="assets/SOURCES.md">assets/SOURCES.md</a>.</sub>
