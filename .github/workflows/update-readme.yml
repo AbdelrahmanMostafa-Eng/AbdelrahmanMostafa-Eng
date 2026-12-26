@@ -1,16 +1,17 @@
-name: Update README
+name: Update README and website data
 
-# Keeps the latest releases and the language bar in README.md current.
+# Every three hours: contributions, releases, repositories and languages.
+# The website reads public/data/github.json from main, so it needs no rebuild.
 on:
   schedule:
-    - cron: "23 5 * * *"
+    - cron: "23 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-readme
+  group: update-readme-${{ github.ref }}
 
 jobs:
   update:
@@ -22,9 +23,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit if something changed
         run: |
-          git add README.md assets/icons/languages
+          git add README.md assets/icons/languages assets/live public/data
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update releases and languages in the README"
+          git commit -m "Update live GitHub data"
+          git pull --rebase
           git push

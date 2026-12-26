@@ -22,7 +22,7 @@
 </tr>
 </table>
 
-<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-achievements">Achievements</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
+<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-achievements">Achievements</a> &nbsp;·&nbsp; <a href="#-activity">Activity</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
 
 </div>
 
@@ -114,6 +114,14 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers</td></tr>
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150⁠–⁠200+ hours</td></tr>
 </table>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/history-dark.svg"><img src="assets/icons/ui/history.svg" alt="history icon" width="24" align="absmiddle"></picture>&nbsp; Activity</h2>
+
+<table>
+<!-- live:activity --><!-- /live -->
+</table>
+
+<sub>Read from GitHub every few hours.</sub>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
