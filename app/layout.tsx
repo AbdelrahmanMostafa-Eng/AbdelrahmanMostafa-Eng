@@ -1,77 +1,95 @@
 import type { Metadata, Viewport } from "next"
-import { Geist } from "next/font/google"
-import { Providers } from "@/components/providers"
+import { Geist_Mono, TASA_Orbiter } from "next/font/google"
 import { site } from "@/lib/site"
+import { asset } from "@/lib/asset"
 import "./globals.css"
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-})
+const sans = TASA_Orbiter({ subsets: ["latin"], variable: "--font-sans", adjustFontFallback: false })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+
+const title = `${site.name} | ${site.role}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
-  },
-  description: site.positioning,
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
   keywords: [
     "Abdelrahman Mostafa",
+    "Pharaohs",
+    "Diarist",
+    "AI agent safety",
+    "Cybersecurity",
     "Computer Science",
-    "Artificial Intelligence",
-    "FSAE",
-    "Vehicle dynamics",
-    "Telemetry",
     "Python",
     "TypeScript",
-    "University of Gothenburg",
+    "Formula SAE",
     "Saudi Arabia",
   ],
   authors: [{ name: site.fullName, url: site.url }],
   creator: site.fullName,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
-    title: `${site.name} — ${site.role}`,
-    description: site.headline,
+    title,
+    description: site.description,
     siteName: site.name,
-    images: [{ url: "/images/profile.png", width: 460, height: 460, alt: site.name }],
+    images: [{ url: "/images/share.png", width: 1200, height: 630, alt: `${site.name}. ${site.headline}` }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     site: "@AbdElRahmanm988",
     creator: "@AbdElRahmanm988",
-    title: `${site.name} — ${site.role}`,
-    description: site.headline,
+    title,
+    description: site.description,
+    images: ["/images/share.png"],
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: asset("/mark.svg") },
   robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  themeColor: "#070806",
   width: "device-width",
   initialScale: 1,
 }
 
+// Runs before the first paint, so neither the theme nor the reveals can flash.
+// If the scripts never load, "js" goes away again and everything stays visible.
+const boot = `(function(){var c=document.documentElement.classList;c.add("js");
+try{if(localStorage.getItem("theme")==="dark")c.add("dark");
+if(!sessionStorage.getItem("seen")&&!location.hash){sessionStorage.setItem("seen","1");c.add("intro");setTimeout(function(){c.remove("intro")},2200)}}catch(e){}
+setTimeout(function(){if(!window.__live)c.remove("js")},6000)})()`
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.fullName,
+  alternateName: site.name,
+  url: site.url,
+  image: `${site.url}/images/profile.png`,
+  description: site.description,
+  homeLocation: { "@type": "Country", name: site.location },
+  sameAs: [site.githubUrl, site.linkedinUrl],
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} bg-background`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap"
-        />
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </head>
-      <body className="font-sans antialiased">
-        <Providers>{children}</Providers>
+      <body>
+        <a href="#main" className="skip mono">
+          Skip to content
+        </a>
+        <div className="curtain" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <i key={i} style={{ "--i": i } as React.CSSProperties} />
+          ))}
+        </div>
+        {children}
       </body>
     </html>
   )

@@ -22,7 +22,7 @@
 </tr>
 </table>
 
-<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-achievements">Achievements</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
+<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-achievements">Achievements</a> &nbsp;·&nbsp; <a href="#-activity">Activity</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
 
 </div>
 
@@ -114,6 +114,24 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers</td></tr>
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150⁠–⁠200+ hours</td></tr>
 </table>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/history-dark.svg"><img src="assets/icons/ui/history.svg" alt="history icon" width="24" align="absmiddle"></picture>&nbsp; Activity</h2>
+
+<table>
+<!-- live:activity -->
+<tr>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 690 contributions in the last year" width="1000"></picture></td>
+</tr>
+<tr>
+<td align="center" width="25%"><strong>690</strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong>53</strong><br><sub>active days</sub></td>
+<td align="center" width="25%"><strong>15</strong><br><sub>days in the current streak</sub></td>
+<td align="center" width="25%"><strong>15</strong><br><sub>days in the longest streak</sub></td>
+</tr>
+<!-- /live -->
+</table>
+
+<sub>Updated from GitHub every three hours, here and on <a href="https://abdelrahmanmostafa-eng.vercel.app/#activity">my site</a>.</sub>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
@@ -212,13 +230,13 @@ My main work now is security and tools for AI coding agents. I am also into moto
 | C++ | Learning, no public repository yet |
 | Next.js | FieldShift, Bioacademy, portfolio site |
 | Astro | LureRadar and Pharaohs sites |
-| Three.js | Portfolio site |
+| Three.js | [Ahmed Hosny's site](https://github.com/AbdelrahmanMostafa-Eng/ahmedhosny) |
 | MapLibre | FieldShift |
 | PostgreSQL, Prisma | Bioacademy |
 | Supabase | Supported database host for Bioacademy |
 | Docker | LureRadar, Bioacademy |
 | Playwright | Pharaohs site tests |
-| v0 | Portfolio site |
+| v0 | First version of the portfolio site |
 | OpenAI Codex | Pharaohs, Diarist, portfolio site |
 
 </details>

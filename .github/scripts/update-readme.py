@@ -1,19 +1,30 @@
-"""Refresh the live parts of README.md: latest releases and the language bar.
+"""Refresh everything on the profile that comes from GitHub.
 
-Only the text between <!-- live:NAME --> and <!-- /live --> is replaced.
+Writes three things:
+  public/data/github.json    what the website shows (profile, repositories,
+                             releases, languages and contributions)
+  README.md                  only the text between <!-- live:NAME --> and
+                             <!-- /live -->
+  assets/                    the language bar and the contribution calendar
+
+A part that cannot be fetched keeps its last good value, and nothing is
+written when nothing has changed.
 """
 
 import json
 import os
 import re
+import sys
 import urllib.request
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
+DATA = ROOT / "public/data/github.json"
 ICONS = ROOT / "assets/icons/languages"
+LIVE = ROOT / "assets/live"
 OWNER = "AbdelrahmanMostafa-Eng"
 RELEASES = ["pharaohs", "diarist"]
 LANGUAGE_REPOS = [
@@ -38,15 +49,159 @@ COLOURS = {
     "Other": "#8b949e",
 }
 TOP = 5
+LEVELS = {
+    "NONE": 0,
+    "FIRST_QUARTILE": 1,
+    "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3,
+    "FOURTH_QUARTILE": 4,
+}
+CALENDAR = """query($login: String!) { user(login: $login) { contributionsCollection {
+  contributionCalendar { totalContributions weeks { contributionDays {
+    date contributionCount contributionLevel } } } } } }"""
 
 
-def get(path):
-    request = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{path}")
+def call(path, body=None):
+    request = urllib.request.Request(f"https://api.github.com/{path}", data=body)
     request.add_header("Accept", "application/vnd.github+json")
     if token := os.environ.get("GITHUB_TOKEN"):
         request.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
+
+
+def repo_call(path):
+    return call(f"repos/{OWNER}/{path}")
+
+
+# --- What GitHub knows -----------------------------------------------------
+
+
+def profile():
+    user = call(f"users/{OWNER}")
+    return {
+        "name": user["name"],
+        "bio": user["bio"],
+        "location": user["location"],
+        "avatar": user["avatar_url"],
+        "followers": user["followers"],
+        "publicRepos": user["public_repos"],
+        "createdAt": user["created_at"],
+    }
+
+
+def socials():
+    return call(f"users/{OWNER}/social_accounts")
+
+
+def repositories():
+    found = call(f"users/{OWNER}/repos?per_page=100&sort=pushed")
+    return [
+        {
+            "name": r["name"],
+            "url": r["html_url"],
+            "description": r["description"],
+            "homepage": r["homepage"] or None,
+            "language": r["language"],
+            "stars": r["stargazers_count"],
+            "forks": r["forks_count"],
+            "pushedAt": r["pushed_at"],
+        }
+        for r in found
+        # This repository is left out: the updates below would count as news.
+        if not r["fork"] and not r["archived"] and r["name"] != OWNER
+    ]
+
+
+def releases():
+    found = []
+    for repo in LANGUAGE_REPOS:
+        for r in repo_call(f"{repo}/releases?per_page=100"):
+            # Version tags only: LureRadar also publishes a data release a day.
+            version = re.match(r"v?\d+\.\d+", r["tag_name"])
+            if version and not r["draft"] and not r["prerelease"]:
+                found.append(
+                    {
+                        "repo": repo,
+                        "tag": r["tag_name"],
+                        "url": r["html_url"],
+                        "publishedAt": r["published_at"],
+                    }
+                )
+    return sorted(found, key=lambda r: r["publishedAt"], reverse=True)[:12]
+
+
+def languages():
+    total = Counter()
+    for repo in LANGUAGE_REPOS:
+        total.update(repo_call(f"{repo}/languages"))
+    size = sum(total.values())
+    known = [(name, n) for name, n in total.most_common() if name in COLOURS][:TOP]
+    shares = [(name, round(100 * n / size)) for name, n in known]
+    shares.append(("Other", 100 - sum(share for _, share in shares)))
+    return [
+        {"name": name, "share": share, "colour": COLOURS[name]}
+        for name, share in shares
+        if share > 0
+    ]
+
+
+def contributions():
+    body = json.dumps({"query": CALENDAR, "variables": {"login": OWNER}}).encode()
+    answer = call("graphql", body)
+    if answer.get("errors"):
+        raise RuntimeError(answer["errors"][0]["message"])
+    calendar = answer["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
+    counts = [day["contributionCount"] for day in days]
+    return {
+        "from": days[0]["date"],
+        "total": calendar["totalContributions"],
+        "counts": counts,
+        "levels": "".join(str(LEVELS[day["contributionLevel"]]) for day in days),
+        **streaks(counts),
+    }
+
+
+def streaks(counts):
+    longest = run = 0
+    for count in counts:
+        run = run + 1 if count else 0
+        longest = max(longest, run)
+    # A day that has only just started does not end a streak.
+    past = counts[:-1] if counts and counts[-1] == 0 else counts
+    current = 0
+    for count in reversed(past):
+        if not count:
+            break
+        current += 1
+    return {
+        "currentStreak": current,
+        "longestStreak": longest,
+        "activeDays": sum(1 for count in counts if count),
+    }
+
+
+def collect(old):
+    data = {}
+    parts = {
+        "profile": profile,
+        "socials": socials,
+        "repos": repositories,
+        "releases": releases,
+        "languages": languages,
+        "contributions": contributions,
+    }
+    for name, fetch in parts.items():
+        try:
+            data[name] = fetch()
+        except Exception as error:  # Keep the last good value for this part.
+            print(f"::warning::{name}: {error}", file=sys.stderr)
+            data[name] = old.get(name)
+    return data
+
+
+# --- README ----------------------------------------------------------------
 
 
 def replace(text, name, new):
@@ -57,37 +212,25 @@ def replace(text, name, new):
     return text
 
 
-def release(repo):
-    latest = get(f"{repo}/releases/latest")
-    date = datetime.fromisoformat(latest["published_at"].replace("Z", "+00:00"))
-    return f'<a href="{latest["html_url"]}">{latest["tag_name"]}</a>, {date.day} {date:%B %Y}'
-
-
-def languages():
-    total = Counter()
-    for repo in LANGUAGE_REPOS:
-        total.update(get(f"{repo}/languages"))
-    size = sum(total.values())
-    known = [(name, n) for name, n in total.most_common() if name in COLOURS][:TOP]
-    shares = [(name, round(100 * n / size)) for name, n in known]
-    shares.append(("Other", 100 - sum(share for _, share in shares)))
-    return [(name, share) for name, share in shares if share > 0]
+def long_date(iso):
+    day = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return f"{day.day} {day:%B %Y}"
 
 
 def slug(name):
     return name.lower().replace("+", "p")
 
 
-def draw(shares):
+def draw_languages(shares):
     ICONS.mkdir(parents=True, exist_ok=True)
     x, bars = 0, ""
-    for name, share in shares:
-        colour = COLOURS[name]
-        bars += f'<rect x="{x}" width="{share * 10 - 3}" height="28" fill="{colour}"/>'
-        x += share * 10
-        (ICONS / f"{slug(name)}.svg").write_text(
+    for item in shares:
+        width = item["share"] * 10
+        bars += f'<rect x="{x}" width="{width - 3}" height="28" fill="{item["colour"]}"/>'
+        x += width
+        (ICONS / f"{slug(item['name'])}.svg").write_text(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12">'
-            f'<circle cx="6" cy="6" r="5" fill="{colour}"/></svg>\n'
+            f'<circle cx="6" cy="6" r="5" fill="{item["colour"]}"/></svg>\n'
         )
     (ICONS / "bar.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 28" width="1000" height="28"'
@@ -95,21 +238,89 @@ def draw(shares):
     )
 
 
-def main():
+def draw_calendar(calendar):
+    """One square a day, one column a week, starting on a Sunday."""
+    LIVE.mkdir(parents=True, exist_ok=True)
+    start = date.fromisoformat(calendar["from"])
+    offset = (start.weekday() + 1) % 7
+    weeks = (offset + len(calendar["levels"]) + 6) // 7
+    step, size, top = 15, 12, 20
+    width, height = weeks * step - (step - size), top + 7 * step - (step - size)
+    themes = {
+        "": ("#59636e", ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"]),
+        "-dark": ("#9198a1", ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]),
+    }
+    for suffix, (ink, shades) in themes.items():
+        cells, labels, last = [""] * 5, "", None
+        for index, level in enumerate(calendar["levels"]):
+            place = offset + index
+            x, y = place // 7 * step, top + place % 7 * step
+            cells[int(level)] += f"M{x} {y}h{size}v{size}h-{size}z"
+            day = start + timedelta(days=index)
+            if day.day == 1 and x < width - 24:
+                labels += f'<text x="{x}" y="11">{day:%b}</text>'
+        paths = "".join(
+            f'<path fill="{shade}" d="{cell}"/>' for shade, cell in zip(shades, cells) if cell
+        )
+        (LIVE / f"contributions{suffix}.svg").write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"'
+            f' width="{width}" height="{height}" role="img"><title>{calendar["total"]:,}'
+            " contributions in the last year</title>"
+            f'<g fill="{ink}" font-size="11" font-family="-apple-system,BlinkMacSystemFont,'
+            f"'Segoe UI',Helvetica,Arial,sans-serif\">{labels}</g>{paths}</svg>\n"
+        )
+
+
+def update_readme(data):
     text = README.read_text(encoding="utf-8")
     for repo in RELEASES:
-        text = replace(text, repo, release(repo))
-    shares = languages()
-    draw(shares)
-    alt = ", ".join(f"{name} {share}%" for name, share in shares)
-    chips = "\n".join(
-        f'<kbd><img src="assets/icons/languages/{slug(name)}.svg" alt="" width="10" align="absmiddle">'
-        f"&nbsp;{name}&nbsp;{share}%</kbd>"
-        for name, share in shares
-    )
-    bar = f'<img src="assets/icons/languages/bar.svg" alt="{alt}" width="1000" height="10">'
-    text = replace(text, "languages", f"\n{bar}\n<br>\n{chips}\n")
+        newest = next((r for r in data["releases"] or [] if r["repo"] == repo), None)
+        if newest:
+            link = f'<a href="{newest["url"]}">{newest["tag"]}</a>'
+            text = replace(text, repo, f'{link}, {long_date(newest["publishedAt"])}')
+    if shares := data["languages"]:
+        draw_languages(shares)
+        alt = ", ".join(f"{s['name']} {s['share']}%" for s in shares)
+        chips = "\n".join(
+            f'<kbd><img src="assets/icons/languages/{slug(s["name"])}.svg" alt="" width="10"'
+            f' align="absmiddle">&nbsp;{s["name"]}&nbsp;{s["share"]}%</kbd>'
+            for s in shares
+        )
+        bar = f'<img src="assets/icons/languages/bar.svg" alt="{alt}" width="1000" height="10">'
+        text = replace(text, "languages", f"\n{bar}\n<br>\n{chips}\n")
+    if calendar := data["contributions"]:
+        draw_calendar(calendar)
+        facts = [
+            ("contributions in the last year", f"{calendar['total']:,}"),
+            ("active days", calendar["activeDays"]),
+            ("days in the current streak", calendar["currentStreak"]),
+            ("days in the longest streak", calendar["longestStreak"]),
+        ]
+        cells = "\n".join(
+            f'<td align="center" width="25%"><strong>{value}</strong><br><sub>{label}</sub></td>'
+            for label, value in facts
+        )
+        alt = f"Contribution calendar: {facts[0][1]} contributions in the last year"
+        text = replace(
+            text,
+            "activity",
+            '\n<tr>\n<td colspan="4"><picture><source media="(prefers-color-scheme: dark)"'
+            ' srcset="assets/live/contributions-dark.svg">'
+            f'<img src="assets/live/contributions.svg" alt="{alt}" width="1000"></picture></td>'
+            f"\n</tr>\n<tr>\n{cells}\n</tr>\n",
+        )
     README.write_text(text, encoding="utf-8")
+
+
+def main():
+    old = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
+    data = collect(old)
+    update_readme(data)
+    if data != {key: value for key, value in old.items() if key != "generatedAt"}:
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        data = {"generatedAt": now.isoformat().replace("+00:00", "Z"), **data}
+        DATA.parent.mkdir(parents=True, exist_ok=True)
+        DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

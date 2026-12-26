@@ -1,31 +1,38 @@
-import { Header } from "@/components/header"
-import { Hero } from "@/components/sections/hero"
-import { About } from "@/components/sections/about"
-import { Projects } from "@/components/sections/projects"
-import { Pathway } from "@/components/sections/pathway"
-import { Skills } from "@/components/sections/skills"
-import { Contact } from "@/components/sections/contact"
-import { Footer } from "@/components/footer"
-import { BackToTop } from "@/components/back-to-top"
 import { Assistant } from "@/components/assistant"
-import { Intro } from "@/components/intro"
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { LiveSync } from "@/components/live"
+import { Reveals } from "@/components/motion"
+import { About } from "@/components/sections/about"
+import { Achievements } from "@/components/sections/achievements"
+import { Activity } from "@/components/sections/activity"
+import { Contact } from "@/components/sections/contact"
+import { Faq } from "@/components/sections/faq"
+import { Hero } from "@/components/sections/hero"
+import { Pathway } from "@/components/sections/pathway"
+import { MoreProjects, Projects } from "@/components/sections/projects"
+import { Skills } from "@/components/sections/skills"
 
-export default function HomePage() {
+export default function Page() {
   return (
     <>
-      <Intro />
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Projects />
-        <Pathway />
+        <MoreProjects />
         <Skills />
+        <Activity />
+        <Achievements />
+        <Pathway />
+        <Faq />
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
       <Assistant />
+      <LiveSync />
+      <Reveals />
     </>
   )
 }

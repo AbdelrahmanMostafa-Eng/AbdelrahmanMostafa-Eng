@@ -1,128 +1,73 @@
-"use client"
+import { agents, disciplines, learning, toolkit } from "@/lib/site"
+import { Icon, Label } from "../ui"
 
-import { motion } from "motion/react"
-import {
-  SiPython,
-  SiCplusplus,
-  SiJavascript,
-  SiTypescript,
-  SiRust,
-  SiGit,
-  SiGithub,
-  SiNextdotjs,
-  SiVercel,
-  SiClaude,
-  SiSupabase,
-} from "react-icons/si"
-import { VscVscode } from "react-icons/vsc"
-import type { IconType } from "react-icons"
-import { skills } from "@/lib/site"
-import { SectionHeading } from "../ui/section-heading"
-import { Reveal, Stagger, StaggerItem } from "../ui/reveal"
+// Empty, hatched cells, so that the board closes at 10, 6 and 4 columns.
+const GAPS = [2, 9, 12, 19, 22, 31, 36]
+const cells: ((typeof toolkit)[number] | null)[] = [...toolkit, ...agents]
+for (const place of GAPS) cells.splice(place, 0, null)
 
-const iconFor: Record<string, IconType> = {
-  Python: SiPython,
-  "C++": SiCplusplus,
-  JavaScript: SiJavascript,
-  TypeScript: SiTypescript,
-  Rust: SiRust,
-  Git: SiGit,
-  GitHub: SiGithub,
-  "VS Code": VscVscode,
-  Claude: SiClaude,
-  "Next.js": SiNextdotjs,
-  Vercel: SiVercel,
-  Supabase: SiSupabase,
-}
-
-const ticker = [...skills.languages, ...skills.tools]
+const nameOf = (id: string) => [...toolkit, ...agents].find((tool) => tool.id === id)?.name ?? id
 
 export function Skills() {
   return (
-    <section id="skills" className="relative border-t border-border py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              eyebrow="Skills"
-              title="A toolkit built around simulation and data."
-              description="Languages I write daily, the tools I ship with, and the engineering domains I keep coming back to."
-            />
-          </div>
-
-          <div className="lg:col-span-7">
-            <Reveal delay={0.1}>
-              <h3 className="eyebrow">Languages</h3>
-            </Reveal>
-            <Stagger className="mt-4 flex flex-wrap gap-x-8 gap-y-3" step={0.06}>
-              {skills.languages.map((l) => {
-                const Icon = iconFor[l]
-                return (
-                  <StaggerItem key={l}>
-                    <span className="group inline-flex items-center gap-3">
-                      {Icon && (
-                        <Icon className="h-6 w-6 text-muted transition-colors duration-300 group-hover:text-accent-ink" />
-                      )}
-                      <span className="font-display text-3xl font-medium tracking-tight transition-colors duration-300 group-hover:text-accent-ink md:text-4xl">
-                        {l}
-                      </span>
-                    </span>
-                  </StaggerItem>
-                )
-              })}
-            </Stagger>
-
-            <Reveal className="mt-12" delay={0.1}>
-              <h3 className="eyebrow">Tools</h3>
-            </Reveal>
-            <Stagger className="mt-4 flex flex-wrap gap-2" step={0.05}>
-              {skills.tools.map((t) => {
-                const Icon = iconFor[t]
-                return (
-                  <StaggerItem key={t}>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-sm transition-colors duration-300 hover:border-accent hover:bg-accent-soft">
-                      {Icon && <Icon className="h-4 w-4" />}
-                      {t}
-                    </span>
-                  </StaggerItem>
-                )
-              })}
-            </Stagger>
-
-            <Reveal className="mt-12" delay={0.1}>
-              <h3 className="eyebrow">Domains</h3>
-            </Reveal>
-            <Stagger className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2" step={0.05}>
-              {skills.domains.map((d, i) => (
-                <StaggerItem key={d}>
-                  <div className="group flex items-center justify-between bg-background px-5 py-4 transition-colors duration-300 hover:bg-accent-soft">
-                    <span className="text-sm font-medium">{d}</span>
-                    <span className="text-[11px] text-muted-2 tabular-nums transition-colors group-hover:text-accent-ink">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
+    <section id="skills" className="sec ink lines" data-tone="ink" data-nav="#skills">
+      <div className="board">
+        <div className="title">
+          <Label n="04">Skills</Label>
+          <h2 className="h2">
+            My <span className="acc">toolkit</span>
+          </h2>
         </div>
+        <ul className="cells">
+          {cells.map((cell, i) =>
+            cell ? (
+              <li key={cell.id} className={agents.includes(cell) ? "cell agent" : "cell"}>
+                <Icon id={cell.id} />
+                <span className="mono">{cell.name}</span>
+              </li>
+            ) : (
+              <li key={i} className={i === GAPS[0] ? "cell hatch" : "cell hatch hide-s"} aria-hidden="true" />
+            ),
+          )}
+        </ul>
       </div>
+      <p className="mono mut para">
+        <span className="acc">■</span> AI agents I work with
+      </p>
 
-      <div className="relative mt-20 overflow-hidden border-y border-border py-5" aria-hidden="true">
-        <div className="marquee-track flex w-max gap-12 px-6">
-          {[...ticker, ...ticker].map((item, i) => {
-            const Icon = iconFor[item]
-            return (
-              <motion.span
-                key={`${item}-${i}`}
-                className="inline-flex items-center gap-3 text-sm font-medium text-muted"
-              >
-                {Icon && <Icon className="h-4 w-4" />}
-                {item}
-                <span className="ml-9 h-1 w-1 rounded-full bg-accent" />
-              </motion.span>
-            )
-          })}
+      <div className="g4 fold gap-lg">
+        <div className="pad">
+          <h3 className="h3" data-r>
+            What I work on
+          </h3>
+          <p className="mut para" data-r>
+            I am now learning {learning.slice(0, -1).join(", ")} and {learning.at(-1)}.
+          </p>
+        </div>
+        <div className="acc-list cards c3">
+          {disciplines.map((item, i) => (
+            <details key={item.title} name="disciplines" open={i === 0}>
+              <summary>
+                <span className="mono mut">[0{i + 1}]</span>
+                <h4 className="h3">{item.title}</h4>
+                <span className="plus" aria-hidden="true" />
+              </summary>
+              <div className="inside split">
+                <div>
+                  <p className="lead">{item.body}</p>
+                  <p className="mono mut para">Seen in: {item.seen.join(", ")}</p>
+                </div>
+                <ul className="chips">
+                  {item.tools.map((id) => (
+                    <li key={id}>
+                      <Icon id={id} />
+                      {nameOf(id)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </section>

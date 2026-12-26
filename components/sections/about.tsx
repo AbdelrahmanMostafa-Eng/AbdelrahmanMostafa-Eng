@@ -1,105 +1,89 @@
-"use client"
+import { asset } from "@/lib/asset"
+import { scores, site } from "@/lib/site"
+import { Fact } from "../live"
+import { Label, Pill, vars } from "../ui"
 
-import { motion } from "motion/react"
-import { LuQuote } from "react-icons/lu"
-import { useGitHubProfile } from "@/lib/github"
-import { achievements, site, stats } from "@/lib/site"
-import { Reveal, Stagger, StaggerItem } from "../ui/reveal"
-import { SectionHeading } from "../ui/section-heading"
-import { BrandIcon } from "../ui/brand-icon"
+const statement =
+  "I started with race cars: calculators and simulators that show what a Formula SAE car does on track. Now I work on a newer kind of machine. AI agents can run commands on a real computer, so they need limits, a memory, and a person who can say no."
+
+const BARS = 14
 
 export function About() {
-  const { data: profile } = useGitHubProfile()
-  const bio = profile?.bio?.trim() || "Js don't be average."
-  const since = profile?.created_at ? new Date(profile.created_at).getFullYear() : 2026
-
   return (
-    <section id="about" className="relative border-t border-border py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading eyebrow="About" title="An engineer in training, with a paddock mindset." />
+    <section id="about" className="sec bone lines" data-tone="bone" data-nav="#about">
+      <div className="g4 fold">
+        <div className="pad">
+          <h2 className="sr">About</h2>
+          <Label n="01">About</Label>
+        </div>
+        <p className="h2 say c3" style={{ textTransform: "none" }}>
+          {statement.split(" ").map((word, i) => (
+            <span key={i} style={vars({ "--i": i })}>
+              {word}{" "}
+            </span>
+          ))}
+        </p>
+      </div>
 
-              <Reveal direction="left" delay={0.2} className="mt-10">
-                <figure className="relative rounded-2xl border border-border bg-surface p-6 md:p-7">
-                  <LuQuote className="absolute -top-3 left-6 h-6 w-6 rounded-md bg-background p-1 text-accent" />
-                  <blockquote className="font-display text-2xl leading-snug font-medium tracking-tight md:text-3xl">
-                    {bio}
-                  </blockquote>
-                  <figcaption className="mt-4 flex items-center gap-2 text-xs text-muted">
-                    <BrandIcon provider="github" className="h-3.5 w-3.5" />
-                    GitHub bio, pulled live from{" "}
-                    <a href={site.githubUrl} target="_blank" rel="noreferrer noopener" className="underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-accent">
-                      @{profile?.login ?? "AbdelrahmanMostafa-Eng"}
-                    </a>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <Reveal className="text-lg leading-relaxed text-muted md:text-xl" delay={0.1}>
-              <p className="text-pretty">
-                I&apos;m <span className="text-foreground">{site.fullName}</span>, a Grade 12 student in{" "}
-                {profile?.location ?? site.location}, studying in a {site.school}. I write software that
-                simulates, analyzes and optimizes systems, and I started with Formula SAE: vehicle
-                dynamics calculators, telemetry simulators and race-strategy tooling in Python.
-              </p>
-              <p className="mt-6 text-pretty">
-                My main projects now are Pharaohs, a risk check for AI coding agents, and Diarist, which
-                gives them encrypted, local memory. My goal is the BSc in Computer
-                Science and AI at the University of Gothenburg, followed by a master&apos;s in Computer
-                Science at Aalto University.
-              </p>
-              <p className="mt-6 text-pretty">
-                Shipping publicly since {since}. The project details and bio on this page are
-                read from my GitHub account when you load it.
-              </p>
-            </Reveal>
-
-            <Stagger className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4" step={0.07}>
-              {stats.map((s) => (
-                <StaggerItem key={s.label} className="group relative flex flex-col gap-1 bg-background p-5 transition-colors duration-300 hover:bg-accent-soft">
-                  <span className="eyebrow">{s.label}</span>
-                  <span className="font-display text-3xl font-semibold tabular-nums tracking-tight text-accent-ink md:text-4xl">
-                    {s.value}
-                  </span>
-                  <span className="text-xs leading-snug text-muted">{s.detail}</span>
-                </StaggerItem>
-              ))}
-            </Stagger>
-
-            <div className="mt-14">
-              <Reveal>
-                <h3 className="eyebrow">Achievements &amp; involvement</h3>
-              </Reveal>
-              <ul className="mt-5 divide-y divide-border border-y border-border">
-                {achievements.map((a, i) => (
-                  <motion.li
-                    key={a.title}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                    transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                    className="group grid grid-cols-[auto_1fr] items-baseline gap-x-5 py-4 md:grid-cols-[6rem_1fr_auto]"
-                  >
-                    <span className="text-xs text-muted tabular-nums">{a.year}</span>
-                    <div>
-                      <p className="font-medium transition-colors duration-300 group-hover:text-accent-ink">{a.title}</p>
-                      <p className="mt-0.5 text-sm text-muted">{a.detail}</p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="hidden h-px w-8 bg-border transition-all duration-500 group-hover:w-14 group-hover:bg-accent md:block"
-                    />
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
+      <div className="g4 fold gap-lg">
+        <div className="pad" data-r="up">
+          <img
+            className="photo"
+            src={asset("/images/profile.webp")}
+            width={460}
+            height={460}
+            alt="Folds of sand and blue water, the picture on my GitHub profile"
+            decoding="async"
+            fetchPriority="low"
+          />
+        </div>
+        <div className="from3 pad" data-r>
+          <p>
+            I study in an American curriculum at a Cognia-accredited school, and my GPA has stayed at 4.0. Next I want
+            to study Computer Science and AI at the University of Gothenburg, and I plan to apply for 2027.
+          </p>
+          <p className="para">
+            I publish my projects with their source code, so you can check anything you read here. I have been on GitHub
+            since <Fact of="since" />.
+          </p>
+          <div className="actions para">
+            <Pill href="#contact" full>
+              Work with me
+            </Pill>
+            <Pill href={site.linkedinUrl}>LinkedIn</Pill>
           </div>
         </div>
+        <figure className="quote" data-r style={vars({ "--d": 1 })}>
+          <blockquote className="lead">
+            <Fact of="bio" />
+          </blockquote>
+          <figcaption className="mono mut para">My GitHub bio, read live</figcaption>
+        </figure>
+      </div>
+
+      <div className="gap-lg">
+        <h3 className="mono mut">Scores</h3>
+        <dl className="g4 half scores">
+          {scores.map((score, i) => {
+            const full = Math.round(score.share * BARS)
+            return (
+              <div key={score.label} className="score" style={vars({ "--i": i })} data-r>
+                <dt className="mono">{score.label}</dt>
+                <dd>
+                  <span className="big">{score.value}</span>
+                  <span className="note mut">{score.detail}</span>
+                  <span className="bars" aria-hidden="true">
+                    {Array.from({ length: BARS }, (_, bar) => {
+                      const place = BARS - bar
+                      return <i key={bar} className={place === full ? "t" : place < full ? "f" : undefined} />
+                    })}
+                  </span>
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
+        <p className="mono mut">Each column is filled to the share of the top possible score.</p>
       </div>
     </section>
   )

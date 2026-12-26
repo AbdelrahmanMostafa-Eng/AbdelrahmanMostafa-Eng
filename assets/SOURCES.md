@@ -24,3 +24,10 @@ Files ending in `-dark` are for GitHub's dark theme. Two of them are adjusted so
 - **Project icons** (`assets/icons/projects/`): the real icons of Pharaohs, Diarist, LureRadar and FieldShift, taken from their repositories. Projects without an icon use a plain Octicon.
 - **Language bar** (`assets/icons/languages/`): drawn by `.github/scripts/update-readme.py` from GitHub's language counts for the projects listed in that script.
 - **Typed line** (`assets/icons/typing.svg`): made for this profile. The lettering is [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License.
+- **Contribution calendar** (`assets/live/`): drawn by the same script from GitHub's contribution data.
+
+## Website
+
+- **Typefaces**: [TASA Orbiter](https://github.com/google/fonts/tree/main/ofl/tasaorbiter) and [Geist Mono](https://github.com/vercel/geist-font), both under the SIL Open Font License.
+- **Technology logos** (`public/icons/tech.svg`): one-colour versions from Simple Icons, Devicon, Lobe Icons and Octicons.
+- **Project pictures** (`public/shots/`): screenshots of the live project sites, retaken by `.github/scripts/shots.mjs` after a release.
