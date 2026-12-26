@@ -6,7 +6,6 @@ export const hidden = ["LureRadar"]
 export const site = {
   name: "Abdelrahman Mostafa",
   fullName: "Abdelrahman Mostafa Abouelkhair",
-  initials: "AM",
   role: "Aspiring Computer Scientist and Engineer",
   headline: "Security tools, web apps and race car simulators.",
   description:

@@ -4,6 +4,19 @@ import { asset } from "@/lib/asset"
 /** Sets CSS custom properties, such as the order of a staggered item. */
 export const vars = (values: Record<string, string | number>) => values as CSSProperties
 
+/**
+ * The logo of this site: a pyramid that is an A, with a doorway that makes an M of its foot.
+ * The same drawing is in public/mark.svg and the icons beside it, there on a square.
+ */
+export function Mark() {
+  return (
+    <svg className="mark" viewBox="4 5 24 21" aria-hidden="true">
+      <path d="M16 5 28 26H22V18L16 24 10 18V26H4Z" />
+      <path className="shade" d="M16 5 28 26H22V18L16 24Z" />
+    </svg>
+  )
+}
+
 /** A logo or symbol from the one shared sprite, in the current text colour. */
 export function Icon({ id }: { id: string }) {
   return (

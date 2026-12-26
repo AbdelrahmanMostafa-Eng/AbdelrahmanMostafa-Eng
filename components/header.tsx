@@ -5,7 +5,7 @@ import { asset } from "@/lib/asset"
 import { nav, site } from "@/lib/site"
 import { paintBars, switchTheme } from "@/lib/theme"
 import { Clock } from "./live"
-import { Icon } from "./ui"
+import { Icon, Mark } from "./ui"
 
 function ThemeToggle() {
   useEffect(() => paintBars(), [])
@@ -66,9 +66,7 @@ export function Header({ home = true }: { home?: boolean }) {
     <header className={`header ${tone}`}>
       <div className="g4 bar">
         <a href={home ? "#top" : asset("/")} className="brand">
-          <span className="mark" aria-hidden="true">
-            {site.initials}
-          </span>
+          <Mark />
           <span className="hide-s">{site.name}</span>
           <span className="sr">back to the top</span>
         </a>
@@ -122,9 +120,7 @@ export function Header({ home = true }: { home?: boolean }) {
       <dialog ref={menu} className="menu ink" aria-label="Menu">
         <div className="top">
           <span className="brand">
-            <span className="mark" aria-hidden="true">
-              {site.initials}
-            </span>
+            <Mark />
           </span>
           <button type="button" className="mono burger" onClick={() => menu.current?.close()}>
             Close <span aria-hidden="true">×</span>
