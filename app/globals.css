@@ -2086,12 +2086,17 @@ details[open] .plus::after {
   height: 1rem;
 }
 
-.chat header {
+.chat-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.35rem 1rem;
+  padding: 0.35rem 1rem 0.35rem 0.7rem;
   border-bottom: 1px solid var(--line);
+}
+
+.orb {
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
 .links {
@@ -2130,50 +2135,129 @@ details[open] .plus::after {
   border: 1px solid rgb(244 243 232 / 0.28);
   border-bottom: 2px solid var(--acc);
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
-  animation: pop 0.45s var(--out);
+  clip-path: inset(-6rem);
+  transition:
+    clip-path 0.55s var(--out),
+    translate 0.55s var(--out),
+    display 0.55s allow-discrete;
 }
 
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(-16px);
+/* It unrolls from under the header, and rolls up again where the browser can wait for that. */
+.chat[hidden] {
+  display: none;
+  pointer-events: none;
+  clip-path: inset(-6rem -6rem 100%);
+  translate: 0 -1rem;
+  transition-duration: 0.3s;
+}
+
+@starting-style {
+  .chat:not([hidden]) {
+    clip-path: inset(-6rem -6rem 100%);
+    translate: 0 -1rem;
   }
 }
 
 .log {
+  position: relative;
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   font-size: 0.9375rem;
+  scrollbar-width: none;
 }
 
-.log .you {
-  align-self: flex-end;
+.turn {
+  position: relative;
+}
+
+.turn canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.turn .you {
+  width: fit-content;
   max-width: 85%;
+  margin: 0 0 1rem auto;
   padding: 0.5rem 0.8rem;
+  overflow-wrap: anywhere;
   background: var(--acc);
   color: var(--on-acc);
+  animation: say 0.5s var(--out) backwards;
+}
+
+.reply > p {
+  overflow-wrap: anywhere;
+}
+
+/* Every word lights up when the sand reaches it (lib/pour.ts), then cools down. */
+.w {
+  animation: land 0.75s calc(var(--wait) + var(--i) * var(--step)) backwards;
+}
+
+.w.fact {
+  color: var(--acc);
+}
+
+.after {
+  animation: after 0.5s calc(var(--wait) + var(--n) * var(--step) + var(--k) * 90ms + 120ms) var(--out) backwards;
+}
+
+.reply .status {
+  margin-top: 0.75rem;
+}
+
+@keyframes say {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    color: var(--acc);
+  }
+  30% {
+    opacity: 1;
+    color: var(--acc);
+  }
+}
+
+@keyframes after {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
 }
 
 .sugg {
   display: flex;
+  flex-wrap: wrap;
+  align-content: end;
   gap: 0.35rem;
+  min-height: 5.6rem;
   padding: 0 1rem 0.75rem;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .sugg button {
-  flex: none;
   min-height: 2.25rem;
   padding: 0 0.75rem;
   font-size: 0.8125rem;
   border: 1px solid var(--line);
   transition: border-color 0.2s;
+  animation: after 0.5s var(--out) backwards;
 }
 
 .sugg button:hover {
@@ -2229,12 +2313,6 @@ details[open] .plus::after {
   height: 100%;
   background: none;
   pointer-events: none;
-}
-
-@media print {
-  .cursor {
-    display: none;
-  }
 }
 
 /* ---------- Short screens ---------- */
@@ -2555,5 +2633,81 @@ details[open] .plus::after {
 
   .intro .curtain {
     display: none;
+  }
+}
+
+/* ---------- On paper ---------- */
+
+/* Dark ink on white, everything shown, and nothing that floats over the text. */
+@media print {
+  * {
+    print-color-adjust: exact;
+  }
+
+  .ink,
+  .bone,
+  .loud,
+  html:not(.light) .bone {
+    --bg: #fff;
+    --bg2: #fff;
+    --fg: #0b0c09;
+    --mut: #45463e;
+    --line: rgb(11 12 9 / 0.2);
+    --acc: #456200;
+    --acc-t: #456200;
+    --on-acc: #fff;
+  }
+
+  html,
+  .panel.panel,
+  .term,
+  .frame,
+  .frame .bar {
+    background: #fff;
+  }
+
+  .skip,
+  .cursor,
+  .chat,
+  .curtain,
+  .progress,
+  .header .tools,
+  .object,
+  .shapes {
+    display: none !important;
+  }
+
+  .header {
+    position: static;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .js [data-r],
+  .js [data-r="up"] > *,
+  .js .heat .days {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .acc-list details::details-content {
+    height: auto;
+    opacity: 1;
+    content-visibility: visible;
+    transition: none;
+  }
+
+  .say span {
+    animation: none;
+  }
+
+  .card,
+  .win,
+  .step,
+  details {
+    break-inside: avoid;
   }
 }

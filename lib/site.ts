@@ -191,6 +191,11 @@ export const moreProjects = [
   },
 ]
 
+const titles: Record<string, string> = Object.fromEntries(
+  [...mainProjects, ...moreProjects].map((project) => [project.repo, project.title]),
+)
+export const titleOf = (repo: string) => titles[repo] ?? repo
+
 export const disciplines = [
   {
     title: "Cybersecurity",

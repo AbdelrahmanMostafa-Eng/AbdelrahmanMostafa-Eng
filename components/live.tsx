@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ago, day, lastPush, latestRelease, refresh, repoOf, useLive } from "@/lib/live"
-import { mainProjects, moreProjects, site } from "@/lib/site"
+import { site, titleOf } from "@/lib/site"
 
 /** Starts the live updates once the page has settled. */
 export function LiveSync() {
@@ -90,11 +90,6 @@ export function Stars({ repo }: { repo: string }) {
     ? `${found.stars} ${found.stars === 1 ? "star" : "stars"}, ${found.forks} ${found.forks === 1 ? "fork" : "forks"}`
     : null
 }
-
-const titles: Record<string, string> = Object.fromEntries(
-  [...mainProjects, ...moreProjects].map((project) => [project.repo, project.title]),
-)
-export const titleOf = (repo: string) => titles[repo] ?? repo
 
 export function NewestRelease() {
   const release = useLive().releases[0]
