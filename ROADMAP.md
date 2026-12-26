@@ -44,7 +44,7 @@ My academic and technical plan. These are goals: I have not been admitted to eit
 
 I also have other, smaller projects, including [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift), [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar), [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator), [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) and [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) (in development, no public code yet). [See all repositories](https://github.com/AbdelrahmanMostafa-Eng?tab=repositories).
 
-## Areas I am developing
+## Interests
 
 - **Computing:** computer science, artificial intelligence, software engineering, systems design
 - **Security and systems:** cybersecurity, secure systems, embedded systems
