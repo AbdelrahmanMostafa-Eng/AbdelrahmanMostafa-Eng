@@ -109,12 +109,12 @@ export function Cursor() {
         const { box } = shape
         // Every second grain swims against the others, a little further out.
         const outer = i % 2
-        const gap = (4 + outer * 4) * squeeze + Math.sin(part * 40 + t * 3) * 0.9
+        const gap = (4 + outer * 4) * squeeze + Math.sin(part * 40 + t * 2) * 0.9
         const w = box.width + gap * 2
         const h = box.height + gap * 2
         const r = Math.max(3, Math.min(shape.round + gap, w / 2, h / 2))
         const length = 2 * (w + h) - (8 - TAU) * r
-        const s = part * length + (outer ? -1 : 1) * t * (34 + length * 0.045)
+        const s = part * length + (outer ? -1 : 1) * t * (21 + length * 0.028)
         const [x, y] = edge(((s % length) + length) % length, box.left - gap, box.top - gap, w, h, r)
         return [x, y, outer ? 0.45 : 1]
       }

@@ -25,7 +25,7 @@ export function Contact() {
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
-    const { name, email, message } = Object.fromEntries(new FormData(form)) as Record<string, string>
+    const { name, email, message, _gotcha } = Object.fromEntries(new FormData(form)) as Record<string, string>
 
     if (!site.formspreeId) {
       const subject = encodeURIComponent(`Message from ${name}`)
@@ -40,7 +40,7 @@ export function Contact() {
       const response = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, _gotcha }),
       })
       setStatus(response.ok ? "sent" : "error")
       if (response.ok) form.reset()
@@ -63,7 +63,7 @@ export function Contact() {
     <section id="contact" className="sec loud lines" data-tone="loud" data-nav="#contact">
       <div className="g4 fold">
         <div className="pad">
-          <Label n="09">Contact</Label>
+          <Label n="10">Contact</Label>
         </div>
         <h2 className="h1 c3" data-r>
           Have something worth building?
@@ -110,14 +110,25 @@ export function Contact() {
             <span className="mono">Message</span>
             <textarea name="message" required rows={4} placeholder="What are you working on?" />
           </label>
+          {/* People never see this field. Whoever fills it in is a program, and Formspree drops the message. */}
+          <input name="_gotcha" type="text" className="trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button type="submit" className="btn" disabled={status === "sending"}>
             <span aria-live="polite">{messages[status]}</span>
             <Pixels />
           </button>
           <p className="mono mut">
-            {site.formspreeId
-              ? "It goes straight to my inbox."
-              : "This opens your email app with the message filled in."}
+            {!site.formspreeId ? (
+              "This opens your email app with the message filled in."
+            ) : status === "error" ? (
+              <>
+                Or write to{" "}
+                <a className="link break" href={`mailto:${site.email}`}>
+                  {site.email}
+                </a>
+              </>
+            ) : (
+              "It goes straight to my inbox."
+            )}
           </p>
         </form>
       </div>

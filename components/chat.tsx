@@ -1,6 +1,7 @@
 "use client"
 
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react"
+import { linkTo } from "@/lib/asset"
 import { answer, suggest, type Answer } from "@/lib/assistant"
 import { grainPaths, knot } from "@/lib/knot"
 import { useLive } from "@/lib/live"
@@ -88,7 +89,7 @@ function Turn({ question, reply, leave }: Exchange & { leave: () => void }) {
                   key={link.href}
                   className="link acc after"
                   style={vars({ "--k": i })}
-                  href={link.href}
+                  href={linkTo(link.href)}
                   onClick={() => link.href.startsWith("#") && leave()}
                   {...(web ? { target: "_blank", rel: "noreferrer" } : {})}
                 >
@@ -111,7 +112,7 @@ function Turn({ question, reply, leave }: Exchange & { leave: () => void }) {
 }
 
 /** Questions answered in the browser, without a server. */
-export function Chat({ open, close }: { open: boolean; close: () => void }) {
+export function Chat({ open, close, first }: { open: boolean; close: () => void; first?: { question: string } }) {
   const live = useLive()
   const [turns, setTurns] = useState([hello])
   const log = useRef<HTMLDivElement>(null)
@@ -145,6 +146,14 @@ export function Chat({ open, close }: { open: boolean; close: () => void }) {
     stir.current = 1.6
     setTurns((all) => [...all, { question, reply: answer(question, live) }])
   }
+
+  // A question that came from the search.
+  const taken = useRef<typeof first>(undefined)
+  useEffect(() => {
+    if (!first || taken.current === first) return
+    taken.current = first
+    ask(first.question)
+  })
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()

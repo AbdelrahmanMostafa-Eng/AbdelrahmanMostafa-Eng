@@ -1,4 +1,4 @@
-import { achievements } from "@/lib/site"
+import { achievements, certificates } from "@/lib/site"
 import { Label, vars } from "../ui"
 
 export function Achievements() {
@@ -6,7 +6,7 @@ export function Achievements() {
     <section id="achievements" className="sec ink lines" data-tone="ink" data-nav="#pathway">
       <div className="g4 fold">
         <div className="pad">
-          <Label n="06">Achievements</Label>
+          <Label n="07">Achievements</Label>
         </div>
         <h2 className="h2 c3" data-r>
           The record <span className="acc">so far</span>
@@ -41,6 +41,28 @@ export function Achievements() {
             </ul>
           </div>
         ))}
+        {certificates.length > 0 && (
+          <div id="certificates" className="g4 fold">
+            <h3 className="year h2">
+              <i>[</i>Proof<i>]</i>
+            </h3>
+            <ul className="c3 from2">
+              {certificates.map((certificate, i) => (
+                <li key={certificate.title} className="win" data-r style={vars({ "--d": i })}>
+                  <h4 className="h3">{certificate.title}</h4>
+                  <p className="mut">
+                    {certificate.by}, {certificate.date}.{" "}
+                    {certificate.url && (
+                      <a className="link fg" href={certificate.url} target="_blank" rel="noreferrer">
+                        See the certificate
+                      </a>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )

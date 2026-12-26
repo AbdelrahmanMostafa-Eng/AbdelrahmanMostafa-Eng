@@ -3,6 +3,7 @@ import { asset } from "@/lib/asset"
 import { GITHUB_USER, mainProjects, moreProjects } from "@/lib/site"
 import { MemoryDemo, VerdictDemo } from "../demo"
 import { Pushed, Stars, Version } from "../live"
+import { Swarm } from "../sand"
 import { Label, Mega, Pill } from "../ui"
 
 const demos: Record<string, { title: string; demo: React.ReactNode }> = {
@@ -10,7 +11,7 @@ const demos: Record<string, { title: string; demo: React.ReactNode }> = {
   diarist: { title: "Try it: pick a step", demo: <MemoryDemo /> },
 }
 
-const host = (url: string) => url.replace("https://", "")
+const repos = mainProjects.map((project) => project.repo)
 
 export function Projects() {
   return (
@@ -23,9 +24,11 @@ export function Projects() {
           <div className="pad">
             <Label n="02">Main projects</Label>
           </div>
-          <h2 className="h2 c3" data-r>
+          <h2 className="h2 c2" data-r>
             Released and <span className="acc">open source</span>
           </h2>
+          {/* The sand starts here and settles again in the space each project keeps for it. */}
+          <div className="slot" data-slot aria-hidden="true" />
         </div>
       </div>
 
@@ -45,13 +48,15 @@ export function Projects() {
                 <p className="lead">{project.line}</p>
                 <p className="mut body">{project.body}</p>
                 <div className="actions">
-                  <Pill href={project.site} full>
-                    Visit the site
+                  <Pill href={asset(`/${project.repo}/`)} full>
+                    How it works
                   </Pill>
+                  <Pill href={project.site}>Visit the site</Pill>
                   <Pill href={`https://github.com/${GITHUB_USER}/${project.repo}`}>Source</Pill>
                   <Pill href={project.install}>Install</Pill>
                   {project.extra && <Pill href={project.extra.url}>{project.extra.label}</Pill>}
                 </div>
+                <div className="slot" data-slot aria-hidden="true" />
                 <dl className="rows mono facts">
                   {project.facts.map((fact) => (
                     <div key={fact.label}>
@@ -68,9 +73,9 @@ export function Projects() {
                 </dl>
               </div>
               <div className="right c2">
-                <a className="frame" href={project.site} target="_blank" rel="noreferrer">
+                <a className="frame" data-shot={project.repo} href={asset(`/${project.repo}/`)}>
                   <span className="bar mono mut">
-                    {host(project.site)} <span aria-hidden="true">↗</span>
+                    Inside {project.title} <span aria-hidden="true">→</span>
                   </span>
                   <img
                     src={asset(project.shot)}
@@ -88,6 +93,7 @@ export function Projects() {
           </article>
         </Fragment>
       ))}
+      <Swarm repos={repos} />
     </section>
   )
 }

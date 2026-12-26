@@ -60,6 +60,8 @@ LEVELS = {
     "FOURTH_QUARTILE": 4,
 }
 CALENDAR = """query($login: String!) { user(login: $login) { contributionsCollection {
+  totalCommitContributions totalPullRequestContributions totalIssueContributions
+  totalPullRequestReviewContributions totalRepositoryContributions restrictedContributionsCount
   contributionCalendar { totalContributions weeks { contributionDays {
     date contributionCount contributionLevel } } } } } }"""
 
@@ -129,9 +131,68 @@ def releases():
                         "tag": r["tag_name"],
                         "url": r["html_url"],
                         "publishedAt": r["published_at"],
+                        "notes": highlights(r["body"] or ""),
                     }
                 )
     return sorted(found, key=lambda r: r["publishedAt"], reverse=True)[:12]
+
+
+def plain(text):
+    """Markdown without its marks."""
+    text = re.sub(r"\[!\[.*?\]\(.*?\)\]\(.*?\)|!\[.*?\]\(.*?\)", "", text)
+    # A link that is only a number, such as [#52](...), says nothing without its page.
+    text = re.sub(r"\[(?:Issue |PR )?#\d+\]\(.*?\)", "", text)
+    text = re.sub(r"\[(.*?)\]\(.*?\)", r"\1", text)
+    return re.sub(r"\s+", " ", re.sub(r"\*\*|`|<[^>]+>", "", text)).strip()
+
+
+def opening(text, enough=45, most=215):
+    """The first sentence, and the second as well when the first is very short."""
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z\"'])", plain(text))
+    said = sentences[0]
+    if len(said) < enough and len(sentences) > 1 and len(said + sentences[1]) < most:
+        said += " " + sentences[1]
+    return said if len(said) <= most else said[: said.rfind(" ", 0, most)].rstrip(",;:") + "…"
+
+
+def highlights(notes, most=3):
+    """Up to three things that are new, taken from the text of a release."""
+    notes = re.sub(r"```.*?```", "", notes.replace("\r", ""), flags=re.S)
+    parts = re.split(r"^#+ *(.*)$", notes, flags=re.M)
+    news = [
+        body
+        for title, body in zip(parts[1::2], parts[2::2])
+        if re.search(r"new|added|changed|highlight|what is in", title, re.I)
+    ]
+    for body in news:
+        points = re.findall(r"^[-*] (.+(?:\n(?:  +\S.*))*)", body, flags=re.M)
+        if points:
+            return [opening(point) for point in points[:most]]
+    text = plain(parts[0])
+    return [opening(text)] if text else []
+
+
+def threads():
+    """The newest pull requests and issues that I opened, outside this repository."""
+
+    def newest(kind, most):
+        query = f"author:{OWNER}+is:public+is:{kind}"
+        found = call(f"search/issues?q={query}&sort=created&order=desc&per_page=50")["items"]
+        return [
+            {
+                "kind": kind,
+                "repo": t["repository_url"].rsplit("/", 1)[1],
+                "number": t["number"],
+                "title": t["title"],
+                "url": t["html_url"],
+                "state": "merged" if (t.get("pull_request") or {}).get("merged_at") else t["state"],
+                "at": t["created_at"],
+            }
+            for t in found
+            if not t["repository_url"].endswith(f"/{OWNER}/{OWNER}")
+        ][:most]
+
+    return newest("pr", 3) + newest("issue", 2)
 
 
 def languages():
@@ -154,7 +215,8 @@ def contributions():
     answer = call("graphql", body)
     if answer.get("errors"):
         raise RuntimeError(answer["errors"][0]["message"])
-    calendar = answer["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    collection = answer["data"]["user"]["contributionsCollection"]
+    calendar = collection["contributionCalendar"]
     days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
     counts = [day["contributionCount"] for day in days]
     return {
@@ -163,6 +225,14 @@ def contributions():
         "counts": counts,
         "levels": "".join(str(LEVELS[day["contributionLevel"]]) for day in days),
         **streaks(counts),
+        "kinds": {
+            "commits": collection["totalCommitContributions"],
+            "pulls": collection["totalPullRequestContributions"],
+            "issues": collection["totalIssueContributions"],
+            "reviews": collection["totalPullRequestReviewContributions"],
+            "repositories": collection["totalRepositoryContributions"],
+            "private": collection["restrictedContributionsCount"],
+        },
     }
 
 
@@ -194,6 +264,7 @@ def collect(old):
         "releases": releases,
         "languages": languages,
         "contributions": contributions,
+        "threads": threads,
     }
     for name, fetch in parts.items():
         try:
@@ -299,10 +370,18 @@ def update_readme(data):
             ("days in the current streak", calendar["currentStreak"]),
             ("days in the longest streak", calendar["longestStreak"]),
         ]
-        cells = "\n".join(
+        if kinds := calendar.get("kinds"):
+            facts += [
+                ("commits", f"{kinds['commits']:,}"),
+                ("pull requests opened", f"{kinds['pulls']:,}"),
+                ("issues opened", f"{kinds['issues']:,}"),
+                ("pull request reviews", f"{kinds['reviews']:,}"),
+            ]
+        cells = [
             f'<td align="center" width="25%"><strong>{value}</strong><br><sub>{label}</sub></td>'
             for label, value in facts
-        )
+        ]
+        rows = "\n</tr>\n<tr>\n".join("\n".join(cells[i : i + 4]) for i in range(0, len(cells), 4))
         alt = f"Contribution calendar: {facts[0][1]} contributions in the last year"
         text = replace(
             text,
@@ -310,7 +389,7 @@ def update_readme(data):
             '\n<tr>\n<td colspan="4"><picture><source media="(prefers-color-scheme: dark)"'
             ' srcset="assets/live/contributions-dark.svg">'
             f'<img src="assets/live/contributions.svg" alt="{alt}" width="1000"></picture></td>'
-            f"\n</tr>\n<tr>\n{cells}\n</tr>\n",
+            f"\n</tr>\n<tr>\n{rows}\n</tr>\n",
         )
     README.write_text(text, encoding="utf-8")
 

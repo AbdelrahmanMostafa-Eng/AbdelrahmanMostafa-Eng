@@ -7,7 +7,7 @@ export function Faq() {
     <section id="questions" className="sec ink lines" data-tone="ink" data-nav="#contact">
       <div className="g4 fold">
         <div className="pad">
-          <Label n="08">Questions</Label>
+          <Label n="09">Questions</Label>
         </div>
         <div className="c3">
           <h2 className="h2" data-r>

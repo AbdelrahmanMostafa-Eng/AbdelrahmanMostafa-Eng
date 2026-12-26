@@ -14,7 +14,17 @@ export type Repo = {
   forks: number
   pushedAt: string
 }
-export type Release = { repo: string; tag: string; url: string; publishedAt: string }
+export type Release = { repo: string; tag: string; url: string; publishedAt: string; notes?: string[] }
+/** A pull request or an issue. */
+export type Thread = {
+  kind: string
+  repo: string
+  number: number
+  title: string
+  url: string
+  state: string
+  at: string
+}
 export type Calendar = {
   from: string
   total: number
@@ -23,6 +33,7 @@ export type Calendar = {
   currentStreak: number
   longestStreak: number
   activeDays: number
+  kinds?: Record<"commits" | "pulls" | "issues" | "reviews" | "repositories" | "private", number>
 }
 export type Live = {
   generatedAt: string
@@ -40,6 +51,7 @@ export type Live = {
   releases: Release[]
   languages: { name: string; share: number; colour: string }[]
   contributions: Calendar
+  threads?: Thread[] | null
 }
 
 // Three layers, each fresher than the last:

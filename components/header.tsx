@@ -3,30 +3,14 @@
 import { useEffect, useRef, useState } from "react"
 import { asset } from "@/lib/asset"
 import { nav, site } from "@/lib/site"
+import { paintBars, switchTheme } from "@/lib/theme"
 import { Clock } from "./live"
 import { Icon } from "./ui"
 
-/** The browser's own bars take the colour of the page. */
-const paintBars = (light: boolean) =>
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f2f1e6" : "#070806")
-
 function ThemeToggle() {
-  useEffect(() => paintBars(document.documentElement.classList.contains("light")), [])
+  useEffect(() => paintBars(), [])
   return (
-    <button
-      type="button"
-      className="icon"
-      aria-label="Switch between light and dark"
-      onClick={() => {
-        const light = document.documentElement.classList.toggle("light")
-        paintBars(light)
-        try {
-          localStorage.setItem("theme", light ? "light" : "dark")
-        } catch {
-          // The choice then lasts until the page is closed.
-        }
-      }}
-    >
+    <button type="button" className="icon" aria-label="Switch between light and dark" onClick={switchTheme}>
       <span className="when-light">
         <Icon id="moon" />
       </span>
@@ -103,17 +87,25 @@ export function Header({ home = true }: { home?: boolean }) {
               ))}
             </ul>
           </nav>
-          {home && (
-            <button
-              type="button"
-              className="ask mono"
-              aria-label="Ask me a question"
-              onClick={() => dispatchEvent(new Event("ask"))}
-            >
-              <Icon id="chat" />
-              <span className="txt">Ask me</span>
-            </button>
-          )}
+          <button
+            type="button"
+            className="ask mono"
+            aria-label="Ask me a question"
+            onClick={() => dispatchEvent(new Event("ask"))}
+          >
+            <Icon id="chat" />
+            <span className="txt">Ask me</span>
+          </button>
+          <button
+            type="button"
+            className="icon find hide-s"
+            aria-label="Search this site"
+            aria-keyshortcuts="Control+K Meta+K"
+            title="Search (Ctrl K)"
+            onClick={() => dispatchEvent(new Event("find"))}
+          >
+            <Icon id="search" />
+          </button>
           <ThemeToggle />
           <button
             type="button"
@@ -152,6 +144,17 @@ export function Header({ home = true }: { home?: boolean }) {
             ))}
           </ul>
         </nav>
+        <button
+          type="button"
+          className="pill start"
+          onClick={() => {
+            menu.current?.close()
+            dispatchEvent(new Event("find"))
+          }}
+        >
+          <Icon id="search" />
+          Search this site
+        </button>
         <p className="mono mut">
           {site.location} / <Clock />
         </p>

@@ -39,6 +39,14 @@ export const scores = [
   { value: "34", label: "ACT Biology", detail: "Subject test, out of 36", share: 34 / 36 },
 ]
 
+/** What somebody with ten seconds should know. */
+export const glance = [
+  { label: "GPA", value: "4.0", detail: "American Diploma, Grade 12", href: "#about" },
+  { label: "SAT", value: "1490", detail: "780 Math, one sitting", href: "#about" },
+  { label: "Main projects", value: "2 released", detail: "Pharaohs and Diarist, open source", href: "#projects" },
+  { label: "Goal for 2027", value: "Gothenburg", detail: "BSc Computer Science and AI", href: "#pathway" },
+]
+
 export type MainProject = {
   repo: string
   title: string
@@ -308,6 +316,9 @@ export const achievements: {
     ],
   },
 ]
+
+/** Shown under the achievements as soon as there is one. `url` is the page that proves it. */
+export const certificates: { title: string; by: string; date: string; url?: string }[] = []
 
 export const pathway: {
   when: string

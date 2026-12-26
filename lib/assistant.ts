@@ -103,6 +103,7 @@ const intents: Intent[] = [
       text: `Pharaohs is a risk check for AI coding agents. It rates a command before it runs, then lets it through, asks you first or refuses. The latest release is ${latestRelease(live, "pharaohs")?.tag ?? "on GitHub"}.`,
       live: true,
       links: [
+        { label: "How it works", href: "/pharaohs/" },
         { label: "Pharaohs site", href: "https://pharaohs-agents.vercel.app" },
         { label: "Try the demo", href: "#pharaohs" },
       ],
@@ -114,6 +115,7 @@ const intents: Intent[] = [
       text: `Diarist gives AI coding agents an encrypted memory that stays inside the project. The latest release is ${latestRelease(live, "diarist")?.tag ?? "on GitHub"}, and it is on PyPI.`,
       live: true,
       links: [
+        { label: "How it works", href: "/diarist/" },
         { label: "Diarist site", href: "https://diarist-agents.vercel.app" },
         { label: "Try the demo", href: "#diarist" },
       ],
@@ -147,9 +149,13 @@ const intents: Intent[] = [
     },
   },
   {
-    patterns: [/contribution|streak|commits?\b|\bactive\b/i],
+    patterns: [/contribution|streak|commits?\b|\bactive\b|pull requests?|\bprs?\b|\bissues?\b/i],
     answer: ({ contributions: c }) => ({
-      text: `${c.total.toLocaleString("en-US")} contributions in the last year, on ${c.activeDays} days. The current streak is ${c.currentStreak} days and the longest is ${c.longestStreak}.`,
+      text: `${c.total.toLocaleString("en-US")} contributions in the last year, on ${c.activeDays} days. ${
+        c.kinds
+          ? `They include ${c.kinds.commits} commits, ${c.kinds.pulls} pull requests and ${c.kinds.issues} issues. `
+          : ""
+      }The current streak is ${c.currentStreak} days and the longest is ${c.longestStreak}.`,
       live: true,
       links: [{ label: "Activity", href: "#activity" }],
     }),

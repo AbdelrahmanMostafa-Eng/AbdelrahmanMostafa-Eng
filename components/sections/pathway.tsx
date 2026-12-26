@@ -8,7 +8,7 @@ export function Pathway() {
     <section id="pathway" className="sec bone lines" data-tone="bone" data-nav="#pathway">
       <div className="g4 fold">
         <div className="pad">
-          <Label n="07">Pathway</Label>
+          <Label n="08">Pathway</Label>
         </div>
         <div className="c3">
           <h2 className="h2" data-r>
