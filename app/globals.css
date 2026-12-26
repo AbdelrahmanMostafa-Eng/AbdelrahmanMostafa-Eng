@@ -80,6 +80,35 @@ html:not(.light) .bone {
   --on-acc: var(--ink);
 }
 
+/* The inks of the logo: what lies in front, what lies behind, and the shadow between them. */
+.ink,
+html:not(.light) .bone {
+  --lit: #eaff9e;
+  --front: var(--lime);
+  --front-low: #a5da00;
+  --back: #a9dd05;
+  --back-low: #5f8200;
+  --under: #2c3d00;
+}
+
+html.light .bone {
+  --lit: #6f9a00;
+  --front: #587c00;
+  --front-low: #456200;
+  --back: #7c9d2c;
+  --back-low: #8dac42;
+  --under: #3a5200;
+}
+
+.loud {
+  --lit: #2b3110;
+  --front: #0b0c09;
+  --front-low: #0b0c09;
+  --back: #3c4d0c;
+  --back-low: #5a740c;
+  --under: #0b0c09;
+}
+
 .ink,
 .bone,
 .loud {
@@ -636,6 +665,7 @@ svg {
 .brand {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 0.75rem;
   padding: 0.25rem 0;
   font-weight: 700;
@@ -646,21 +676,19 @@ svg {
 
 .mark {
   flex: none;
-  width: 2rem;
-  height: 1.75rem;
-  fill: var(--acc);
+  width: 2.25rem;
+  height: auto;
 }
 
-/* The sun moves on, and one side of the pyramid lies in its light. */
-.mark .shade {
-  fill: var(--bg);
-  opacity: 0;
-  transition: opacity 0.5s var(--out);
+.mark stop {
+  transition: stop-color 0.45s var(--out);
 }
 
-a:hover > .mark .shade,
-a:focus-visible > .mark .shade {
-  opacity: 0.45;
+/* The light reaches the M as well. */
+a:hover > .mark,
+a:focus-visible > .mark {
+  --back: var(--front);
+  --back-low: var(--front-low);
 }
 
 .tools {
@@ -2504,8 +2532,7 @@ details[open] .plus::after {
 }
 
 .sign .mark {
-  width: 4.5rem;
-  height: 3.9375rem;
+  width: 5.75rem;
   margin-bottom: 1.5rem;
 }
 

@@ -1,18 +1,34 @@
-import type { CSSProperties, ReactNode } from "react"
+import { useId, type CSSProperties, type ReactNode } from "react"
 import { asset } from "@/lib/asset"
 
 /** Sets CSS custom properties, such as the order of a staggered item. */
 export const vars = (values: Record<string, string | number>) => values as CSSProperties
 
-/**
- * The logo of this site: a pyramid that is an A, with a doorway that makes an M of its foot.
- * The same drawing is in public/mark.svg and the icons beside it, there on a square.
- */
+// The logo of this site: an A and an M, woven into each other. The A lies in front and in the light, and the
+// first stroke of the M runs below it. Every stroke goes from one ink to another; see .mark in globals.css.
+// The same drawing is in public/mark.svg and the icons beside it, there on a square.
+const strokes = [
+  { d: "M16 0L26 0L10 42L0 42Z", from: "lit", to: "front", x1: 16, y1: 0, x2: 0, y2: 42 },
+  { d: "M16 0L26 0L42 42L32 42Z", from: "front", to: "front-low", x1: 16, y1: 0, x2: 32, y2: 42 },
+  { d: "M32 0L42 0L35.28 17.63L30.28 4.5Z", from: "back", to: "under", x1: 42, y1: 0, x2: 32.28, y2: 20.63 },
+  { d: "M27.72 37.5L26 42L16 42L22.72 24.37Z", from: "under", to: "front-low", x1: 27.72, y1: 31.5, x2: 18, y2: 42 },
+  { d: "M32 0L42 0L58 42L48 42Z", from: "back", to: "back-low", x1: 32, y1: 0, x2: 48, y2: 42 },
+]
+
 export function Mark() {
+  const id = useId()
+  const ink = (name: string) => ({ stopColor: `var(--${name})` })
   return (
-    <svg className="mark" viewBox="4 5 24 21" aria-hidden="true">
-      <path d="M16 5 28 26H22V18L16 24 10 18V26H4Z" />
-      <path className="shade" d="M16 5 28 26H22V18L16 24Z" />
+    <svg className="mark" viewBox="0 0 58 42" aria-hidden="true">
+      {strokes.map(({ d, from, to, ...way }, i) => (
+        <g key={d}>
+          <linearGradient id={id + i} gradientUnits="userSpaceOnUse" {...way}>
+            <stop style={ink(from)} />
+            <stop offset="1" style={ink(to)} />
+          </linearGradient>
+          <path d={d} fill={`url(#${id + i})`} />
+        </g>
+      ))}
     </svg>
   )
 }
