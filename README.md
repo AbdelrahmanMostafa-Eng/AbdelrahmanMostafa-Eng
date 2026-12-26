@@ -118,7 +118,17 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/history-dark.svg"><img src="assets/icons/ui/history.svg" alt="history icon" width="24" align="absmiddle"></picture>&nbsp; Activity</h2>
 
 <table>
-<!-- live:activity --><!-- /live -->
+<!-- live:activity -->
+<tr>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 690 contributions in the last year" width="1000"></picture></td>
+</tr>
+<tr>
+<td align="center" width="25%"><strong>690 contributions</strong><br><sub>In the last year</sub></td>
+<td align="center" width="25%"><strong>53 days</strong><br><sub>Active on</sub></td>
+<td align="center" width="25%"><strong>15 days</strong><br><sub>Current streak</sub></td>
+<td align="center" width="25%"><strong>15 days</strong><br><sub>Longest streak</sub></td>
+</tr>
+<!-- /live -->
 </table>
 
 <sub>Read from GitHub every few hours.</sub>
