@@ -24,6 +24,12 @@ I build security tools, tools that make AI coding agents safer to use, and simul
 
 </div>
 
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/person-dark.svg"><img src="assets/icons/ui/person.svg" alt="person icon" width="24" align="absmiddle"></picture>&nbsp; About me</h2>
+
+I am a Grade 12 student in a Cognia-accredited American curriculum school. I like building software that simulates, analyses and secures real systems.
+
+My main work now is security and tools for AI coding agents. I am also into motorsport and Formula SAE, and have built telemetry and vehicle dynamics tools.
+
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; Main projects</h2>
 
 <table>
@@ -88,6 +94,16 @@ Record a decision once, and later sessions can read it back. Memories stay encry
 
 <a href="https://github.com/AbdelrahmanMostafa-Eng?tab=repositories">See all repositories</a>
 
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/trophy-dark.svg"><img src="assets/icons/ui/trophy.svg" alt="trophy icon" width="24" align="absmiddle"></picture>&nbsp; Achievements and activities</h2>
+
+<table>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>GPA 4.0</strong></td><td width="58%">Grade 12, American Diploma</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT 1490</strong></td><td width="58%">780 Math and 710 Reading and Writing, in one sitting</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a> for it</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150–200+ hours</td></tr>
+</table>
+
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="24" align="absmiddle"></picture>&nbsp; Education and direction</h2>
 
 <table>
@@ -98,7 +114,7 @@ Record a decision once, and later sessions can read it back. Memories stay encry
 <strong>High school, Saudi Arabia</strong><br>
 American curriculum, Cognia-accredited
 <br><br>
-GPA 4.0. SAT 1490 in one sitting: 780 Math, 710 Reading and Writing. AP exams are not available through my school.
+Grade 12, working towards the American Diploma. AP exams are not available through my school.
 <br><br>
 </td>
 </tr>
@@ -127,6 +143,16 @@ Where I aim to apply after my bachelor's.
 </table>
 
 These are goals. I have not been admitted to either university, and neither endorses this profile. More in my [roadmap](ROADMAP.md).
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/checklist-dark.svg"><img src="assets/icons/ui/checklist.svg" alt="checklist icon" width="24" align="absmiddle"></picture>&nbsp; Goals for 2026–2027</h2>
+
+- [x] Keep a 4.0 GPA
+- [x] Build FieldShift for the NASA Space Apps Challenge 2026
+- [ ] Complete high school
+- [ ] Apply to the University of Gothenburg
+- [ ] Reach 150–200+ volunteer hours on Schoolhouse.world
+- [ ] Build Torqon, my automotive AI platform
+- [ ] Take part in more coding, AI and engineering competitions
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
@@ -217,7 +243,7 @@ These are goals. I have not been admitted to either university, and neither endo
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/telescope-dark.svg"><img src="assets/icons/ui/telescope.svg" alt="telescope icon" width="24" align="absmiddle"></picture>&nbsp; Interests</h2>
 
 <table>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/cpu-dark.svg"><img src="assets/icons/ui/cpu.svg" alt="cpu icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Computing</strong></td><td>Computer science, artificial intelligence, software engineering, systems design</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/cpu-dark.svg"><img src="assets/icons/ui/cpu.svg" alt="cpu icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Computing</strong></td><td>Computer science, artificial intelligence, software engineering, web development, systems design</td></tr>
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/shield-lock-dark.svg"><img src="assets/icons/ui/shield-lock.svg" alt="shield lock icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Security and systems</strong></td><td>Cybersecurity, secure systems, embedded systems</td></tr>
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/graph-dark.svg"><img src="assets/icons/ui/graph.svg" alt="graph icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Data and motorsport</strong></td><td>Data analysis, simulation, vehicle dynamics, motorsport technology</td></tr>
 </table>

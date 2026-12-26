@@ -23,6 +23,7 @@ My academic and technical plan. These are goals: I have not been admitted to eit
 | **School** | Cognia-accredited American curriculum school in Saudi Arabia |
 | **GPA** | 4.0 |
 | **SAT** | 1490 in one sitting (710 EBRW + 780 Math) |
+| **ACT subject tests** | Math 1: 36, Biology: 34 |
 | **AP exams** | Not available through my school |
 
 ## Goals for 2026–2027
@@ -33,6 +34,7 @@ My academic and technical plan. These are goals: I have not been admitted to eit
 - [ ] Apply to the University of Gothenburg
 - [ ] Reach 150–200+ volunteer hours on Schoolhouse.world
 - [ ] Develop Torqon, my automotive AI platform
+- [ ] Take part in more coding, AI and engineering competitions
 - [ ] Keep building projects across AI, software, security and engineering
 
 ## Main projects
@@ -46,7 +48,7 @@ I also have other, smaller projects, including [FieldShift](https://github.com/A
 
 ## Interests
 
-- **Computing:** computer science, artificial intelligence, software engineering, systems design
+- **Computing:** computer science, artificial intelligence, software engineering, web development, systems design
 - **Security and systems:** cybersecurity, secure systems, embedded systems
 - **Data and motorsport:** data analysis, simulation, vehicle dynamics, motorsport technology
 
