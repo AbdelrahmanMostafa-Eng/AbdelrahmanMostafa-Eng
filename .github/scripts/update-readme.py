@@ -108,7 +108,8 @@ def repositories():
             "pushedAt": r["pushed_at"],
         }
         for r in found
-        if not r["fork"] and not r["archived"]
+        # This repository is left out: the updates below would count as news.
+        if not r["fork"] and not r["archived"] and r["name"] != OWNER
     ]
 
 
@@ -270,10 +271,6 @@ def draw_calendar(calendar):
         )
 
 
-def plural(count, noun):
-    return f"{count:,} {noun}" + ("" if count == 1 else "s")
-
-
 def update_readme(data):
     text = README.read_text(encoding="utf-8")
     for repo in RELEASES:
@@ -294,16 +291,16 @@ def update_readme(data):
     if calendar := data["contributions"]:
         draw_calendar(calendar)
         facts = [
-            ("In the last year", plural(calendar["total"], "contribution")),
-            ("Active on", plural(calendar["activeDays"], "day")),
-            ("Current streak", plural(calendar["currentStreak"], "day")),
-            ("Longest streak", plural(calendar["longestStreak"], "day")),
+            ("contributions in the last year", f"{calendar['total']:,}"),
+            ("active days", calendar["activeDays"]),
+            ("days in the current streak", calendar["currentStreak"]),
+            ("days in the longest streak", calendar["longestStreak"]),
         ]
         cells = "\n".join(
             f'<td align="center" width="25%"><strong>{value}</strong><br><sub>{label}</sub></td>'
             for label, value in facts
         )
-        alt = f"Contribution calendar: {facts[0][1]} in the last year"
+        alt = f"Contribution calendar: {facts[0][1]} contributions in the last year"
         text = replace(
             text,
             "activity",

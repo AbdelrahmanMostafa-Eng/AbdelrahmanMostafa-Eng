@@ -21,9 +21,17 @@ jobs:
       - run: python3 .github/scripts/update-readme.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Retake the project screenshots after a release
+        continue-on-error: true
+        run: |
+          node .github/scripts/shots.mjs --check && exit 0
+          mkdir -p "$RUNNER_TEMP/shots" && cd "$RUNNER_TEMP/shots"
+          npm install --silent --no-audit --no-fund playwright sharp
+          npx playwright install --with-deps chromium
+          node "$GITHUB_WORKSPACE/.github/scripts/shots.mjs"
       - name: Commit if something changed
         run: |
-          git add README.md assets/icons/languages assets/live public/data
+          git add README.md assets/icons/languages assets/live public/data public/shots
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

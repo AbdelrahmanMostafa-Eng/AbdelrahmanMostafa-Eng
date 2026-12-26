@@ -34,6 +34,7 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_FORMSPREE_ID: ${{ secrets.FORMSPREE_ID }}
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
       - run: touch out/.nojekyll
 

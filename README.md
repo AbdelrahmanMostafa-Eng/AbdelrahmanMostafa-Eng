@@ -123,15 +123,15 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 690 contributions in the last year" width="1000"></picture></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>690 contributions</strong><br><sub>In the last year</sub></td>
-<td align="center" width="25%"><strong>53 days</strong><br><sub>Active on</sub></td>
-<td align="center" width="25%"><strong>15 days</strong><br><sub>Current streak</sub></td>
-<td align="center" width="25%"><strong>15 days</strong><br><sub>Longest streak</sub></td>
+<td align="center" width="25%"><strong>690</strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong>53</strong><br><sub>active days</sub></td>
+<td align="center" width="25%"><strong>15</strong><br><sub>days in the current streak</sub></td>
+<td align="center" width="25%"><strong>15</strong><br><sub>days in the longest streak</sub></td>
 </tr>
 <!-- /live -->
 </table>
 
-<sub>Read from GitHub every few hours.</sub>
+<sub>Updated from GitHub every three hours, here and on <a href="https://abdelrahmanmostafa-eng.vercel.app/#activity">my site</a>.</sub>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
@@ -230,13 +230,13 @@ My main work now is security and tools for AI coding agents. I am also into moto
 | C++ | Learning, no public repository yet |
 | Next.js | FieldShift, Bioacademy, portfolio site |
 | Astro | LureRadar and Pharaohs sites |
-| Three.js | Portfolio site |
+| Three.js | [Ahmed Hosny's site](https://github.com/AbdelrahmanMostafa-Eng/ahmedhosny) |
 | MapLibre | FieldShift |
 | PostgreSQL, Prisma | Bioacademy |
 | Supabase | Supported database host for Bioacademy |
 | Docker | LureRadar, Bioacademy |
 | Playwright | Pharaohs site tests |
-| v0 | Portfolio site |
+| v0 | First version of the portfolio site |
 | OpenAI Codex | Pharaohs, Diarist, portfolio site |
 
 </details>
