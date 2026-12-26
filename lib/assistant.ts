@@ -1,7 +1,8 @@
 import { ago, latestRelease, lastPush, type Live } from "./live"
-import { achievements, agents, goals, learning, site, toolkit } from "./site"
+import { achievements, agents, disciplines, goals, learning, moreProjects, site, titleOf, toolkit } from "./site"
 
-export type Answer = { text: string; links?: { label: string; href: string }[] }
+/** `live` marks an answer whose numbers come from GitHub. */
+export type Answer = { text: string; links?: { label: string; href: string }[]; live?: boolean }
 
 /** Used by the questions section and by the assistant. */
 export const faq = [
@@ -37,7 +38,59 @@ export const faq = [
 const projects = { label: "Projects", href: "#projects" }
 const contact = { label: "Contact form", href: "#contact" }
 
+/** Says what one of the smaller projects is, in the words of the projects section. */
+function project(repo: string) {
+  const found = moreProjects.find((item) => item.repo === repo)
+  if (!found) return { text: "", links: [projects] }
+  return {
+    text: `${found.title}: ${found.line[0].toLowerCase()}${found.line.slice(1)}. ${found.body}`,
+    links: [
+      ...(found.site ? [{ label: `Open ${found.title}`, href: found.site }] : []),
+      { label: "More about it", href: `#${repo.toLowerCase()}` },
+    ],
+  }
+}
+
+/** What I do in one of the fields from the skills section, and where to see it. */
+function field(title: string) {
+  const found = disciplines.find((item) => item.title === title)
+  return {
+    text: found
+      ? `${found.title}: ${found.body[0].toLowerCase()}${found.body.slice(1)} You can see it in ${list(found.seen.map((name) => name.replace("This", "this")))}.`
+      : "",
+    links: [{ label: "Skills", href: "#skills" }, projects],
+  }
+}
+
+const list = (items: string[]) => `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
+const studies = `${learning.slice(0, -1).join(", ")}, and ${learning.at(-1)}`
+
+/** The tool a question is about. GitHub is left out: it is where everything is, not only a tool. */
+function toolIn(asked: string) {
+  const words = ` ${asked.toLowerCase().replace(/[?!,;:]|\.(?=\s|$)/g, " ")} `
+  return toolkit.find((tool) => tool.id !== "github" && words.includes(` ${tool.name.toLowerCase()} `))
+}
+
 type Intent = { patterns: RegExp[]; answer: (live: Live) => Answer }
+
+const skills: Intent = {
+  patterns: [/skills?|stack|languages?|tech|tools?|python|typescript|rust|c\+\+|learning/i],
+  answer: () => ({
+    text: `Mostly Python and TypeScript, with ${list(toolkit.slice(5, 9).map((tool) => tool.name))} for the web. I am now learning ${studies}.`,
+    links: [{ label: "Toolkit", href: "#skills" }],
+  }),
+}
+
+function aboutTool(name: string, { languages }: Live): Answer {
+  const share = languages.find((language) => language.name === name)?.share
+  return {
+    text: learning.includes(name)
+      ? `I am learning ${name} now. Most of my code is in Python and TypeScript.`
+      : `Yes, ${name} is in my toolkit.${share ? ` It is ${share}% of the code in my six main repositories.` : " Most of my code is in Python and TypeScript."}`,
+    links: [{ label: "Toolkit", href: "#skills" }],
+    live: !!share,
+  }
+}
 
 const intents: Intent[] = [
   {
@@ -45,9 +98,10 @@ const intents: Intent[] = [
     answer: () => ({ text: "Hello! Ask me about my projects, my results, my plans or how to reach me." }),
   },
   {
-    patterns: [/pharaohs?/i],
+    patterns: [/phara?oh?s?|pharoah/i],
     answer: (live) => ({
       text: `Pharaohs is a risk check for AI coding agents. It rates a command before it runs, then lets it through, asks you first or refuses. The latest release is ${latestRelease(live, "pharaohs")?.tag ?? "on GitHub"}.`,
+      live: true,
       links: [
         { label: "Pharaohs site", href: "https://pharaohs-agents.vercel.app" },
         { label: "Try the demo", href: "#pharaohs" },
@@ -58,16 +112,22 @@ const intents: Intent[] = [
     patterns: [/diarist/i],
     answer: (live) => ({
       text: `Diarist gives AI coding agents an encrypted memory that stays inside the project. The latest release is ${latestRelease(live, "diarist")?.tag ?? "on GitHub"}, and it is on PyPI.`,
+      live: true,
       links: [
         { label: "Diarist site", href: "https://diarist-agents.vercel.app" },
         { label: "Try the demo", href: "#diarist" },
       ],
     }),
   },
+  { patterns: [/field ?shift|\bcrops?\b|\bfarm/i], answer: () => project("fieldshift") },
+  { patterns: [/lure ?radar|\bscam|phish|blocklist/i], answer: () => project("LureRadar") },
+  { patterns: [/telemetry|\bfsae\b|simulators?\b/i], answer: () => project("fsae-telemetry-simulator") },
+  { patterns: [/vehicle|dynamics/i], answer: () => project("vehicle-dynamics-calculator") },
+  { patterns: [/torqon/i], answer: () => project("torqon") },
   {
     patterns: [/(this|the) (site|website|page|portfolio)/i, /how.*(built|made|updated?|up to date)/i, /source code/i],
     answer: () => ({
-      text: `${faq[5].a} It is a static Next.js site, and the moving object at the top is plain WebGL.`,
+      text: `${faq[5].a} It is a static Next.js site, and the sand at the top is plain WebGL.`,
       links: [{ label: "Source", href: site.sourceUrl }],
     }),
   },
@@ -77,18 +137,20 @@ const intents: Intent[] = [
       const repo = lastPush(live)
       const release = live.releases[0]
       return {
-        text: `${repo ? `My last push was to ${repo.name}, ${ago(repo.pushedAt)}. ` : ""}${release ? `The newest release is ${release.repo} ${release.tag}, ${ago(release.publishedAt)}.` : ""}`,
+        text: `${repo ? `My last push was to ${titleOf(repo.name)}, ${ago(repo.pushedAt)}. ` : ""}${release ? `The newest release is ${titleOf(release.repo)} ${release.tag}, ${ago(release.publishedAt)}.` : ""}`,
+        live: true,
         links: [
-          ...(repo ? [{ label: `Open ${repo.name}`, href: repo.url }] : []),
+          ...(repo ? [{ label: `Open ${titleOf(repo.name)}`, href: repo.url }] : []),
           { label: "Activity", href: "#activity" },
         ],
       }
     },
   },
   {
-    patterns: [/contribution|streak|commits?\b/i],
+    patterns: [/contribution|streak|commits?\b|\bactive\b/i],
     answer: ({ contributions: c }) => ({
       text: `${c.total.toLocaleString("en-US")} contributions in the last year, on ${c.activeDays} days. The current streak is ${c.currentStreak} days and the longest is ${c.longestStreak}.`,
+      live: true,
       links: [{ label: "Activity", href: "#activity" }],
     }),
   },
@@ -114,8 +176,10 @@ const intents: Intent[] = [
           },
   },
   {
-    patterns: [/\b(ai|agents?|claude|copilot|codex|cursor|manus|v0|antigravity)\b/i],
-    answer: () => ({ text: faq[4].a, links: [{ label: "Toolkit", href: "#skills" }] }),
+    patterns: [
+      /^(are|do|have|did) you (?!.*\b(plan|want|hope|going|apply)).*(universit|college|gothenburg|aalto|enrolled|admitted|accepted)/i,
+    ],
+    answer: () => ({ text: faq[1].a, links: [{ label: "Pathway", href: "#pathway" }] }),
   },
   {
     patterns: [
@@ -128,6 +192,10 @@ const intents: Intent[] = [
         { label: "Roadmap", href: site.roadmapUrl },
       ],
     }),
+  },
+  {
+    patterns: [/\b(ai|agents?|claude|copilot|codex|cursor|manus|v0|antigravity)\b/i],
+    answer: () => ({ text: faq[4].a.replace(/^Yes, /, ""), links: [{ label: "Toolkit", href: "#skills" }] }),
   },
   {
     patterns: [/goals?/i],
@@ -158,19 +226,22 @@ const intents: Intent[] = [
     patterns: [/projects?|repos?|portfolio|what.*(build|made?|working on)/i],
     answer: ({ profile }) => ({
       text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift, LureRadar and two vehicle simulators. In total I have ${profile.publicRepos} public repositories.`,
+      live: true,
       links: [projects, { label: "GitHub", href: site.githubUrl }],
     }),
   },
+  { patterns: [/secur|cyber|hack/i], answer: () => field("Cybersecurity") },
+  { patterns: [/web ?(dev|apps?|sites?)|front-?end/i], answer: () => field("Web development") },
+  { patterns: [/motorsport|formula|rac(e|ing)\b|\bcars?\b/i], answer: () => field("Simulation and vehicle dynamics") },
+  { patterns: [/data analysis|charts?\b/i], answer: () => field("Telemetry and data analysis") },
   {
-    patterns: [/skills?|stack|languages?|tech|tools?|python|typescript|rust|c\+\+|learning/i],
+    patterns: [/learn/i],
     answer: () => ({
-      text: `Mostly Python and TypeScript, with ${toolkit
-        .slice(5, 9)
-        .map((tool) => tool.name)
-        .join(", ")} for the web. I am learning ${learning.slice(0, -1).join(", ")} and ${learning.at(-1)}.`,
-      links: [{ label: "Toolkit", href: "#skills" }],
+      text: `I am now learning ${studies}.`,
+      links: [{ label: "Skills", href: "#skills" }],
     }),
   },
+  skills,
   {
     patterns: [/where|location|country|saudi|time ?zone/i],
     answer: ({ profile }) => ({ text: `${profile.location ?? site.location}, three hours ahead of UTC.` }),
@@ -188,19 +259,35 @@ const intents: Intent[] = [
   },
 ]
 
-export const suggestions = [
+const questions = [
   "Who are you?",
   "What do you build?",
   "What's your latest release?",
   "Are you open to internships?",
   "What are your plans?",
+  "How active are you on GitHub?",
+  "What is LureRadar?",
+  "What are you learning?",
+  "Which AI tools do you use?",
+  "How do I reach you?",
 ]
+
+/** The next questions to offer, without the ones that have been asked. */
+export function suggest(asked: (string | undefined)[]) {
+  const left = questions.filter((question) => !asked.includes(question))
+  return (left.length ? left : questions).slice(0, 3)
+}
 
 export function answer(question: string, live: Live): Answer {
   const asked = question.trim()
   const known = faq.find((item) => item.q === asked)
   if (known) return { text: known.a }
+  if (/[\u0600-\u06ff]/.test(asked)) {
+    return { text: "Hello! I can only answer in English here, but you can write to me.", links: [contact] }
+  }
   const intent = intents.find((item) => item.patterns.some((pattern) => pattern.test(asked)))
+  const tool = toolIn(asked)
+  if (tool && (!intent || intent === skills)) return aboutTool(tool.name, live)
   return (
     intent?.answer(live) ?? {
       text: "I don't have an answer for that one. I know about my projects, skills, results, plans and how to reach me. For anything else, send me a message.",

@@ -1,11 +1,23 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
+import type { Cursor } from "./cursor"
 
 declare global {
   interface Window {
     __live?: boolean
   }
+}
+
+/** The sand around the pointer, fetched only for a mouse, and only if motion is welcome. */
+export function Pointer() {
+  const [late, setLate] = useState<{ Cursor: typeof Cursor }>()
+  useEffect(() => {
+    if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return
+    // The browser's own cursor stays if this fails.
+    import("./cursor").then(setLate, () => {})
+  }, [])
+  return late && <late.Cursor />
 }
 
 /** One observer for every element marked with data-r. */

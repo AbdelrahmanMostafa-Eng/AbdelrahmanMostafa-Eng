@@ -2,8 +2,8 @@
 
 import { useMemo, useState, type PointerEvent } from "react"
 import { day, useLive, type Calendar } from "@/lib/live"
-import { site } from "@/lib/site"
-import { Ago, Fact, titleOf } from "../live"
+import { site, titleOf } from "@/lib/site"
+import { Ago, Fact } from "../live"
 import { Label, vars } from "../ui"
 
 const STEP = 15

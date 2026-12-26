@@ -15,7 +15,7 @@ export function Skills() {
             What I work on
           </h3>
           <p className="mut para" data-r>
-            I am now learning {learning.slice(0, -1).join(", ")} and {learning.at(-1)}.
+            I am now learning {learning.slice(0, -1).join(", ")}, and {learning.at(-1)}.
           </p>
         </div>
         <div className="acc-list cards c3">

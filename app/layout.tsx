@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, TASA_Orbiter } from "next/font/google"
-import { Cursor } from "@/components/cursor"
+import { Pointer } from "@/components/motion"
 import { site } from "@/lib/site"
+import github from "@/public/data/github.json"
 import { asset } from "@/lib/asset"
 import "./globals.css"
 
@@ -45,7 +46,14 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/share.png"],
   },
-  icons: { icon: asset("/mark.svg") },
+  icons: {
+    icon: [
+      { url: asset("/favicon.ico"), sizes: "32x32" },
+      { url: asset("/mark.svg"), type: "image/svg+xml" },
+    ],
+    apple: asset("/apple-icon.png"),
+  },
+  manifest: asset("/site.webmanifest"),
   robots: { index: true, follow: true },
 }
 
@@ -62,16 +70,20 @@ try{if(localStorage.getItem("theme")==="light")c.add("light");
 if(!sessionStorage.getItem("seen")&&!location.hash){sessionStorage.setItem("seen","1");c.add("intro");setTimeout(function(){c.remove("intro")},2200)}}catch(e){}
 setTimeout(function(){if(!window.__live)c.remove("js")},6000)})()`
 
-const person = {
+const profile = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.fullName,
-  alternateName: site.name,
+  "@type": "ProfilePage",
   url: site.url,
-  image: `${site.url}/images/profile.png`,
-  description: site.description,
-  homeLocation: { "@type": "Country", name: site.location },
-  sameAs: [site.githubUrl, site.linkedinUrl],
+  mainEntity: {
+    "@type": "Person",
+    name: site.fullName,
+    alternateName: site.name,
+    url: site.url,
+    image: `${site.url}/images/profile.png`,
+    description: site.description,
+    homeLocation: { "@type": "Country", name: site.location },
+    sameAs: [site.githubUrl, ...github.socials.map((social) => social.url)],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -79,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
       </head>
       <body>
         <a href="#main" className="skip mono">
@@ -91,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ))}
         </div>
         {children}
-        <Cursor />
+        <Pointer />
       </body>
     </html>
   )

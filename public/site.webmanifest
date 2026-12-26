@@ -1,0 +1,26 @@
+{
+  "name": "Abdelrahman Mostafa",
+  "short_name": "Abdelrahman",
+  "start_url": "./",
+  "scope": "./",
+  "display": "minimal-ui",
+  "background_color": "#070806",
+  "theme_color": "#070806",
+  "icons": [
+    {
+      "src": "./mark.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ]
+}

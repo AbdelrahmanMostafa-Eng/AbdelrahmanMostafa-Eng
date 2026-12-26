@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdelrahmanmostafa-eng.vercel.app/sitemap.xml

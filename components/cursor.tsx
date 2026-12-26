@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { grainPaths, knot } from "@/lib/knot"
 
 // A small creature made of sand lives around the pointer. The bright core is the
 // browser's own cursor (see globals.css), so aiming never lags; the grains are
@@ -54,7 +55,6 @@ export function Cursor() {
     const canvas = holder.current
     const pen = canvas?.getContext("2d")
     if (!canvas || !pen) return
-    if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return
 
     // Five numbers for every grain: place, speed, and how near it is to the reader.
     const grains = new Float32Array(GRAINS * 5)
@@ -127,7 +127,7 @@ export function Cursor() {
       }
       let x: number
       let y: number
-      let z: number
+      let near: number
       let size: number
       if (shape.kind === "gyro") {
         // Three rings, each turning its own way.
@@ -136,23 +136,15 @@ export function Cursor() {
         const tilt = t * (0.7 + ring * 0.25) + ring * 1.1
         x = Math.cos(a)
         y = Math.sin(a) * Math.cos(tilt)
-        z = Math.sin(a) * Math.sin(tilt)
+        near = Math.sin(a) * Math.sin(tilt) * 0.5 + 0.5
         const lean = ring * 1.05 + t * 0.3
         ;[x, y] = [x * Math.cos(lean) - y * Math.sin(lean), x * Math.sin(lean) + y * Math.cos(lean)]
         size = shape.radius * (1 + ring * 0.07)
       } else {
-        // A trefoil knot that turns over while the grains run along it.
-        const a = part * TAU + t * 0.7
-        x = (Math.sin(a) + 2 * Math.sin(2 * a)) / 3
-        y = (Math.cos(a) - 2 * Math.cos(2 * a)) / 3
-        z = -Math.sin(3 * a) / 2
-        const turn = t * 0.8
-        const tip = Math.sin(t * 0.5) * 0.9
-        ;[x, z] = [x * Math.cos(turn) + z * Math.sin(turn), z * Math.cos(turn) - x * Math.sin(turn)]
-        ;[y, z] = [y * Math.cos(tip) - z * Math.sin(tip), y * Math.sin(tip) + z * Math.cos(tip)]
+        ;[x, y, near] = knot(part, t)
         size = KNOT * (1 + 0.07 * Math.sin(t * 1.9))
       }
-      return [mouse.x + x * size * squeeze, mouse.y + y * size * squeeze, z * 0.5 + 0.5]
+      return [mouse.x + x * size * squeeze, mouse.y + y * size * squeeze, near]
     }
 
     const loop = (time: number) => {
@@ -172,7 +164,7 @@ export function Cursor() {
 
       const shape = form()
       const held = shape.kind === "current" || shape.kind === "field"
-      const paths = [new Path2D(), new Path2D(), new Path2D()]
+      const paths = grainPaths()
       const [left, top, right, bottom] = dirty
       pen.clearRect(left - 4, top - 4, right - left + 8, bottom - top + 8)
       dirty = [Infinity, Infinity, -Infinity, -Infinity]
@@ -191,21 +183,13 @@ export function Cursor() {
 
         const px = grains[k]
         const py = grains[k + 1]
-        const depth = grains[k + 4]
-        const size = 0.65 + depth * 0.85
-        const path = paths[depth < 0.34 ? 0 : depth < 0.67 ? 1 : 2]
-        path.moveTo(px + size, py)
-        path.arc(px, py, size, 0, TAU)
+        paths.add(px, py, grains[k + 4])
         if (px < dirty[0]) dirty[0] = px
         if (py < dirty[1]) dirty[1] = py
         if (px > dirty[2]) dirty[2] = px
         if (py > dirty[3]) dirty[3] = py
       }
-      pen.fillStyle = color
-      paths.forEach((path, i) => {
-        pen.globalAlpha = strength * [0.34, 0.64, 1][i]
-        pen.fill(path)
-      })
+      paths.fill(pen, color, strength)
       const asleep = tired && pace < 0.01 && going < 0.5
       const gone = !mouse.here && strength < 0.01
       if (gone) pen.clearRect(0, 0, innerWidth, innerHeight)
