@@ -128,6 +128,12 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <td align="center" width="25%"><strong>15</strong><br><sub>days in the current streak</sub></td>
 <td align="center" width="25%"><strong>15</strong><br><sub>days in the longest streak</sub></td>
 </tr>
+<tr>
+<td align="center" width="25%"><strong>380</strong><br><sub>commits</sub></td>
+<td align="center" width="25%"><strong>109</strong><br><sub>pull requests opened</sub></td>
+<td align="center" width="25%"><strong>78</strong><br><sub>issues opened</sub></td>
+<td align="center" width="25%"><strong>20</strong><br><sub>pull request reviews</sub></td>
+</tr>
 <!-- /live -->
 </table>
 
