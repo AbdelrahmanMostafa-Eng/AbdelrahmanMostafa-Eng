@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, TASA_Orbiter } from "next/font/google"
 import { Pointer } from "@/components/motion"
-import { site } from "@/lib/site"
-import github from "@/public/data/github.json"
+import { mainProjects, site } from "@/lib/site"
 import { asset } from "@/lib/asset"
 import "./globals.css"
 
@@ -66,32 +65,36 @@ export const viewport: Viewport = {
 // Runs before the first paint, so neither the theme nor the reveals can flash.
 // If the scripts never load, "js" goes away again and everything stays visible.
 const boot = `(function(){var c=document.documentElement.classList;c.add("js");
+if(location.hash){c.add("jump");addEventListener("load",function(){setTimeout(function(){c.remove("jump")},300)})}
 try{if(localStorage.getItem("theme")==="light")c.add("light");
 if(!sessionStorage.getItem("seen")&&!location.hash){sessionStorage.setItem("seen","1");c.add("intro");setTimeout(function(){c.remove("intro")},2200)}}catch(e){}
 setTimeout(function(){if(!window.__live)c.remove("js")},6000)})()`
 
-const profile = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  url: site.url,
-  mainEntity: {
-    "@type": "Person",
-    name: site.fullName,
-    alternateName: site.name,
-    url: site.url,
-    image: `${site.url}/images/profile.png`,
-    description: site.description,
-    homeLocation: { "@type": "Country", name: site.location },
-    sameAs: [site.githubUrl, ...github.socials.map((social) => social.url)],
-  },
-}
+// Between two pages of this site, the picture of a project grows into its page and back.
+// Only the picture that is on the screen gets the name that the browser connects the two by.
+const morph = `(function(){var page=/\\/(${mainProjects.map((project) => project.repo).join("|")})\\/$/;
+function name(v,a){document.querySelectorAll("[data-shot]").forEach(function(e){e.style.viewTransitionName=""});
+if(!v||!a||!a.from||!a.entry)return;var r=page.exec(new URL(a.entry.url).pathname)||page.exec(new URL(a.from.url).pathname);
+var e=r&&document.querySelector('[data-shot="'+r[1]+'"]'),b=e&&e.getBoundingClientRect();
+if(!b||b.bottom<64||b.top>innerHeight)return;e.style.viewTransitionName="shot";
+var end=function(){e.style.viewTransitionName=""};v.finished.then(end,end)}
+addEventListener("pageswap",function(e){name(e.viewTransition,e.activation)});
+addEventListener("pagereveal",function(e){name(e.viewTransition,window.navigation&&navigation.activation)})})()`
+
+// The pages of the projects are fetched when a pointer rests on a link to them.
+const ahead = JSON.stringify({
+  prefetch: [
+    { where: { href_matches: mainProjects.map((project) => asset(`/${project.repo}/`)) }, eagerness: "moderate" },
+  ],
+})
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+        <script dangerouslySetInnerHTML={{ __html: morph }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: ahead }} />
       </head>
       <body>
         <a href="#main" className="skip mono">

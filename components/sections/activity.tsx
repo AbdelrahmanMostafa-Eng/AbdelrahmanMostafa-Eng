@@ -74,7 +74,7 @@ function Heatmap({ calendar, weeks }: { calendar: Calendar; weeks?: number }) {
         {spot !== null && <rect x={x - 0.75} y={y - 0.75} width={SIZE + 1.5} height={SIZE + 1.5} />}
       </svg>
       {spot !== null && (
-        <p
+        <div
           className="tip mono"
           style={{
             left: `${((x + SIZE / 2) / width) * 100}%`,
@@ -83,7 +83,7 @@ function Heatmap({ calendar, weeks }: { calendar: Calendar; weeks?: number }) {
           }}
         >
           <strong>{calendar.counts[spot]}</strong> on {day(new Date(start + spot * DAY).toISOString())}
-        </p>
+        </div>
       )}
     </div>
   )
@@ -104,6 +104,42 @@ function records({ from, counts }: Calendar) {
     { name: "Busiest day", when: day(new Date(start + best * DAY).toISOString()), count: counts[best] },
     { name: "Busiest month", when: month, count: inMonth },
   ]
+}
+
+/** What the contributions were, in the order from most to least. */
+function Kinds({ kinds }: { kinds: NonNullable<Calendar["kinds"]> }) {
+  const parts = (
+    [
+      ["Commits", kinds.commits],
+      ["Pull requests", kinds.pulls],
+      ["Issues", kinds.issues],
+      ["Reviews", kinds.reviews],
+      ["Repositories", kinds.repositories],
+      ["Private", kinds.private],
+    ] as const
+  )
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1])
+  return (
+    <div className="kinds">
+      <div className="langs" aria-hidden="true">
+        {parts.map(([name, count], i) => (
+          <span key={name} className="shade" style={{ flexGrow: count, ...vars({ "--i": i }) }} />
+        ))}
+      </div>
+      <dl className="mono">
+        {parts.map(([name, count], i) => (
+          <div key={name}>
+            <dt className="key mut">
+              <i className="shade" style={vars({ "--i": i })} />
+              {name}
+            </dt>
+            <dd>{count.toLocaleString("en-US")}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
 }
 
 export function Activity() {
@@ -167,12 +203,13 @@ export function Activity() {
             </div>
           ))}
         </dl>
+        {calendar.kinds && <Kinds kinds={calendar.kinds} />}
         <dl className="records mono">
           {records(calendar).map((record) => (
             <div key={record.name}>
               <dt className="mut">{record.name}</dt>
               <dd>
-                {record.when}, <span className="acc">{record.count}</span>
+                {record.when}, <span className="acc-t">{record.count}</span>
               </dd>
             </div>
           ))}
@@ -181,19 +218,6 @@ export function Activity() {
 
       <div className="g4 fold trio gap">
         <div className="pad" data-r>
-          <h3 className="h3">Releases</h3>
-          <ul className="rows mono para">
-            {live.releases.slice(0, 5).map((release) => (
-              <li key={release.url}>
-                <a className="link" href={release.url} target="_blank" rel="noreferrer">
-                  {titleOf(release.repo)} {release.tag}
-                </a>
-                <span className="mut">{day(release.publishedAt)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="c2 pad" data-r>
           <h3 className="h3">Latest pushes</h3>
           <ul className="rows mono para">
             {pushes.map((repo) => (
@@ -203,6 +227,24 @@ export function Activity() {
                 </a>
                 <span className="mut">
                   <Ago iso={repo.pushedAt} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="c2 pad" data-r>
+          <h3 className="h3">Pull requests and issues</h3>
+          <ul className="rows threads para">
+            {live.threads?.map((thread) => (
+              <li key={thread.url}>
+                <a href={thread.url} target="_blank" rel="noreferrer">
+                  <span className="mono mut">
+                    {titleOf(thread.repo)} #{thread.number}
+                  </span>
+                  <span className="what">{thread.title}</span>
+                </a>
+                <span className={`mono ${thread.state === "merged" ? "acc-t" : "mut"}`}>
+                  {thread.kind === "pr" ? "PR" : "Issue"}, {thread.state}
                 </span>
               </li>
             ))}

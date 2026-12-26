@@ -9,14 +9,15 @@ export function Footer({ home = true }: { home?: boolean }) {
   const networks = useNetworks()
   const link = (hash: string) => (home ? hash : asset(`/${hash}`))
   const columns = [
-    { name: "On this page", links: nav.map((item) => ({ name: item.label, url: link(item.href) })) },
+    {
+      name: home ? "On this page" : "On the start page",
+      links: nav.map((item) => ({ name: item.label, url: link(item.href) })),
+    },
     {
       name: "Projects",
       links: [
-        ...[...mainProjects, ...moreProjects.slice(0, 2)].map((project) => ({
-          name: project.title,
-          url: project.site ?? site.githubUrl,
-        })),
+        ...mainProjects.map((project) => ({ name: project.title, url: asset(`/${project.repo}/`) })),
+        ...moreProjects.slice(0, 2).map((project) => ({ name: project.title, url: project.site ?? site.githubUrl })),
         { name: "This site's source", url: site.sourceUrl },
       ],
     },

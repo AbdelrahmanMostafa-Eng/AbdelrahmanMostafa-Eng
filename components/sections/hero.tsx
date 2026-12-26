@@ -1,4 +1,4 @@
-import { moreProjects, mainProjects, site } from "@/lib/site"
+import { glance, moreProjects, mainProjects, site } from "@/lib/site"
 import { HeroObject } from "../hero-object"
 import { Fact, LastPushed, NewestRelease, Pushed } from "../live"
 import { Button, Mega, vars } from "../ui"
@@ -83,6 +83,21 @@ export function Hero() {
         </div>
       </section>
 
+      <section className="strip glance bone" aria-label="At a glance" data-tone="bone">
+        <dl className="g4 half">
+          {glance.map((fact) => (
+            <div key={fact.label}>
+              <dt className="mono mut">{fact.label}</dt>
+              <dd>
+                <a href={fact.href}>
+                  <strong>{fact.value}</strong>
+                  <span className="mono mut">{fact.detail}</span>
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <nav className="strip bone" aria-label="Projects at a glance" data-tone="bone">
         <ul className="g4 half">
           {strip.map((item) => (
