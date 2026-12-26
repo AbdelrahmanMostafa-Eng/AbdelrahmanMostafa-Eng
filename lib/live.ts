@@ -44,7 +44,7 @@ export type Live = {
 
 // Three layers, each fresher than the last:
 //  1. the data file bundled at build time, so the page is complete at once;
-//  2. the same file on the main branch, which a workflow refreshes every few hours;
+//  2. the same file on the branch "live", which a workflow replaces every few minutes;
 //  3. GitHub's API, for repositories and releases from the last few minutes.
 let state = snapshot as Live
 const listeners = new Set<() => void>()
@@ -67,22 +67,23 @@ export function useLive() {
   )
 }
 
-const RAW = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/main/public/data/github.json`
+const RAW = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/live/github.json`
 const API = "https://api.github.com"
-const TEN_MINUTES = 600_000
 
-/** GitHub allows 60 anonymous requests an hour, so answers are kept for ten minutes. */
+/** GitHub allows 60 anonymous requests an hour. Four every five minutes stay below that. */
+export const FRESH = 300_000
+
 async function get<T>(url: string): Promise<T | null> {
   const key = `live:${url}`
   let kept: { at: number; data: T } | null = null
   try {
     kept = JSON.parse(localStorage.getItem(key) ?? "null")
-    if (kept && Date.now() - kept.at < TEN_MINUTES) return kept.data
+    if (kept && Date.now() - kept.at < FRESH) return kept.data
   } catch {
     // Storage is blocked or holds something else; fetch instead.
   }
   try {
-    const response = await fetch(url)
+    const response = await fetch(url, { cache: "no-cache" })
     if (!response.ok) return kept?.data ?? null
     const data = (await response.json()) as T
     try {
@@ -119,11 +120,12 @@ type ApiRepo = {
 }
 type ApiRelease = { tag_name: string; html_url: string; published_at: string }
 
-let started = false
+let asked = 0
 
+/** Safe to call at any time: it asks GitHub at most once every five minutes, also when GitHub refuses. */
 export async function refresh() {
-  if (started) return
-  started = true
+  if (Date.now() - asked < FRESH) return
+  asked = Date.now()
 
   const file = await get<Live>(RAW)
   if (file?.contributions && file.generatedAt > state.generatedAt) update(file)

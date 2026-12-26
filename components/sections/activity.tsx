@@ -119,7 +119,7 @@ export function Activity() {
           <p className="mono mut">
             <span className="status">
               <span className="dot" aria-hidden="true" />
-              Data from <Ago iso={live.generatedAt} />
+              Checked <Ago iso={live.generatedAt} />
             </span>
           </p>
         </div>

@@ -1,10 +1,17 @@
 name: Update README and website data
 
-# Every three hours: contributions, releases, repositories and languages.
-# The website reads public/data/github.json from main, so it needs no rebuild.
+# As often as GitHub allows, which is every five minutes. GitHub skips runs when it is busy,
+# least often away from the full hour. A push to main also updates everything at once.
+#
+#   branch "live"   github.json, replaced on every run. The website reads it in the browser.
+#   branch "main"   the README, its pictures and the copy inside the website. Every commit here is
+#                   also a deployment, and Vercel allows 100 a day, so the script waits half an hour
+#                   between two of them. A new release does not wait.
 on:
   schedule:
-    - cron: "23 */3 * * *"
+    - cron: "3-58/5 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,12 +23,27 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/scripts/update-readme.py
+      - name: Fetch the newest numbers, to fall back on
+        run: |
+          mkdir -p "$RUNNER_TEMP/live"
+          git fetch --quiet --depth=1 origin live || exit 0
+          git show FETCH_HEAD:github.json > "$RUNNER_TEMP/live/github.json"
+      - id: collect
+        run: python3 .github/scripts/update-readme.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          LIVE_FILE: ${{ runner.temp }}/live/github.json
+      - name: Publish the numbers for the website
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >
+          bash .github/scripts/publish-live.sh "$RUNNER_TEMP/live"
+          "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY"
       - name: Retake the project screenshots after a release
+        if: steps.collect.outputs.main == 'true'
         continue-on-error: true
         run: |
           node .github/scripts/shots.mjs --check && exit 0
@@ -30,6 +52,7 @@ jobs:
           npx playwright install --with-deps chromium
           node "$GITHUB_WORKSPACE/.github/scripts/shots.mjs"
       - name: Commit if something changed
+        if: steps.collect.outputs.main == 'true'
         run: |
           git add README.md assets/icons/languages assets/live public/data public/shots
           git diff --cached --quiet && exit 0

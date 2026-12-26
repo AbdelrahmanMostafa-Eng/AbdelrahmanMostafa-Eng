@@ -131,7 +131,7 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <!-- /live -->
 </table>
 
-<sub>Updated from GitHub every three hours, here and on <a href="https://abdelrahmanmostafa-eng.vercel.app/#activity">my site</a>.</sub>
+<sub>Updates itself from GitHub, day and night, here and on <a href="https://abdelrahmanmostafa-eng.vercel.app/#activity">my site</a>.</sub>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
 
