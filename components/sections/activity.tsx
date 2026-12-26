@@ -268,7 +268,7 @@ export function Activity() {
               </li>
             ))}
           </ul>
-          <p className="mono mut para">Share of code in my six main repositories</p>
+          <p className="mono mut para">Share of code in my five main repositories</p>
         </div>
       </div>
       <p className="mono mut para">

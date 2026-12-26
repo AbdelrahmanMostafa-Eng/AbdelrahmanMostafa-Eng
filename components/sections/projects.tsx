@@ -107,7 +107,7 @@ export function MoreProjects() {
           <Label n="03">More projects</Label>
         </div>
         <h2 className="h2 c3" data-r>
-          Farms, scams <span className="acc">and fast cars</span>
+          Farms <span className="acc">and fast cars</span>
         </h2>
       </div>
 

@@ -4,7 +4,7 @@ import { Fact } from "../live"
 import { Label, Pill, vars } from "../ui"
 
 const statement =
-  "I started with race cars: calculators and simulators that show what a Formula SAE car does on track. Since then I have built a crop planner on NASA data, a radar for scam links, and security tools for developers. All of their code is public."
+  "I started with race cars: calculators and simulators that show what a Formula SAE car does on track. Since then I have built a crop planner on NASA data and security tools for developers. All of their code is public."
 
 const BARS = 14
 

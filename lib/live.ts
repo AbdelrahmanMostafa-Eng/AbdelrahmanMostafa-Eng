@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react"
 import snapshot from "@/public/data/github.json"
-import { GITHUB_USER } from "./site"
+import { GITHUB_USER, hidden } from "./site"
 
 export type Repo = {
   name: string
@@ -165,7 +165,7 @@ export async function refresh() {
   if (Array.isArray(repos))
     patch.repos = repos
       // The site's own repository is left out: its automatic updates are not news.
-      .filter((r) => !r.fork && !r.archived && r.name !== GITHUB_USER)
+      .filter((r) => !r.fork && !r.archived && r.name !== GITHUB_USER && !hidden.includes(r.name))
       .map((r) => ({
         name: r.name,
         url: r.html_url,
