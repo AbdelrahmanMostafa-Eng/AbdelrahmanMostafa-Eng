@@ -18,5 +18,10 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "source-map-js": "^1.2.2"
+    }
   }
 }
