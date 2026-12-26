@@ -29,12 +29,13 @@ ICONS = ROOT / "assets/icons/languages"
 LIVE = ROOT / "assets/live"
 PAUSE = timedelta(minutes=30)
 OWNER = "AbdelrahmanMostafa-Eng"
+# Never shown, not even in the lists of the newest pushes, pull requests and issues.
+HIDDEN = ["LureRadar"]
 RELEASES = ["pharaohs", "diarist"]
 LANGUAGE_REPOS = [
     "pharaohs",
     "diarist",
     "fieldshift",
-    "LureRadar",
     "fsae-telemetry-simulator",
     "vehicle-dynamics-calculator",
 ]
@@ -114,7 +115,7 @@ def repositories():
         }
         for r in found
         # This repository is left out: the updates below would count as news.
-        if not r["fork"] and not r["archived"] and r["name"] != OWNER
+        if not r["fork"] and not r["archived"] and r["name"] not in [OWNER, *HIDDEN]
     ]
 
 
@@ -122,7 +123,7 @@ def releases():
     found = []
     for repo in LANGUAGE_REPOS:
         for r in repo_call(f"{repo}/releases?per_page=100"):
-            # Version tags only: LureRadar also publishes a data release a day.
+            # Version tags only, not a release that holds data.
             version = re.match(r"v?\d+\.\d+", r["tag_name"])
             if version and not r["draft"] and not r["prerelease"]:
                 found.append(
@@ -189,7 +190,7 @@ def threads():
                 "at": t["created_at"],
             }
             for t in found
-            if not t["repository_url"].endswith(f"/{OWNER}/{OWNER}")
+            if t["repository_url"].rsplit("/", 1)[1] not in [OWNER, *HIDDEN]
         ][:most]
 
     return newest("pr", 3) + newest("issue", 2)

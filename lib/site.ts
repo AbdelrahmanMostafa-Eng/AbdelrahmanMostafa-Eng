@@ -1,5 +1,8 @@
 export const GITHUB_USER = "AbdelrahmanMostafa-Eng"
 
+/** Not shown anywhere on the site, also not in the live lists. */
+export const hidden = ["LureRadar"]
+
 export const site = {
   name: "Abdelrahman Mostafa",
   fullName: "Abdelrahman Mostafa Abouelkhair",
@@ -7,7 +10,7 @@ export const site = {
   role: "Aspiring Computer Scientist and Engineer",
   headline: "Security tools, web apps and race car simulators.",
   description:
-    "Abdelrahman Mostafa is a Grade 12 student in Saudi Arabia who builds security tools, web apps and engineering simulators. Creator of Pharaohs, Diarist, FieldShift and LureRadar.",
+    "Abdelrahman Mostafa is a Grade 12 student in Saudi Arabia who builds security tools, web apps and engineering simulators. Creator of Pharaohs, Diarist and FieldShift.",
   location: "Saudi Arabia",
   timezone: "Asia/Riyadh",
   url: "https://abdelrahmanmostafa-eng.vercel.app",
@@ -168,15 +171,6 @@ export const moreProjects = [
     shot: "/shots/fieldshift.webp",
   },
   {
-    repo: "LureRadar",
-    title: "LureRadar",
-    line: "A radar for scam links and fake downloads",
-    body: "Big game launches attract fake download sites, key-generator traps and phishing. LureRadar scores a link offline, explains why, and publishes free blocklists for Pi-hole, AdGuard and uBlock Origin.",
-    stack: ["Python", "Astro", "TypeScript", "Docker"],
-    site: "https://lureradar.vercel.app",
-    shot: "/shots/lureradar.webp",
-  },
-  {
     repo: "fsae-telemetry-simulator",
     title: "FSAE Telemetry Simulator",
     line: "Race car data without the race car",
@@ -207,15 +201,15 @@ export const titleOf = (repo: string) => titles[repo] ?? repo
 export const disciplines = [
   {
     title: "Cybersecurity",
-    body: "Scam and phishing detection that explains its score, encryption at rest, secret scanning and blocklists people can use straight away.",
-    tools: ["python", "docker", "githubactions", "pytest"],
-    seen: ["LureRadar", "Pharaohs", "Diarist"],
+    body: "Rules that stop a risky command before it runs, secret scanning, and encryption for what stays on the disk.",
+    tools: ["python", "sqlite", "githubactions", "pytest"],
+    seen: ["Pharaohs", "Diarist"],
   },
   {
     title: "Web development",
     body: "Fast sites and interactive maps, from a crop planner on a 3D globe to the page you are reading.",
     tools: ["typescript", "nextjs", "react", "astro", "tailwindcss", "maplibre"],
-    seen: ["FieldShift", "LureRadar", "This site"],
+    seen: ["FieldShift", "The Pharaohs site", "This site"],
   },
   {
     title: "Simulation and vehicle dynamics",
@@ -305,16 +299,6 @@ export const achievements: {
     period: "2024–26",
     items: [{ title: "4.0 GPA, every semester", detail: "American Diploma at a Cognia-accredited school." }],
   },
-  {
-    period: "Ongoing",
-    items: [
-      {
-        title: "Schoolhouse.world tutor",
-        detail: "Volunteer tutoring, working towards 150–200+ hours.",
-        link: { label: "Schoolhouse.world", url: "https://schoolhouse.world" },
-      },
-    ],
-  },
 ]
 
 /** Shown under the achievements as soon as there is one. `url` is the page that proves it. */
@@ -358,7 +342,6 @@ export const goals = [
   { text: "Build FieldShift for NASA Space Apps 2026", done: true },
   { text: "Complete high school", done: false },
   { text: "Apply to the University of Gothenburg", done: false },
-  { text: "Reach 150–200+ volunteer hours on Schoolhouse.world", done: false },
   { text: "Build Torqon, my automotive AI platform", done: false },
   { text: "Enter more coding and AI competitions", done: false },
 ]

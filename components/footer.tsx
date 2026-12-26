@@ -17,7 +17,9 @@ export function Footer({ home = true }: { home?: boolean }) {
       name: "Projects",
       links: [
         ...mainProjects.map((project) => ({ name: project.title, url: asset(`/${project.repo}/`) })),
-        ...moreProjects.slice(0, 2).map((project) => ({ name: project.title, url: project.site ?? site.githubUrl })),
+        ...moreProjects
+          .slice(0, 2)
+          .map((project) => ({ name: project.title, url: project.site ?? `${site.githubUrl}/${project.repo}` })),
         { name: "This site's source", url: site.sourceUrl },
       ],
     },

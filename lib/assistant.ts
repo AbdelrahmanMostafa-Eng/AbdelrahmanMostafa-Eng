@@ -56,7 +56,7 @@ function field(title: string) {
   const found = disciplines.find((item) => item.title === title)
   return {
     text: found
-      ? `${found.title}: ${found.body[0].toLowerCase()}${found.body.slice(1)} You can see it in ${list(found.seen.map((name) => name.replace("This", "this")))}.`
+      ? `${found.title}: ${found.body[0].toLowerCase()}${found.body.slice(1)} You can see it in ${list(found.seen.map((name) => name.replace(/^Th/, "th")))}.`
       : "",
     links: [{ label: "Skills", href: "#skills" }, projects],
   }
@@ -86,7 +86,7 @@ function aboutTool(name: string, { languages }: Live): Answer {
   return {
     text: learning.includes(name)
       ? `I am learning ${name} now. Most of my code is in Python and TypeScript.`
-      : `Yes, ${name} is in my toolkit.${share ? ` It is ${share}% of the code in my six main repositories.` : " Most of my code is in Python and TypeScript."}`,
+      : `Yes, ${name} is in my toolkit.${share ? ` It is ${share}% of the code in my five main repositories.` : " Most of my code is in Python and TypeScript."}`,
     links: [{ label: "Toolkit", href: "#skills" }],
     live: !!share,
   }
@@ -122,7 +122,6 @@ const intents: Intent[] = [
     }),
   },
   { patterns: [/field ?shift|\bcrops?\b|\bfarm/i], answer: () => project("fieldshift") },
-  { patterns: [/lure ?radar|\bscam|phish|blocklist/i], answer: () => project("LureRadar") },
   { patterns: [/telemetry|\bfsae\b|simulators?\b/i], answer: () => project("fsae-telemetry-simulator") },
   { patterns: [/vehicle|dynamics/i], answer: () => project("vehicle-dynamics-calculator") },
   { patterns: [/torqon/i], answer: () => project("torqon") },
@@ -222,7 +221,7 @@ const intents: Intent[] = [
     }),
   },
   {
-    patterns: [/achiev|award|nasa|hackathon|volunteer|schoolhouse|tutor/i],
+    patterns: [/achiev|award|nasa|hackathon/i],
     answer: () => ({
       text: `${achievements.flatMap((group) => group.items.map((item) => item.title)).join(". ")}.`,
       links: [{ label: "Achievements", href: "#achievements" }],
@@ -231,7 +230,7 @@ const intents: Intent[] = [
   {
     patterns: [/projects?|repos?|portfolio|what.*(build|made?|working on)/i],
     answer: ({ profile }) => ({
-      text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift, LureRadar and two vehicle simulators. In total I have ${profile.publicRepos} public repositories.`,
+      text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift and two vehicle simulators. In total I have ${profile.publicRepos} public repositories.`,
       live: true,
       links: [projects, { label: "GitHub", href: site.githubUrl }],
     }),
@@ -272,7 +271,7 @@ const questions = [
   "Are you open to internships?",
   "What are your plans?",
   "How active are you on GitHub?",
-  "What is LureRadar?",
+  "What is FieldShift?",
   "What are you learning?",
   "Which AI tools do you use?",
   "How do I reach you?",

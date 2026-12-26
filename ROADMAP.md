@@ -37,11 +37,11 @@
 
 <table>
 <tr>
-<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 7 goals done" width="1000" height="10"></picture><br><sub>2 of 7 done</sub></td>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 6 goals done" width="1000" height="10"></picture><br><sub>2 of 6 done</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Reach 150⁠–⁠200+ volunteer hours on Schoolhouse.world<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
 </tr>
 </table>
 
@@ -53,10 +53,6 @@ I plan to keep building projects across AI, security, software and engineering.
 <tr>
 <td width="30%"><strong>Developer tools</strong></td>
 <td width="70%"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Pharaohs</a>, a risk check for AI coding agents<br><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Diarist</a>, encrypted, local memory for AI coding agents</td>
-</tr>
-<tr>
-<td width="30%"><strong>Security</strong></td>
-<td width="70%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar">LureRadar</a>, a radar for scam links and fake game downloads</td>
 </tr>
 <tr>
 <td width="30%"><strong>Data</strong></td>

@@ -59,7 +59,7 @@ export function index(live: Live, networks: { name: string; url: string }[]): Fo
       label: "Achievements",
       hint: "Section",
       href: "#achievements",
-      words: `awards nasa space apps schoolhouse sat ${certificates.map((item) => `certificate ${item.title} ${item.by}`).join(" ")}`,
+      words: `awards nasa space apps sat ${certificates.map((item) => `certificate ${item.title} ${item.by}`).join(" ")}`,
     },
     {
       label: "Pathway",

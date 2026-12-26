@@ -11,7 +11,6 @@ const sites = {
   pharaohs: { url: "https://pharaohs-agents.vercel.app" },
   diarist: { url: "https://diarist-agents.vercel.app" },
   fieldshift: { url: "https://fieldshift-theta.vercel.app" },
-  lureradar: { url: "https://lureradar.vercel.app", top: 34 },
 }
 
 const all = process.argv.includes("--all")

@@ -86,10 +86,6 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <td width="58%">Decision aid for farmers, built for the NASA Space Apps Challenge 2026. <a href="https://fieldshift-theta.vercel.app">Live&nbsp;site</a></td>
 </tr>
 <tr>
-<td width="42%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar"><strong>LureRadar</strong></a></td>
-<td width="58%">Radar for scam links and fake game downloads. <a href="https://lureradar.vercel.app">Live&nbsp;site</a></td>
-</tr>
-<tr>
 <td width="42%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator"><strong>FSAE Telemetry Simulator</strong></a></td>
 <td width="58%">Simulates and plots race car telemetry</td>
 </tr>
@@ -112,7 +108,6 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT 1490</strong></td><td width="58%">780 Math and 710 Reading and Writing, in one sitting</td></tr>
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
 <tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150⁠–⁠200+ hours</td></tr>
 </table>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/history-dark.svg"><img src="assets/icons/ui/history.svg" alt="history icon" width="24" align="absmiddle"></picture>&nbsp; Activity</h2>
@@ -154,7 +149,7 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <kbd><img src="assets/icons/languages/astro.svg" alt="" width="10" align="absmiddle">&nbsp;Astro&nbsp;4%</kbd>
 <kbd><img src="assets/icons/languages/other.svg" alt="" width="10" align="absmiddle">&nbsp;Other&nbsp;1%</kbd>
 <!-- /live -->
-<br><sub>Share of code in the six projects above with public code, by GitHub's count. Updates automatically.</sub>
+<br><sub>Share of code in the five projects above with public code, by GitHub's count. Updates automatically.</sub>
 </td>
 </tr>
 <tr>
@@ -229,18 +224,18 @@ I build security tools, web apps and engineering simulators. I am also into moto
 
 | Technology | Projects |
 | :--- | :--- |
-| Python | Pharaohs, Diarist, LureRadar, FSAE Telemetry Simulator, Vehicle Dynamics Calculator |
-| TypeScript | FieldShift, [Bioacademy](https://github.com/AbdelrahmanMostafa-Eng/drminasamuel), LureRadar and Pharaohs sites, portfolio site |
+| Python | Pharaohs, Diarist, FSAE Telemetry Simulator, Vehicle Dynamics Calculator |
+| TypeScript | FieldShift, [Bioacademy](https://github.com/AbdelrahmanMostafa-Eng/drminasamuel), Pharaohs site, portfolio site |
 | JavaScript | Diarist site, FieldShift scripts |
 | Rust | [BioEnv](https://github.com/AbdelrahmanMostafa-Eng/bioenv) |
 | C++ | Learning, no public repository yet |
 | Next.js | FieldShift, Bioacademy, portfolio site |
-| Astro | LureRadar and Pharaohs sites |
+| Astro | Pharaohs site |
 | Three.js | [Ahmed Hosny's site](https://github.com/AbdelrahmanMostafa-Eng/ahmedhosny) |
 | MapLibre | FieldShift |
 | PostgreSQL, Prisma | Bioacademy |
 | Supabase | Supported database host for Bioacademy |
-| Docker | LureRadar, Bioacademy |
+| Docker | Bioacademy |
 | Playwright | Pharaohs site tests |
 | v0 | First version of the portfolio site |
 | OpenAI Codex | Pharaohs, Diarist, portfolio site |
@@ -272,11 +267,11 @@ During my bachelor's I want to build strong foundations and substantial projects
 
 <table>
 <tr>
-<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 7 goals done" width="1000" height="10"></picture><br><sub>2 of 7 done</sub></td>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 6 goals done" width="1000" height="10"></picture><br><sub>2 of 6 done</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Reach 150⁠–⁠200+ volunteer hours<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
 </tr>
 </table>
 
