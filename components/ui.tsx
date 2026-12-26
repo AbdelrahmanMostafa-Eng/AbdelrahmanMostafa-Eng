@@ -4,29 +4,48 @@ import { asset } from "@/lib/asset"
 /** Sets CSS custom properties, such as the order of a staggered item. */
 export const vars = (values: Record<string, string | number>) => values as CSSProperties
 
-// The logo of this site: an A and an M, woven into each other. The A lies in front and in the light, and the
-// first stroke of the M runs below it. Every stroke goes from one ink to another; see .mark in globals.css.
-// The same drawing is in public/mark.svg and the icons beside it, there on a square.
-const strokes = [
-  { d: "M16 0L26 0L10 42L0 42Z", from: "lit", to: "front", x1: 16, y1: 0, x2: 0, y2: 42 },
-  { d: "M16 0L26 0L42 42L32 42Z", from: "front", to: "front-low", x1: 16, y1: 0, x2: 32, y2: 42 },
-  { d: "M32 0L42 0L35.28 17.63L30.28 4.5Z", from: "back", to: "under", x1: 42, y1: 0, x2: 32.28, y2: 20.63 },
-  { d: "M27.72 37.5L26 42L16 42L22.72 24.37Z", from: "under", to: "front-low", x1: 27.72, y1: 31.5, x2: 18, y2: 42 },
-  { d: "M32 0L42 0L58 42L48 42Z", from: "back", to: "back-low", x1: 32, y1: 0, x2: 48, y2: 42 },
+// The logo of this site: a cut stone with six sides, in which the facets in the light are an A. Every facet goes
+// from one ink to another, from its first corner to its third; the inks are in globals.css. The same drawing is in
+// public/mark.svg and the icons beside it.
+const facets = [
+  // The stone around the letter
+  { d: "M25.5 0L0 14.7L11.47 24.37Z", from: "g-dim", to: "g-deep", x1: 25.5, y1: 0, x2: 11.47, y2: 24.37 },
+  { d: "M0 14.7L0 44.3L11.47 24.37Z", from: "g-deep", to: "g-night", x1: 0, y1: 14.7, x2: 11.47, y2: 24.37 },
+  { d: "M25.5 0L51 14.7L39.52 24.37Z", from: "g-deep", to: "g-night", x1: 25.5, y1: 0, x2: 39.52, y2: 24.37 },
+  { d: "M51 14.7L51 44.3L39.52 24.37Z", from: "g-dim", to: "g-deep", x1: 51, y1: 14.7, x2: 39.52, y2: 24.37 },
+  { d: "M11.73 51.06L25.5 34.5L25.5 59Z", from: "g-night", to: "g-deep", x1: 11.73, y1: 51.06, x2: 25.5, y2: 59 },
+  { d: "M25.5 34.5L39.27 51.06L25.5 59Z", from: "g-deep", to: "g-dim", x1: 25.5, y1: 34.5, x2: 25.5, y2: 59 },
+  // The letter
+  { d: "M25.5 0L11.47 24.37L25.5 19.5Z", from: "g-pale", to: "g-soft", x1: 25.5, y1: 0, x2: 25.5, y2: 19.5 },
+  { d: "M11.47 24.37L25.5 34.5L25.5 19.5Z", from: "g-lit", to: "g-leaf", x1: 11.47, y1: 24.37, x2: 25.5, y2: 19.5 },
+  { d: "M11.47 24.37L0 44.3L11.73 51.06Z", from: "g-soft", to: "g-lit", x1: 11.47, y1: 24.37, x2: 11.73, y2: 51.06 },
+  { d: "M11.47 24.37L11.73 51.06L25.5 34.5Z", from: "g-lit", to: "g-leaf", x1: 11.47, y1: 24.37, x2: 25.5, y2: 34.5 },
+  { d: "M25.5 0L25.5 19.5L39.52 24.37Z", from: "g-soft", to: "g-lit", x1: 25.5, y1: 0, x2: 39.52, y2: 24.37 },
+  { d: "M25.5 19.5L25.5 34.5L39.52 24.37Z", from: "g-leaf", to: "g-moss", x1: 25.5, y1: 19.5, x2: 39.52, y2: 24.37 },
+  { d: "M39.52 24.37L39.27 51.06L51 44.3Z", from: "g-lit", to: "g-leaf", x1: 39.52, y1: 24.37, x2: 51, y2: 44.3 },
+  {
+    d: "M39.52 24.37L25.5 34.5L39.27 51.06Z",
+    from: "g-moss",
+    to: "g-fern",
+    x1: 39.52,
+    y1: 24.37,
+    x2: 39.27,
+    y2: 51.06,
+  },
 ]
 
 export function Mark() {
   const id = useId()
   const ink = (name: string) => ({ stopColor: `var(--${name})` })
   return (
-    <svg className="mark" viewBox="0 0 58 42" aria-hidden="true">
-      {strokes.map(({ d, from, to, ...way }, i) => (
+    <svg className="mark" viewBox="0 0 51 59" aria-hidden="true">
+      {facets.map(({ d, from, to, ...way }, i) => (
         <g key={d}>
           <linearGradient id={id + i} gradientUnits="userSpaceOnUse" {...way}>
             <stop style={ink(from)} />
             <stop offset="1" style={ink(to)} />
           </linearGradient>
-          <path d={d} fill={`url(#${id + i})`} />
+          <path d={d} fill={`url(#${id + i})`} stroke={`url(#${id + i})`} />
         </g>
       ))}
     </svg>
