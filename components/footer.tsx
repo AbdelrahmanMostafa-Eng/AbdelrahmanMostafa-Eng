@@ -21,10 +21,7 @@ export function Footer({ home = true }: { home?: boolean }) {
         { name: "This site's source", url: site.sourceUrl },
       ],
     },
-    {
-      name: "Elsewhere",
-      links: [...networks, { name: "Email", url: `mailto:${site.email}` }, { name: "Résumé", url: asset("/resume/") }],
-    },
+    { name: "Elsewhere", links: [...networks, { name: "Email", url: `mailto:${site.email}` }] },
   ]
   return (
     <footer className="foot ink lines" data-tone="ink">

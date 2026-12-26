@@ -173,13 +173,13 @@ const intents: Intent[] = [
   },
   {
     patterns: [/resume|\bcv\b|curriculum vitae/i],
-    answer: () => ({
-      text: "My résumé fits on one page. You can read it here or take the PDF with you.",
-      links: [
-        { label: "Résumé", href: "/resume/" },
-        { label: "PDF", href: site.resumePdf },
-      ],
-    }),
+    answer: () =>
+      site.resumeUrl
+        ? { text: "Here is my latest resume.", links: [{ label: "Open the resume", href: site.resumeUrl }] }
+        : {
+            text: "There is no resume to download yet. LinkedIn has the short version, and this page has the long one.",
+            links: [{ label: "LinkedIn", href: site.linkedinUrl }],
+          },
   },
   {
     patterns: [

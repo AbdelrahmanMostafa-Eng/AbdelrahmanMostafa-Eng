@@ -16,7 +16,8 @@ export const site = {
   roadmapUrl: `https://github.com/${GITHUB_USER}/${GITHUB_USER}/blob/main/ROADMAP.md`,
   linkedinUrl: "https://www.linkedin.com/in/abdelrahmanmostafa-eng",
   email: "abdelrahmanmostafa.eng@outlook.com",
-  resumePdf: "/abdelrahman-mostafa-resume.pdf",
+  /** Optional. Leave empty to hide resume links everywhere. */
+  resumeUrl: "",
   /** Contact form: set NEXT_PUBLIC_FORMSPREE_ID (or the FORMSPREE_ID repo secret) to enable direct delivery. */
   formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "",
 }

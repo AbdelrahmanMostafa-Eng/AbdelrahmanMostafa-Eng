@@ -50,7 +50,6 @@ export function About() {
             <Pill href="#contact" full>
               Work with me
             </Pill>
-            <Pill href={asset("/resume/")}>Résumé</Pill>
             <Pill href={site.linkedinUrl}>LinkedIn</Pill>
           </div>
         </div>
