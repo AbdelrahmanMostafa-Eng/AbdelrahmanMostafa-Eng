@@ -80,33 +80,35 @@ html:not(.light) .bone {
   --on-acc: var(--ink);
 }
 
-/* The inks of the logo: what lies in front, what lies behind, and the shadow between them. */
+/* The inks of the logo: six for the letter, from light to shade, three for the stone around it, and two that the
+   stone takes when the pointer is on the logo. */
 .ink,
-html:not(.light) .bone {
-  --lit: #eaff9e;
-  --front: var(--lime);
-  --front-low: #a5da00;
-  --back: #a9dd05;
-  --back-low: #5f8200;
-  --under: #2c3d00;
-}
-
-html.light .bone {
-  --lit: #6f9a00;
-  --front: #587c00;
-  --front-low: #456200;
-  --back: #7c9d2c;
-  --back-low: #8dac42;
-  --under: #3a5200;
+.bone {
+  --g-pale: #f6ffd0;
+  --g-soft: #e2ff7a;
+  --g-lit: var(--lime);
+  --g-leaf: #a5da00;
+  --g-moss: #8fbf00;
+  --g-fern: #7ba600;
+  --g-dim: #6f9600;
+  --g-deep: #3a5200;
+  --g-night: #1f2d00;
+  --g-glow: #7ba600;
+  --g-glow-low: #6f9600;
 }
 
 .loud {
-  --lit: #2b3110;
-  --front: #0b0c09;
-  --front-low: #0b0c09;
-  --back: #3c4d0c;
-  --back-low: #5a740c;
-  --under: #0b0c09;
+  --g-pale: #0b0c09;
+  --g-soft: #0b0c09;
+  --g-lit: #13160a;
+  --g-leaf: #262e0c;
+  --g-moss: #313d0d;
+  --g-fern: #40500f;
+  --g-dim: #759415;
+  --g-deep: #88ac18;
+  --g-night: #98c019;
+  --g-glow: #a3ce1b;
+  --g-glow-low: #8cb118;
 }
 
 .ink,
@@ -674,21 +676,31 @@ svg {
   white-space: nowrap;
 }
 
+@media (hover: hover) {
+  /* Leaves room in the header for the grains around the name. */
+  .brand {
+    padding: 0;
+  }
+}
+
 .mark {
   flex: none;
-  width: 2.25rem;
+  width: 2rem;
   height: auto;
+  /* Closes the hairlines between the facets. */
+  stroke-width: 0.18;
 }
 
 .mark stop {
   transition: stop-color 0.45s var(--out);
 }
 
-/* The light reaches the M as well. */
+/* The light reaches the whole stone. */
 a:hover > .mark,
 a:focus-visible > .mark {
-  --back: var(--front);
-  --back-low: var(--front-low);
+  --g-dim: var(--g-glow);
+  --g-deep: var(--g-glow);
+  --g-night: var(--g-glow-low);
 }
 
 .tools {
@@ -2532,7 +2544,7 @@ details[open] .plus::after {
 }
 
 .sign .mark {
-  width: 5.75rem;
+  width: 5.25rem;
   margin-bottom: 1.5rem;
 }
 
