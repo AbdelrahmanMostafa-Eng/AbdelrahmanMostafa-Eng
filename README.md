@@ -230,7 +230,7 @@ I build security tools, web apps and engineering simulators. I am also into moto
 | C++ | Learning, no public repository yet |
 | Next.js | FieldShift, Bioacademy, portfolio site |
 | Astro | Pharaohs site |
-| Three.js | [Ahmed Hosny's site](https://github.com/AbdelrahmanMostafa-Eng/ahmedhosny) |
+| Three.js | Ahmed Hosny's site, no longer public |
 | MapLibre | FieldShift |
 | PostgreSQL, Prisma | Bioacademy |
 | Supabase | Supported database host for Bioacademy |

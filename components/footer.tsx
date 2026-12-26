@@ -3,6 +3,7 @@
 import { asset } from "@/lib/asset"
 import { mainProjects, moreProjects, nav, site } from "@/lib/site"
 import { Clock, Pushed, useNetworks } from "./live"
+import { Mark } from "./ui"
 import { YearLine } from "./year-line"
 
 export function Footer({ home = true }: { home?: boolean }) {
@@ -29,9 +30,7 @@ export function Footer({ home = true }: { home?: boolean }) {
     <footer className="foot ink lines" data-tone="ink">
       <div className="g4 half">
         <div className="sign pad">
-          <span className="mark" aria-hidden="true">
-            {site.initials}
-          </span>
+          <Mark />
           <p className="h3">{site.name}</p>
           <p className="mut">Security tools, web apps and race car simulators.</p>
         </div>
