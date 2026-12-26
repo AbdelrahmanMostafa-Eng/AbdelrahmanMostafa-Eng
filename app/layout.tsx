@@ -48,10 +48,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       // The number makes browsers fetch a new logo, which they otherwise keep for weeks.
-      { url: asset("/favicon.ico?2"), sizes: "16x16 32x32 48x48" },
-      { url: asset("/mark.svg?2"), type: "image/svg+xml" },
+      { url: asset("/favicon.ico?3"), sizes: "16x16 32x32 48x48" },
+      { url: asset("/mark.svg?3"), type: "image/svg+xml" },
     ],
-    apple: asset("/apple-icon.png?2"),
+    apple: asset("/apple-icon.png?3"),
   },
   manifest: asset("/site.webmanifest"),
   robots: { index: true, follow: true },
