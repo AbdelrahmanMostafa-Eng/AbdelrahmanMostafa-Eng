@@ -1,7 +1,7 @@
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/header/header-dark.svg">
-<img src="assets/header/header-light.svg" alt="Abdelrahman Mostafa, aspiring computer scientist and engineer" width="640">
-</picture>
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/art/hero-mobile.svg">
+<img src="assets/art/hero.svg" alt="Abdelrahman Mostafa, aspiring computer scientist and engineer. Under each letter of the name hangs a string of beads that spells it in binary." width="100%">
+</picture></p>
 
 I am an Egyptian student in Saudi Arabia, finishing high school and preparing to study computer science and AI. I build security tools, tools for AI coding agents, and simulation projects.
 
@@ -11,31 +11,12 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 
 ## Academic direction
 
-<table>
-<tr>
-<td width="60%" valign="top">
-<img src="assets/logos/universities/university-of-gothenburg.svg" alt="University of Gothenburg logo" height="112">
-<h3>University of Gothenburg</h3>
-<p>Sweden&nbsp; · &nbsp;Intended bachelor's university</p>
-<p><a href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai"><strong>BSc Computer Science and AI</strong></a><br>My primary goal. I plan to apply in 2027.</p>
-</td>
-<td width="40%" valign="top">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/aalto-university-dark.svg"><img src="assets/logos/universities/aalto-university.svg" alt="Aalto University logo" height="112"></picture>
-<h3>Aalto University</h3>
-<p>Finland&nbsp; · &nbsp;Intended master's university</p>
-<p><a href="https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology"><strong>MSc Computer Science</strong></a><br>Secure Systems, after my bachelor's degree.</p>
-</td>
-</tr>
-</table>
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/art/path-mobile.svg">
+<img src="assets/art/path.svg" alt="My path. Now: high school in Saudi Arabia. Main goal: BSc Computer Science and AI at the University of Gothenburg, Sweden, applying in 2027. Later goal: MSc Computer Science, Secure Systems, at Aalto University, Finland. These are goals, not admissions, and neither university endorses this profile." width="100%">
+</picture></p>
 
-| When | Plan |
-| :--- | :--- |
-| **2026–2027** | Complete high school and prepare my university application |
-| **2027** | Apply to the University of Gothenburg |
-| **During my bachelor's** | Build computer science foundations and substantial projects, pursue research and internships, and explore international exchange |
-| **After graduation** | Apply to Aalto University for the MSc in Computer Science |
-
-*These are goals. I have not been admitted to either university, and neither endorses this profile.*
+My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai) at the University of Gothenburg. During my bachelor's I want to build strong foundations and substantial projects, pursue research and internships, and explore international exchange. After graduating, I plan to apply for the [MSc in Computer Science](https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology) at Aalto University. I have not been admitted to either university.
 
 ### Academic background
 
@@ -45,11 +26,13 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 
 ## Main projects
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs"><img src="assets/projects/pharaohs.png" alt="Pharaohs cover with a drawing of a balance scale" width="100%"></a>
-<h3>Pharaohs</h3>
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/art/pharaohs-mobile.svg">
+<img src="assets/art/pharaohs.svg" alt="Pharaohs weighs a task before an AI coding agent acts on it. A balance scale rates the command rm -rf ~ as critical." width="100%">
+</picture></p>
+</a></p>
+
 <p>A risk check for AI coding agents. It rates a task from low to critical, lists the controls it needs, and can block a dangerous command through a Claude Code hook.</p>
 <p>
 <kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
@@ -58,10 +41,16 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 <kbd><img src="assets/logos/tech/claude.svg" alt="Claude logo" width="16" height="16" align="absmiddle">&nbsp;Claude</kbd>
 </p>
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Repository</a>&nbsp; · &nbsp;<a href="https://pharaohs-agents.vercel.app">Live&nbsp;site</a></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/AbdelrahmanMostafa-Eng/diarist"><img src="assets/projects/diarist.png" alt="Diarist cover showing encrypted data beside its readable output" width="100%"></a>
-<h3>Diarist</h3>
+
+<br>
+
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/art/diarist-mobile.svg">
+<img src="assets/art/diarist.svg" alt="Diarist, encrypted memory that AI coding agents can read back in every new session. A ledger of encrypted rows has one row unlocked: Use SQLite for the local memory store." width="100%">
+</picture></p>
+</a></p>
+
 <p>Encrypted, local memory for AI coding agents. Decisions and constraints stay in an encrypted SQLite database inside the project, with no server and no account.</p>
 <p>
 <kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
@@ -70,9 +59,8 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 <kbd><img src="assets/logos/tech/githubactions.svg" alt="GitHub Actions logo" width="16" height="16" align="absmiddle">&nbsp;GitHub&nbsp;Actions</kbd>
 </p>
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Repository</a>&nbsp; · &nbsp;<a href="https://diarist-agents.vercel.app">Live&nbsp;site</a>&nbsp; · &nbsp;<a href="https://pypi.org/project/diarist/">PyPI</a></p>
-</td>
-</tr>
-</table>
+
+### Other projects
 
 I also have other, smaller projects, including [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift), [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar), [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator), [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) and [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) (in development, no public code yet). [See all repositories](https://github.com/AbdelrahmanMostafa-Eng?tab=repositories).
 
@@ -216,3 +204,12 @@ I also have other, smaller projects, including [FieldShift](https://github.com/A
 | **Computing** | Computer science, artificial intelligence, software engineering, systems design |
 | **Security and systems** | Cybersecurity, secure systems, embedded systems |
 | **Data and motorsport** | Data analysis, simulation, vehicle dynamics, motorsport technology |
+
+<br>
+
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/art/footer-mobile.svg">
+<img src="assets/art/footer.svg" alt="A band of beads that spells my GitHub bio in binary" width="100%">
+</picture></p>
+
+<p align="center"><em>The beads spell my bio in binary: Js don't be average.</em></p>
