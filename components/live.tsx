@@ -1,11 +1,21 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ago, day, lastPush, latestRelease, refresh, repoOf, useLive } from "@/lib/live"
+import { ago, day, FRESH, lastPush, latestRelease, refresh, repoOf, useLive } from "@/lib/live"
 import { site, titleOf } from "@/lib/site"
 
-/** Starts the live updates once the page has settled. */
+/** Starts the live updates once the page has settled, and repeats them while somebody is looking. */
 export function LiveSync() {
+  useEffect(() => {
+    const look = () => document.visibilityState === "visible" && void refresh()
+    const again = setInterval(look, FRESH + 1000)
+    document.addEventListener("visibilitychange", look)
+    return () => {
+      clearInterval(again)
+      document.removeEventListener("visibilitychange", look)
+    }
+  }, [])
+
   useEffect(() => {
     const start = () => void refresh()
     if ("requestIdleCallback" in window) {
@@ -21,7 +31,9 @@ export function LiveSync() {
 /** The date in the page source, "3 days ago" once it runs in the browser. */
 export function Ago({ iso }: { iso: string }) {
   const [text, setText] = useState("")
-  useEffect(() => setText(ago(iso)), [iso])
+  // Counted again after every live update, so it stays true on a page that is left open.
+  const live = useLive()
+  useEffect(() => setText(ago(iso)), [iso, live])
   return (
     <time dateTime={iso} title={day(iso)}>
       {text || day(iso)}

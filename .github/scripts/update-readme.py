@@ -1,14 +1,16 @@
 """Refresh everything on the profile that comes from GitHub.
 
-Writes three things:
-  public/data/github.json    what the website shows (profile, repositories,
-                             releases, languages and contributions)
+Writes four things:
+  $LIVE_FILE                 what the website shows (profile, repositories,
+                             releases, languages and contributions), every time
+  public/data/github.json    the same, as the copy inside the website
   README.md                  only the text between <!-- live:NAME --> and
                              <!-- /live -->
   assets/                    the language bar and the contribution calendar
 
-A part that cannot be fetched keeps its last good value, and nothing is
-written when nothing has changed.
+A part that cannot be fetched keeps its last good value. The last three are
+left alone when nothing has changed, or when they changed less than half an
+hour ago and there is no new release: each time, the website is deployed again.
 """
 
 import json
@@ -25,6 +27,7 @@ README = ROOT / "README.md"
 DATA = ROOT / "public/data/github.json"
 ICONS = ROOT / "assets/icons/languages"
 LIVE = ROOT / "assets/live"
+PAUSE = timedelta(minutes=30)
 OWNER = "AbdelrahmanMostafa-Eng"
 RELEASES = ["pharaohs", "diarist"]
 LANGUAGE_REPOS = [
@@ -312,15 +315,42 @@ def update_readme(data):
     README.write_text(text, encoding="utf-8")
 
 
+def read(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def write(path, data, now):
+    stamped = {"generatedAt": now.isoformat().replace("+00:00", "Z"), **data}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(stamped, ensure_ascii=False, separators=(",", ":"))
+    path.write_text(text + "\n", encoding="utf-8")
+
+
+def due(data, old, now):
+    """Whether the README and the copy inside the website are written again."""
+    if data == {key: value for key, value in old.items() if key != "generatedAt"}:
+        return False
+    if not old or data["releases"] != old.get("releases"):
+        return True
+    return now - datetime.fromisoformat(old["generatedAt"].replace("Z", "+00:00")) >= PAUSE
+
+
 def main():
-    old = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
-    data = collect(old)
-    update_readme(data)
-    if data != {key: value for key, value in old.items() if key != "generatedAt"}:
-        now = datetime.now(timezone.utc).replace(microsecond=0)
-        data = {"generatedAt": now.isoformat().replace("+00:00", "Z"), **data}
-        DATA.parent.mkdir(parents=True, exist_ok=True)
-        DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    live = os.environ.get("LIVE_FILE")
+    old = read(DATA)
+    data = collect((read(live) if live else {}) or old)
+    if live:
+        write(Path(live), data, now)
+    if due(data, old, now):
+        update_readme(data)
+        write(DATA, data, now)
+        if output := os.environ.get("GITHUB_OUTPUT"):
+            with open(output, "a", encoding="utf-8") as file:
+                file.write("main=true\n")
 
 
 if __name__ == "__main__":
