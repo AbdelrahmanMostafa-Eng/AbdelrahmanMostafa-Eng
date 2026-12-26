@@ -35,17 +35,14 @@ My academic and technical plan. These are goals: I have not been admitted to eit
 - [ ] Develop Torqon, my automotive AI platform
 - [ ] Keep building projects across AI, software, security and engineering
 
-## Projects
+## Main projects
 
 | Project | What it is | Status |
 | :--- | :--- | :--- |
-| [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift) | Crop-rotation planning with NASA data | [Live](https://fieldshift-theta.vercel.app) |
-| [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar) | Scam and fake-download radar for big game launches | [Live](https://lureradar.vercel.app) |
-| [Diarist](https://github.com/AbdelrahmanMostafa-Eng/diarist) | Encrypted, local memory for AI coding agents | [Published on PyPI](https://pypi.org/project/diarist/) |
 | [Pharaohs](https://github.com/AbdelrahmanMostafa-Eng/pharaohs) | Risk check for AI coding agents | [Live](https://pharaohs-agents.vercel.app) |
-| [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator) | Synthetic Formula SAE lap data and simple physics models | Public code |
-| [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) | Weight transfer, braking, tyre and aerodynamics models | Public code |
-| [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) | Automotive AI platform | In development, no public code yet |
+| [Diarist](https://github.com/AbdelrahmanMostafa-Eng/diarist) | Encrypted, local memory for AI coding agents | [Published on PyPI](https://pypi.org/project/diarist/) |
+
+I also have other, smaller projects, including [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift), [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar), [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator), [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) and [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) (in development, no public code yet). [See all repositories](https://github.com/AbdelrahmanMostafa-Eng?tab=repositories).
 
 ## Areas I am developing
 

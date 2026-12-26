@@ -1,4 +1,4 @@
-import { achievements, goals, site, skills } from "./site"
+import { achievements, goals, mainProjects, site, skills } from "./site"
 import type { GitHubProfile, Project } from "./github"
 import { relativeTime } from "./github"
 
@@ -59,13 +59,13 @@ const intents: Intent[] = [
     id: "do",
     patterns: [/what (do|does) (you|he) (do|build|make|work)/i, /what.*(working on|build)/i, /projects?/i, /portfolio/i, /repos?/i],
     answer: ({ projects, profile }) => {
-      const top = projects.slice(0, 3)
-      const names = top.map((p) => p.name).join(", ")
+      const top = projects.filter((p) => mainProjects.includes(p.name))
+      const names = top.map((p) => p.title).join(" and ")
       return {
-        text: `He has ${profile?.public_repos ?? projects.length} public repositories. The most notable right now: ${names}. Highlights include FieldShift (crop planning with NASA data), LureRadar (a scam radar), and Diarist (encrypted memory for AI agents).`,
+        text: `His main projects are ${names || "Pharaohs and Diarist"}. Pharaohs is a risk check for AI coding agents, and Diarist gives them encrypted, local memory. He also has smaller projects, such as FieldShift and LureRadar, among ${profile?.public_repos ?? projects.length} public repositories.`,
         links: [
           { label: "Projects", href: "#projects" },
-          ...top.slice(0, 2).map((p) => ({ label: p.name, href: p.html_url })),
+          ...top.map((p) => ({ label: p.title, href: p.html_url })),
         ],
       }
     },

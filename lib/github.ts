@@ -111,6 +111,7 @@ export function useGitHubSocials() {
 }
 
 export type Project = GitHubRepo & {
+  title: string
   tags: string[]
   summary: string
   priority: number
@@ -128,11 +129,11 @@ export function toProjects(repos: GitHubRepo[] | undefined): Project[] {
         r.description?.trim() ||
         meta.description ||
         `${r.language ?? "Code"} repository, last pushed ${formatDate(r.pushed_at)}.`
-      return { ...r, tags, summary, priority: meta.priority ?? 0 }
+      return { ...r, title: meta.title ?? r.name, tags, summary, priority: meta.priority ?? 0 }
     })
     .sort((a, b) => {
-      if (b.stargazers_count !== a.stargazers_count) return b.stargazers_count - a.stargazers_count
       if (b.priority !== a.priority) return b.priority - a.priority
+      if (b.stargazers_count !== a.stargazers_count) return b.stargazers_count - a.stargazers_count
       return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
     })
 }

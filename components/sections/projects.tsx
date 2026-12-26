@@ -1,11 +1,11 @@
 "use client"
 
-import { useMemo, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { useMemo } from "react"
+import { motion } from "motion/react"
 import { LuArrowUpRight, LuGitFork, LuStar, LuRefreshCw } from "react-icons/lu"
 import { clsx } from "clsx"
 import { useGitHubRepos, toProjects, relativeTime, type Project } from "@/lib/github"
-import { site } from "@/lib/site"
+import { mainProjects, otherProjects, site } from "@/lib/site"
 import { SectionHeading } from "../ui/section-heading"
 import { Reveal } from "../ui/reveal"
 import { TiltCard } from "../ui/tilt-card"
@@ -16,15 +16,10 @@ const ease = [0.16, 1, 0.3, 1] as const
 export function Projects() {
   const { data, isValidating, error } = useGitHubRepos()
   const projects = useMemo(() => toProjects(data), [data])
-  const [filter, setFilter] = useState<string>("All")
-
-  const languages = useMemo(() => {
-    const counts = new Map<string, number>()
-    projects.forEach((p) => p.language && counts.set(p.language, (counts.get(p.language) ?? 0) + 1))
-    return ["All", ...Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([l]) => l)]
-  }, [projects])
-
-  const visible = filter === "All" ? projects : projects.filter((p) => p.language === filter)
+  const pick = (names: string[]) =>
+    names.map((name) => projects.find((p) => p.name === name)).filter((p): p is Project => !!p)
+  const main = pick(mainProjects)
+  const others = pick(otherProjects)
 
   return (
     <section id="projects" className="relative border-t border-border py-24 md:py-32">
@@ -32,57 +27,50 @@ export function Projects() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Projects"
-            title="Public work, straight from the repositories."
-            description="This list is generated from my GitHub account every time the page loads. Push a new repo, and it shows up here."
+            title="Two main projects, and a few smaller ones."
+            description="Both are tools for AI coding agents. Their details come straight from GitHub when the page loads."
           />
           <Reveal direction="right" delay={0.2} className="flex items-center gap-3 text-xs text-muted">
             <span className={clsx("inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5", isValidating && "text-accent-ink")}>
               <LuRefreshCw className={clsx("h-3 w-3", isValidating && "animate-spin")} />
               {error ? "Showing cached data" : isValidating ? "Syncing with GitHub" : "Synced with GitHub"}
             </span>
-            <span className="tabular-nums">{projects.length} repositories</span>
           </Reveal>
         </div>
 
-        <Reveal className="mt-10 flex flex-wrap gap-2" delay={0.1}>
-          {languages.map((lang) => {
-            const active = filter === lang
-            return (
-              <button
-                key={lang}
-                type="button"
-                onClick={() => setFilter(lang)}
-                aria-pressed={active}
-                className={clsx(
-                  "relative rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-300",
-                  active
-                    ? "border-accent bg-accent text-on-accent"
-                    : "border-border bg-surface text-muted hover:border-border-strong hover:text-foreground",
-                )}
-              >
-                {lang}
-              </button>
-            )
-          })}
-        </Reveal>
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {main.map((p, i) => (
+            <motion.li
+              key={p.id}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.6, delay: i * 0.05, ease }}
+            >
+              <ProjectCard project={p} featured />
+            </motion.li>
+          ))}
+        </ul>
 
-        <motion.ul layout className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p, i) => (
-              <motion.li
-                layout
-                key={p.id}
-                initial={{ opacity: 0, y: 24, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
-                transition={{ duration: 0.6, delay: Math.min(i, 8) * 0.05, ease }}
-                className={clsx(i === 0 && filter === "All" && "md:col-span-2")}
-              >
-                <ProjectCard project={p} featured={i === 0 && filter === "All"} />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
+        {others.length > 0 && (
+          <Reveal className="mt-10" delay={0.1}>
+            <h3 className="eyebrow">Other projects</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {others.map((p) => (
+                <li key={p.id}>
+                  <a
+                    href={p.html_url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-[13px] font-medium text-muted transition-colors duration-300 hover:border-accent hover:text-foreground"
+                  >
+                    {p.title}
+                    <LuArrowUpRight className="h-3 w-3" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
 
         <Reveal className="mt-10 flex justify-center" delay={0.1}>
           <a
@@ -114,7 +102,7 @@ function ProjectCard({ project: p, featured }: { project: Project; featured: boo
         <div>
           <div className="flex items-start justify-between gap-4">
             <h3 className={clsx("font-display font-semibold tracking-tight text-balance", featured ? "text-2xl md:text-3xl" : "text-xl")}>
-              {p.name}
+              {p.title}
             </h3>
             <div className="flex shrink-0 items-center gap-3 text-xs text-muted tabular-nums">
               {p.stargazers_count > 0 && (

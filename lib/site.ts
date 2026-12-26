@@ -122,20 +122,22 @@ export const goals = [
 /** Curated tags for repos whose GitHub metadata is thin. Live data always wins. */
 export const repoMeta: Record<
   string,
-  { tags?: string[]; description?: string; priority?: number }
+  { title?: string; tags?: string[]; description?: string; priority?: number }
 > = {
   "fsae-telemetry-simulator": {
+    title: "FSAE Telemetry Simulator",
     tags: ["Python", "Simulation", "Data viz", "Motorsport"],
     priority: 10,
   },
   "vehicle-dynamics-calculator": {
+    title: "Vehicle Dynamics Calculator",
     tags: ["Python", "Physics", "Vehicle dynamics"],
     priority: 9,
   },
-  fieldshift: { tags: ["TypeScript", "Next.js", "MapLibre", "NASA data"], priority: 14 },
+  fieldshift: { title: "FieldShift", tags: ["TypeScript", "Next.js", "MapLibre", "NASA data"], priority: 14 },
   LureRadar: { tags: ["Python", "Security", "Astro"], priority: 13 },
-  diarist: { tags: ["Python", "AI agents", "Local-first", "Encryption"], priority: 12 },
-  pharaohs: { tags: ["Python", "AI agents", "Risk checks"], priority: 11 },
+  diarist: { title: "Diarist", tags: ["Python", "AI agents", "Local-first", "Encryption"], priority: 19 },
+  pharaohs: { title: "Pharaohs", tags: ["Python", "AI agents", "Risk checks"], priority: 20 },
   drminasamuel: { tags: ["TypeScript", "Next.js", "Vercel", "Client work"], priority: 7 },
   "GoogleDrive-Downloader": { tags: ["Python", "CLI", "Networking"], priority: 6 },
   bioenv: {
@@ -149,6 +151,7 @@ export const repoMeta: Record<
     priority: 4,
   },
   torqon: {
+    title: "Torqon",
     tags: ["In development", "Motorsport"],
     description: "An automotive AI platform. In development, with no public code yet.",
     priority: 4,
@@ -160,6 +163,18 @@ export const repoMeta: Record<
     priority: 1,
   },
 }
+
+/** Repos shown as full cards, in this order. */
+export const mainProjects = ["pharaohs", "diarist"]
+
+/** Smaller projects, listed by name under the main cards. */
+export const otherProjects = [
+  "fieldshift",
+  "LureRadar",
+  "fsae-telemetry-simulator",
+  "vehicle-dynamics-calculator",
+  "torqon",
+]
 
 /** Repos hidden from the projects grid (profile README repo has no code). */
 export const hiddenRepos = new Set(["AbdelrahmanMostafa-Eng"])

@@ -43,50 +43,10 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 | :--- | :--- | :--- |
 | **4.0** | **1490** in one sitting<br>710 EBRW + 780 Math | American curriculum, Cognia-accredited<br>AP exams are not available at my school |
 
-## Projects
+## Main projects
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift"><img src="assets/projects/fieldshift.png" alt="FieldShift start screen with a 3D globe" width="100%"></a>
-<h3>FieldShift</h3>
-<p>A decision aid for farmers, built for the NASA Space Apps Challenge 2026. Pick a place on a 3D globe and compare crop rotations for soil, water and income, using NASA climate data and imagery.</p>
-<p>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/nextjs-dark.svg"><img src="assets/logos/tech/nextjs.svg" alt="Next.js logo" width="16" height="16" align="absmiddle"></picture>&nbsp;Next.js</kbd>
-<kbd><img src="assets/logos/tech/react.svg" alt="React logo" width="16" height="16" align="absmiddle">&nbsp;React</kbd>
-<kbd><img src="assets/logos/tech/typescript.svg" alt="TypeScript logo" width="16" height="16" align="absmiddle">&nbsp;TypeScript</kbd>
-<kbd><img src="assets/logos/tech/tailwindcss.svg" alt="Tailwind CSS logo" width="16" height="16" align="absmiddle">&nbsp;Tailwind&nbsp;CSS</kbd>
-<kbd><img src="assets/logos/tech/maplibre.svg" alt="MapLibre logo" width="16" height="16" align="absmiddle">&nbsp;MapLibre</kbd>
-</p>
-<p><a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">Repository</a>&nbsp; · &nbsp;<a href="https://fieldshift-theta.vercel.app">Live&nbsp;site</a></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar"><img src="assets/projects/lureradar.png" alt="LureRadar cover with its logo, a radar and a sample verdict" width="100%"></a>
-<h3>LureRadar</h3>
-<p>A threat radar for scams around big game launches, starting with GTA 6. An explainable rule engine scores links, domains and messages, and publishes free blocklists.</p>
-<p>
-<kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/astro-dark.svg"><img src="assets/logos/tech/astro.svg" alt="Astro logo" width="16" height="16" align="absmiddle"></picture>&nbsp;Astro</kbd>
-<kbd><img src="assets/logos/tech/typescript.svg" alt="TypeScript logo" width="16" height="16" align="absmiddle">&nbsp;TypeScript</kbd>
-<kbd><img src="assets/logos/tech/docker.svg" alt="Docker logo" width="16" height="16" align="absmiddle">&nbsp;Docker</kbd>
-<kbd><img src="assets/logos/tech/githubactions.svg" alt="GitHub Actions logo" width="16" height="16" align="absmiddle">&nbsp;GitHub&nbsp;Actions</kbd>
-</p>
-<p><a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar">Repository</a>&nbsp; · &nbsp;<a href="https://lureradar.vercel.app">Live&nbsp;site</a></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/AbdelrahmanMostafa-Eng/diarist"><img src="assets/projects/diarist.png" alt="Diarist cover showing encrypted data beside its readable output" width="100%"></a>
-<h3>Diarist</h3>
-<p>Encrypted, local memory for AI coding agents. Decisions and constraints stay in an encrypted SQLite database inside the project, with no server and no account.</p>
-<p>
-<kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
-<kbd><img src="assets/logos/tech/sqlite.svg" alt="SQLite logo" width="16" height="16" align="absmiddle">&nbsp;SQLite</kbd>
-<kbd><img src="assets/logos/tech/pypi.svg" alt="PyPI logo" width="16" height="16" align="absmiddle">&nbsp;PyPI</kbd>
-<kbd><img src="assets/logos/tech/githubactions.svg" alt="GitHub Actions logo" width="16" height="16" align="absmiddle">&nbsp;GitHub&nbsp;Actions</kbd>
-</p>
-<p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Repository</a>&nbsp; · &nbsp;<a href="https://diarist-agents.vercel.app">Live&nbsp;site</a>&nbsp; · &nbsp;<a href="https://pypi.org/project/diarist/">PyPI</a></p>
-</td>
 <td width="50%" valign="top">
 <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs"><img src="assets/projects/pharaohs.png" alt="Pharaohs cover with a drawing of a balance scale" width="100%"></a>
 <h3>Pharaohs</h3>
@@ -99,52 +59,22 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 </p>
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Repository</a>&nbsp; · &nbsp;<a href="https://pharaohs-agents.vercel.app">Live&nbsp;site</a></p>
 </td>
+<td width="50%" valign="top">
+<a href="https://github.com/AbdelrahmanMostafa-Eng/diarist"><img src="assets/projects/diarist.png" alt="Diarist cover showing encrypted data beside its readable output" width="100%"></a>
+<h3>Diarist</h3>
+<p>Encrypted, local memory for AI coding agents. Decisions and constraints stay in an encrypted SQLite database inside the project, with no server and no account.</p>
+<p>
+<kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
+<kbd><img src="assets/logos/tech/sqlite.svg" alt="SQLite logo" width="16" height="16" align="absmiddle">&nbsp;SQLite</kbd>
+<kbd><img src="assets/logos/tech/pypi.svg" alt="PyPI logo" width="16" height="16" align="absmiddle">&nbsp;PyPI</kbd>
+<kbd><img src="assets/logos/tech/githubactions.svg" alt="GitHub Actions logo" width="16" height="16" align="absmiddle">&nbsp;GitHub&nbsp;Actions</kbd>
+</p>
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Repository</a>&nbsp; · &nbsp;<a href="https://diarist-agents.vercel.app">Live&nbsp;site</a>&nbsp; · &nbsp;<a href="https://pypi.org/project/diarist/">PyPI</a></p>
+</td>
 </tr>
 </table>
 
-### More projects
-
-<table>
-<tr>
-<td><a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator"><strong>FSAE Telemetry Simulator</strong></a><br>Synthetic Formula SAE lap data, with simple physics models and plots.</td>
-<td>
-
-<kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
-<kbd><img src="assets/logos/tech/numpy.svg" alt="NumPy logo" width="16" height="16" align="absmiddle">&nbsp;NumPy</kbd>
-<kbd><img src="assets/logos/tech/matplotlib.svg" alt="Matplotlib logo" width="16" height="16" align="absmiddle">&nbsp;Matplotlib</kbd>
-</td>
-</tr>
-<tr>
-<td><a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator"><strong>Vehicle Dynamics Calculator</strong></a><br>Small models for weight transfer, braking, tyres, aerodynamics and powertrain.</td>
-<td>
-
-<kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd>
-<kbd><img src="assets/logos/tech/numpy.svg" alt="NumPy logo" width="16" height="16" align="absmiddle">&nbsp;NumPy</kbd>
-<kbd><img src="assets/logos/tech/matplotlib.svg" alt="Matplotlib logo" width="16" height="16" align="absmiddle">&nbsp;Matplotlib</kbd>
-</td>
-</tr>
-<tr>
-<td><a href="https://github.com/AbdelrahmanMostafa-Eng/bioenv"><strong>BioEnv</strong></a><br>A command-line tool that keeps environment variables in the operating system credential store and passes them to a program at launch.</td>
-<td>
-
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/rust-dark.svg"><img src="assets/logos/tech/rust.svg" alt="Rust logo" width="16" height="16" align="absmiddle"></picture>&nbsp;Rust</kbd>
-</td>
-</tr>
-<tr>
-<td><a href="https://github.com/AbdelrahmanMostafa-Eng/drminasamuel"><strong>Bioacademy</strong></a><br>A course platform for an online biology teacher, with quizzes, attendance and PDF reports.</td>
-<td>
-
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/nextjs-dark.svg"><img src="assets/logos/tech/nextjs.svg" alt="Next.js logo" width="16" height="16" align="absmiddle"></picture>&nbsp;Next.js</kbd>
-<kbd><img src="assets/logos/tech/typescript.svg" alt="TypeScript logo" width="16" height="16" align="absmiddle">&nbsp;TypeScript</kbd>
-<kbd><img src="assets/logos/tech/postgresql.svg" alt="PostgreSQL logo" width="16" height="16" align="absmiddle">&nbsp;PostgreSQL</kbd>
-<kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/prisma-dark.svg"><img src="assets/logos/tech/prisma.svg" alt="Prisma logo" width="16" height="16" align="absmiddle"></picture>&nbsp;Prisma</kbd>
-</td>
-</tr>
-<tr>
-<td><a href="https://github.com/AbdelrahmanMostafa-Eng/torqon"><strong>Torqon</strong></a><br>An automotive AI platform. In development, with no public code yet.</td>
-<td>Not published</td>
-</tr>
-</table>
+I also have other, smaller projects, including [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift), [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar), [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator), [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) and [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) (in development, no public code yet). [See all repositories](https://github.com/AbdelrahmanMostafa-Eng?tab=repositories).
 
 ## Technologies
 
@@ -218,11 +148,11 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 <table>
 <tr>
 <td><kbd><img src="assets/logos/tech/python.svg" alt="Python logo" width="16" height="16" align="absmiddle">&nbsp;Python</kbd></td>
-<td>Diarist, Pharaohs, LureRadar, both motorsport projects</td>
+<td>Diarist, Pharaohs, LureRadar, FSAE Telemetry Simulator, Vehicle Dynamics Calculator</td>
 </tr>
 <tr>
 <td><kbd><img src="assets/logos/tech/typescript.svg" alt="TypeScript logo" width="16" height="16" align="absmiddle">&nbsp;TypeScript</kbd></td>
-<td>FieldShift, Bioacademy, LureRadar and Pharaohs sites, portfolio site</td>
+<td>FieldShift, <a href="https://github.com/AbdelrahmanMostafa-Eng/drminasamuel">Bioacademy</a>, LureRadar and Pharaohs sites, portfolio site</td>
 </tr>
 <tr>
 <td><kbd><img src="assets/logos/tech/javascript.svg" alt="JavaScript logo" width="16" height="16" align="absmiddle">&nbsp;JavaScript</kbd></td>
@@ -230,7 +160,7 @@ I am an Egyptian student in Saudi Arabia, finishing high school and preparing to
 </tr>
 <tr>
 <td><kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tech/rust-dark.svg"><img src="assets/logos/tech/rust.svg" alt="Rust logo" width="16" height="16" align="absmiddle"></picture>&nbsp;Rust</kbd></td>
-<td>BioEnv</td>
+<td><a href="https://github.com/AbdelrahmanMostafa-Eng/bioenv">BioEnv</a></td>
 </tr>
 <tr>
 <td><kbd><img src="assets/logos/tech/cplusplus.svg" alt="C++ logo" width="16" height="16" align="absmiddle">&nbsp;C++</kbd></td>
