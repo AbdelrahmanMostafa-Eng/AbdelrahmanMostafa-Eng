@@ -120,17 +120,17 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <table>
 <!-- live:activity -->
 <tr>
-<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 698 contributions in the last year" width="1000"></picture></td>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/live/contributions-dark.svg"><img src="assets/live/contributions.svg" alt="Contribution calendar: 702 contributions in the last year" width="1000"></picture></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>698</strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong>702</strong><br><sub>contributions in the last year</sub></td>
 <td align="center" width="25%"><strong>53</strong><br><sub>active days</sub></td>
 <td align="center" width="25%"><strong>15</strong><br><sub>days in the current streak</sub></td>
 <td align="center" width="25%"><strong>15</strong><br><sub>days in the longest streak</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>380</strong><br><sub>commits</sub></td>
-<td align="center" width="25%"><strong>109</strong><br><sub>pull requests opened</sub></td>
+<td align="center" width="25%"><strong>382</strong><br><sub>commits</sub></td>
+<td align="center" width="25%"><strong>111</strong><br><sub>pull requests opened</sub></td>
 <td align="center" width="25%"><strong>78</strong><br><sub>issues opened</sub></td>
 <td align="center" width="25%"><strong>20</strong><br><sub>pull request reviews</sub></td>
 </tr>
