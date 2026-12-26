@@ -11,18 +11,18 @@
 <a href="https://abdelrahmanmostafa-eng.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/portfolio-dark.svg"><img src="assets/icons/links/portfolio.svg" alt="Portfolio" width="118"></picture></a>
 </p>
 
-<p><img src="https://komarev.com/ghpvc/?username=AbdelrahmanMostafa-Eng&label=Profile+views&color=0969da&style=flat-square" alt="Profile views"></p>
+<p><img src="https://komarev.com/ghpvc/?username=AbdelrahmanMostafa-Eng&label=Profile+views&color=0969da&style=flat" alt="Profile views"></p>
 
 <table>
 <tr>
 <td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/location-dark.svg"><img src="assets/icons/ui/location.svg" alt="location icon" width="22" align="absmiddle"></picture><br><strong>Saudi Arabia</strong><br><sub>from Egypt</sub></td>
 <td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture><br><strong>GPA 4.0</strong><br><sub>American curriculum</sub></td>
-<td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/trophy-dark.svg"><img src="assets/icons/ui/trophy.svg" alt="trophy icon" width="22" align="absmiddle"></picture><br><strong>SAT 1490</strong><br><sub>in one sitting</sub></td>
+<td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture><br><strong>SAT 1490</strong><br><sub>in one sitting</sub></td>
 <td align="center" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goal-dark.svg"><img src="assets/icons/ui/goal.svg" alt="goal icon" width="22" align="absmiddle"></picture><br><strong>Gothenburg</strong><br><sub>goal, applying 2027</sub></td>
 </tr>
 </table>
 
-<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-achievements-and-activities">Achievements</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
+<a href="#-main-projects">Projects</a> &nbsp;·&nbsp; <a href="#-achievements-and-activities">Achievements</a> &nbsp;·&nbsp; <a href="#-toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#-education-and-direction">Education</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a>
 
 </div>
 
@@ -32,11 +32,22 @@ I am a Grade 12 student in a Cognia-accredited American curriculum school. I lik
 
 My main work now is security and tools for AI coding agents. I am also into motorsport and Formula SAE, and have built telemetry and vehicle dynamics tools.
 
-<table>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/cpu-dark.svg"><img src="assets/icons/ui/cpu.svg" alt="cpu icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Computing</strong></td><td width="58%">Computer science, AI, software engineering, web development, systems design</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/shield-lock-dark.svg"><img src="assets/icons/ui/shield-lock.svg" alt="shield lock icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Security and systems</strong></td><td width="58%">Cybersecurity, secure systems, embedded systems</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/graph-dark.svg"><img src="assets/icons/ui/graph.svg" alt="graph icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Data and motorsport</strong></td><td width="58%">Data analysis, simulation, vehicle dynamics, motorsport technology</td></tr>
-</table>
+**Interests**
+
+<p>
+<kbd>Computer science</kbd>
+<kbd>Artificial intelligence</kbd>
+<kbd>Software engineering</kbd>
+<kbd>Cybersecurity</kbd>
+<kbd>Secure systems</kbd>
+<kbd>Systems design</kbd>
+<kbd>Web development</kbd>
+<kbd>Embedded systems</kbd>
+<kbd>Data analysis</kbd>
+<kbd>Simulation</kbd>
+<kbd>Vehicle dynamics</kbd>
+<kbd>Motorsport technology</kbd>
+</p>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; Main projects</h2>
 
@@ -45,38 +56,36 @@ My main work now is security and tools for AI coding agents. I am also into moto
 <td width="50%" valign="top">
 <h3><a href="https://pharaohs-agents.vercel.app"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="36" align="absmiddle"></a>&nbsp; Pharaohs</h3>
 <p><strong>A risk check for AI coding agents</strong><br>Rates a command from low to critical before an agent runs it, then lets it run, asks you first, or refuses. The same text always gets the same rating, with no AI model call.</p>
-<p><kbd>Python</kbd> <kbd>Astro</kbd> <kbd>TypeScript</kbd></p>
-<p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="check circle icon" width="16" align="absmiddle"></picture>&nbsp; <code>ls -la</code> runs<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/alert-fill-dark.svg"><img src="assets/icons/ui/alert-fill.svg" alt="alert icon" width="16" align="absmiddle"></picture>&nbsp; <code>git push --force</code> asks you first<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/x-circle-fill-dark.svg"><img src="assets/icons/ui/x-circle-fill.svg" alt="x circle icon" width="16" align="absmiddle"></picture>&nbsp; <code>rm -rf ~</code> is refused</p>
+<p><kbd><img src="assets/icons/stack/python.svg" alt="" width="12">&nbsp;Python</kbd> <kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stack/astro-dark.svg"><img src="assets/icons/stack/astro.svg" alt="" width="12"></picture>&nbsp;Astro</kbd> <kbd><img src="assets/icons/stack/typescript.svg" alt="" width="12">&nbsp;TypeScript</kbd></p>
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a><br><sub>Latest release: <!-- live:pharaohs --><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs/releases/tag/v1.0.0">v1.0.0</a>, 25 December 2026<!-- /live --></sub></p>
 <p><a href="https://pharaohs-agents.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Source</a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs#install">Install</a></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://diarist-agents.vercel.app"><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="36" align="absmiddle"></a>&nbsp; Diarist</h3>
 <p><strong>Encrypted, local memory for AI coding agents</strong><br>Record a decision once, and later sessions can read it back. Memories stay encrypted in a database inside the project, with no server and no account.</p>
-<p><kbd>Python</kbd> <kbd>SQLite</kbd> <kbd>PyPI</kbd></p>
-<p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="16" align="absmiddle"></picture>&nbsp; <code>diarist record</code> saves a decision<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/history-dark.svg"><img src="assets/icons/ui/history.svg" alt="history icon" width="16" align="absmiddle"></picture>&nbsp; <code>diarist recall</code> shows recent ones<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/search-dark.svg"><img src="assets/icons/ui/search.svg" alt="search icon" width="16" align="absmiddle"></picture>&nbsp; <code>diarist search</code> finds them locally</p>
+<p><kbd><img src="assets/icons/stack/python.svg" alt="" width="12">&nbsp;Python</kbd> <kbd><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stack/sqlite-dark.svg"><img src="assets/icons/stack/sqlite.svg" alt="" width="12"></picture>&nbsp;SQLite</kbd> <kbd><img src="assets/icons/stack/pypi.svg" alt="" width="12">&nbsp;PyPI</kbd></p>
+<p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml"><img src="https://github.com/AbdelrahmanMostafa-Eng/diarist/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a><br><sub>Latest release: <!-- live:diarist --><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist/releases/tag/v2.2.0">v2.2.0</a>, 25 December 2026<!-- /live --></sub></p>
 <p><a href="https://diarist-agents.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Source</a> · <a href="https://pypi.org/project/diarist/">PyPI</a> · <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist#install">Install</a></p>
 </td>
 </tr>
 </table>
-
-**What Pharaohs answers** when an agent wants to run a command:
-
-| Command | Risk | Answer |
-| :--- | :--- | :--- |
-| `ls -la` | Low | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="check circle icon" width="18" align="absmiddle"></picture>&nbsp; Lets it run |
-| `git push --force origin main` | High | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/alert-fill-dark.svg"><img src="assets/icons/ui/alert-fill.svg" alt="alert icon" width="18" align="absmiddle"></picture>&nbsp; Asks you first |
-| `rm -rf ~` | Critical | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/x-circle-fill-dark.svg"><img src="assets/icons/ui/x-circle-fill.svg" alt="x circle icon" width="18" align="absmiddle"></picture>&nbsp; Refuses |
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/repo-dark.svg"><img src="assets/icons/ui/repo.svg" alt="repo icon" width="24" align="absmiddle"></picture>&nbsp; More projects</h2>
 
 <table>
 <tr>
 <td width="42%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift"><strong>FieldShift</strong></a></td>
-<td width="58%">Decision aid for farmers, built for the NASA Space Apps Challenge 2026</td>
+<td width="58%">Decision aid for farmers, built for the NASA Space Apps Challenge 2026. <a href="https://fieldshift-theta.vercel.app">Live site</a></td>
 </tr>
 <tr>
 <td width="42%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar"><strong>LureRadar</strong></a></td>
-<td width="58%">Radar for scam links and fake game downloads</td>
+<td width="58%">Radar for scam links and fake game downloads. <a href="https://lureradar.vercel.app">Live site</a></td>
 </tr>
 <tr>
 <td width="42%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator"><strong>FSAE Telemetry Simulator</strong></a></td>
@@ -94,21 +103,34 @@ My main work now is security and tools for AI coding agents. I am also into moto
 
 <a href="https://github.com/AbdelrahmanMostafa-Eng?tab=repositories">See all repositories</a>
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
-
-<p><img src="assets/icons/languages/bar.svg" alt="Python 73%, TypeScript 11.1%, JavaScript 5.8%, CSS 4.9%, Astro 4.2%, other 0.9%" width="100%" height="10"></p>
-
-<p>
-<kbd><img src="assets/icons/languages/python.svg" alt="" width="10">&nbsp;Python&nbsp;73%</kbd>
-<kbd><img src="assets/icons/languages/typescript.svg" alt="" width="10">&nbsp;TypeScript&nbsp;11.1%</kbd>
-<kbd><img src="assets/icons/languages/javascript.svg" alt="" width="10">&nbsp;JavaScript&nbsp;5.8%</kbd>
-<kbd><img src="assets/icons/languages/css.svg" alt="" width="10">&nbsp;CSS&nbsp;4.9%</kbd>
-<kbd><img src="assets/icons/languages/astro.svg" alt="" width="10">&nbsp;Astro&nbsp;4.2%</kbd>
-<kbd><img src="assets/icons/languages/other.svg" alt="" width="10">&nbsp;Other&nbsp;0.9%</kbd>
-<br><sub>Share of code in the six projects above with public code, by GitHub's count in December 2026.</sub>
-</p>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/trophy-dark.svg"><img src="assets/icons/ui/trophy.svg" alt="trophy icon" width="24" align="absmiddle"></picture>&nbsp; Achievements and activities</h2>
 
 <table>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>GPA 4.0</strong></td><td width="58%">Grade 12, American Diploma</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT 1490</strong></td><td width="58%">780 Math and 710 Reading and Writing, in one sitting</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a tool for farmers</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150–200+ hours</td></tr>
+</table>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/tools-dark.svg"><img src="assets/icons/ui/tools.svg" alt="tools icon" width="24" align="absmiddle"></picture>&nbsp; Toolkit</h2>
+
+<table>
+<tr>
+<td colspan="2">
+<!-- live:languages -->
+<img src="assets/icons/languages/bar.svg" alt="Python 73%, TypeScript 11%, JavaScript 6%, CSS 5%, Astro 4%, Other 1%" width="1000" height="10">
+<br>
+<kbd><img src="assets/icons/languages/python.svg" alt="" width="10">&nbsp;Python&nbsp;73%</kbd>
+<kbd><img src="assets/icons/languages/typescript.svg" alt="" width="10">&nbsp;TypeScript&nbsp;11%</kbd>
+<kbd><img src="assets/icons/languages/javascript.svg" alt="" width="10">&nbsp;JavaScript&nbsp;6%</kbd>
+<kbd><img src="assets/icons/languages/css.svg" alt="" width="10">&nbsp;CSS&nbsp;5%</kbd>
+<kbd><img src="assets/icons/languages/astro.svg" alt="" width="10">&nbsp;Astro&nbsp;4%</kbd>
+<kbd><img src="assets/icons/languages/other.svg" alt="" width="10">&nbsp;Other&nbsp;1%</kbd>
+<!-- /live -->
+<br><sub>Share of code in the six projects above with public code, by GitHub's count. Updates automatically.</sub>
+</td>
+</tr>
 <tr>
 <td width="16%"><strong>Languages</strong></td>
 <td width="84%">
@@ -163,11 +185,13 @@ My main work now is security and tools for AI coding agents. I am also into moto
 </td>
 </tr>
 <tr>
-<td width="16%"><strong>AI</strong></td>
+<td width="16%"><strong>AI agents</strong></td>
 <td width="84%">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/claude-dark.svg"><img src="assets/icons/tech/claude.svg" alt="Claude" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/copilot-dark.svg"><img src="assets/icons/tech/copilot.svg" alt="GitHub Copilot" width="68"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/v0-dark.svg"><img src="assets/icons/tech/v0.svg" alt="v0" width="68"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/codex-dark.svg"><img src="assets/icons/tech/codex.svg" alt="OpenAI Codex" width="68"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tech/others-dark.svg"><img src="assets/icons/tech/others.svg" alt="And others" width="68"></picture>
 </td>
 </tr>
 </table>
@@ -195,17 +219,7 @@ My main work now is security and tools for AI coding agents. I am also into moto
 
 </details>
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/trophy-dark.svg"><img src="assets/icons/ui/trophy.svg" alt="trophy icon" width="24" align="absmiddle"></picture>&nbsp; Achievements and activities</h2>
-
-<table>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>GPA 4.0</strong></td><td width="58%">Grade 12, American Diploma</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT 1490</strong></td><td width="58%">780 Math and 710 Reading and Writing, in one sitting</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/globe-dark.svg"><img src="assets/icons/ui/globe.svg" alt="globe icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>NASA Space Apps Challenge 2026</strong></td><td width="58%">Selected participant. I built <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a> for it</td></tr>
-<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/people-dark.svg"><img src="assets/icons/ui/people.svg" alt="people icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>Schoolhouse.world tutor</strong></td><td width="58%">Volunteer tutoring, working towards 150–200+ hours</td></tr>
-</table>
-
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="24" align="absmiddle"></picture>&nbsp; Education and direction</h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/book-dark.svg"><img src="assets/icons/ui/book.svg" alt="book icon" width="24" align="absmiddle"></picture>&nbsp; Education and direction</h2>
 
 <table>
 <tr>
@@ -235,4 +249,8 @@ During my bachelor's I want to build strong foundations and substantial projects
 </tr>
 </table>
 
+<div align="center">
+
 <sub>This repository also holds the source of my portfolio site. Icon and logo sources are in <a href="assets/SOURCES.md">assets/SOURCES.md</a>.</sub>
+
+</div>
