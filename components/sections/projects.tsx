@@ -16,6 +16,7 @@ const repos = mainProjects.map((project) => project.repo)
 export function Projects() {
   return (
     <section id="projects" className="ink" data-tone="ink" data-nav="#projects">
+      <Swarm repos={repos} />
       <div className="opening">
         <Mega w={4.595} lead={0.047} fade>
           Projects
@@ -36,6 +37,7 @@ export function Projects() {
         <Fragment key={project.repo}>
           {/* The panel sticks, so links aim at a point that stays where it is. */}
           <div id={project.repo} className="anchor" />
+          <div className="rail" data-rail aria-hidden="true" />
           <article className="panel" aria-labelledby={`${project.repo}-title`}>
             <div className="g4 fold">
               <div className="left c2 pad">
@@ -93,7 +95,6 @@ export function Projects() {
           </article>
         </Fragment>
       ))}
-      <Swarm repos={repos} />
     </section>
   )
 }

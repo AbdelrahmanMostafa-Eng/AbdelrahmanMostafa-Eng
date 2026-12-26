@@ -9,6 +9,13 @@ import { grainPaths, knot } from "@/lib/knot"
 // two opposite currents around whatever can be clicked, line up under a field,
 // become a gyroscope over the sand and burst on a click. Only for a mouse, and
 // it falls asleep, together with this code, when the mouse rests.
+//
+// The grains are the opposite of whatever is below them, to the pixel: lime on
+// black, black on lime, also halfway over an edge or a letter. For that they are
+// printed three times, each time blended with the page in another way (see
+// .cursor in globals.css): what is not quite light gets darker, then lime and
+// black change places, and what is left of blue goes.
+const INKS = ["#404040", "#c9ff1f", "#ffff28"]
 
 const GRAINS = 150
 const KNOT = 23
@@ -49,12 +56,14 @@ function edge(s: number, left: number, top: number, w: number, h: number, r: num
 }
 
 export function Cursor() {
-  const holder = useRef<HTMLCanvasElement>(null)
+  const holder = useRef<(HTMLCanvasElement | null)[]>([])
 
   useEffect(() => {
-    const canvas = holder.current
-    const pen = canvas?.getContext("2d")
-    if (!canvas || !pen) return
+    const layers = holder.current.flatMap((canvas) => {
+      const pen = canvas?.getContext("2d")
+      return canvas && pen ? { canvas, pen } : []
+    })
+    if (layers.length < INKS.length) return
 
     // Five numbers for every grain: place, speed, and how near it is to the reader.
     const grains = new Float32Array(GRAINS * 5)
@@ -62,21 +71,53 @@ export function Cursor() {
     const mouse = { x: 0, y: 0, down: false, here: false }
     let over: Element | null = null
     let round = 0
-    let color = ""
-    let looked = 0
     let clock = 0
     let pace = 1
     let strength = 0
     let moved = 0
     let last = 0
     let frame = 0
-    let dirty = [0, 0, 0, 0]
+    // The drawings are only as large as the sand, and move along with it.
+    let ratio = 1
+    let wide = 0
+    let high = 0
+    let roomy = 0
 
     const resize = () => {
-      const ratio = Math.min(devicePixelRatio, 2)
-      canvas.width = innerWidth * ratio
-      canvas.height = innerHeight * ratio
-      pen.setTransform(ratio, 0, 0, ratio, 0, 0)
+      ratio = Math.min(devicePixelRatio, 2)
+      wide = high = 0
+      wake()
+    }
+
+    /** Prints the grains, which lie between these edges. */
+    const print = (paths: ReturnType<typeof grainPaths>, edges: number[], time: number) => {
+      // To whole pixels of the screen, or everything would be blurred.
+      const left = Math.floor(Math.max(edges[0] - 3, 0) * ratio) / ratio
+      const top = Math.floor(Math.max(edges[1] - 3, 0) * ratio) / ratio
+      const w = Math.ceil(Math.max(Math.min(edges[2] + 4, innerWidth) - left, 1) / 64) * 64
+      const h = Math.ceil(Math.max(Math.min(edges[3] + 4, innerHeight) - top, 1) / 64) * 64
+      if (w > wide - 192 && h > high - 192) roomy = time
+      const fits = w <= wide && h <= high && time - roomy < 600
+      if (!fits) {
+        const grow = w > wide || h > high
+        wide = grow ? Math.max(w, wide) : w
+        high = grow ? Math.max(h, high) : h
+        roomy = time
+      }
+      layers.forEach(({ canvas, pen }, i) => {
+        if (fits) {
+          pen.setTransform(1, 0, 0, 1, 0, 0)
+          pen.clearRect(0, 0, canvas.width, canvas.height)
+        } else {
+          canvas.width = wide * ratio
+          canvas.height = high * ratio
+          canvas.style.width = `${wide}px`
+          canvas.style.height = `${high}px`
+        }
+        canvas.style.transform = `translate(${left}px, ${top}px)`
+        pen.setTransform(ratio, 0, 0, ratio, -left * ratio, -top * ratio)
+        paths.fill(pen, INKS[i], strength)
+      })
     }
 
     const form = (): Form => {
@@ -109,12 +150,13 @@ export function Cursor() {
         const { box } = shape
         // Every second grain swims against the others, a little further out.
         const outer = i % 2
-        const gap = (4 + outer * 4) * squeeze + Math.sin(part * 40 + t * 2) * 0.9
+        const gap = (4 + outer * 4) * squeeze + Math.sin(part * 40 + t * 1.2) * 0.9
         const w = box.width + gap * 2
         const h = box.height + gap * 2
         const r = Math.max(3, Math.min(shape.round + gap, w / 2, h / 2))
         const length = 2 * (w + h) - (8 - TAU) * r
-        const s = part * length + (outer ? -1 : 1) * t * (21 + length * 0.028)
+        // The same calm pace around everything, and calmer still around something small.
+        const s = part * length + (outer ? -1 : 1) * t * (5 + Math.min(length, 400) * 0.015)
         const [x, y] = edge(((s % length) + length) % length, box.left - gap, box.top - gap, w, h, r)
         return [x, y, outer ? 0.45 : 1]
       }
@@ -122,7 +164,7 @@ export function Cursor() {
         const along = (part + t * 0.05) % 1
         // A wave under the field, highest below the pointer.
         const near = Math.exp(-(((along * shape.box.width + shape.box.left - mouse.x) / 70) ** 2))
-        const wave = Math.sin(along * 60 + t * 5 + (i % 3)) * (1 + near * 7)
+        const wave = Math.sin(along * 60 + t * 3 + (i % 3)) * (1 + near * 7)
         return [shape.box.left + along * shape.box.width, shape.box.bottom + wave, 0.5 + near * 0.5]
       }
       let x: number
@@ -156,18 +198,10 @@ export function Cursor() {
       strength += ((mouse.here ? 1 : 0) - strength) * (1 - Math.exp(-dt * 11))
       clock += passed * pace
 
-      // The accent of whatever is below. It can change without a move, with the theme or in the header.
-      if (time - looked > 150) {
-        looked = time
-        color = getComputedStyle(over?.closest(".ink, .bone, .loud") ?? canvas).getPropertyValue("--acc")
-      }
-
       const shape = form()
       const held = shape.kind === "current" || shape.kind === "field"
       const paths = grainPaths()
-      const [left, top, right, bottom] = dirty
-      pen.clearRect(left - 4, top - 4, right - left + 8, bottom - top + 8)
-      dirty = [Infinity, Infinity, -Infinity, -Infinity]
+      const edges = [Infinity, Infinity, -Infinity, -Infinity]
       let going = 0
       for (let i = 0, k = 0; i < GRAINS; i++, k += 5) {
         const [x, y, near] = wish(shape, i)
@@ -184,15 +218,15 @@ export function Cursor() {
         const px = grains[k]
         const py = grains[k + 1]
         paths.add(px, py, grains[k + 4])
-        if (px < dirty[0]) dirty[0] = px
-        if (py < dirty[1]) dirty[1] = py
-        if (px > dirty[2]) dirty[2] = px
-        if (py > dirty[3]) dirty[3] = py
+        if (px < edges[0]) edges[0] = px
+        if (py < edges[1]) edges[1] = py
+        if (px > edges[2]) edges[2] = px
+        if (py > edges[3]) edges[3] = py
       }
-      paths.fill(pen, color, strength)
-      const asleep = tired && pace < 0.01 && going < 0.5
       const gone = !mouse.here && strength < 0.01
-      if (gone) pen.clearRect(0, 0, innerWidth, innerHeight)
+      if (gone) strength = 0
+      print(paths, edges, time)
+      const asleep = tired && pace < 0.01 && going < 0.5
       frame = asleep || gone ? 0 : requestAnimationFrame(loop)
     }
 
@@ -204,6 +238,19 @@ export function Cursor() {
       frame = requestAnimationFrame(loop)
     }
 
+    // An open dialog lies above everything else on the page, so the sand has to be brought up there as well.
+    let host: Element | null = null
+    const lift = (dialog: Element | null) => {
+      if (dialog === host) return
+      host = dialog
+      for (const { canvas } of layers) {
+        canvas.removeAttribute("popover")
+        if (!dialog || !canvas.showPopover) continue
+        canvas.popover = "manual"
+        canvas.showPopover()
+      }
+    }
+
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return
       mouse.x = event.clientX
@@ -211,7 +258,7 @@ export function Cursor() {
       const under = event.target instanceof Element ? event.target : null
       if (under !== over) {
         over = under
-        looked = 0
+        lift(over?.closest("dialog") ?? null)
         const link = over?.closest(clickable)
         round = link ? parseFloat(getComputedStyle(link).borderTopLeftRadius) || 0 : 0
       }
@@ -267,5 +314,14 @@ export function Cursor() {
     }
   }, [])
 
-  return <canvas ref={holder} className="cursor ink" aria-hidden="true" />
+  return INKS.map((ink, i) => (
+    <canvas
+      key={ink}
+      ref={(canvas) => {
+        holder.current[i] = canvas
+      }}
+      className="cursor"
+      aria-hidden="true"
+    />
+  ))
 }
