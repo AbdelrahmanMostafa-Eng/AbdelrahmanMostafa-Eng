@@ -22,42 +22,30 @@ export function AskButton() {
   )
 }
 
-/** The dock in the corner: back to the top, and questions answered without a server. */
+/** Questions answered in the browser, without a server. Opened from the header. */
 export function Assistant() {
   const live = useLive()
   const [open, setOpen] = useState(false)
-  const [clear, setClear] = useState(false)
   const [messages, setMessages] = useState([hello])
   const log = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
-  const opener = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    // The dock steps aside for the two big words, and opens from elsewhere on the page.
-    const showing = new Set<Element>()
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => (entry.isIntersecting ? showing.add(entry.target) : showing.delete(entry.target)))
-      setClear(showing.size === 0)
-    })
-    document.querySelectorAll("[data-clear]").forEach((element) => observer.observe(element))
     const show = () => setOpen(true)
     addEventListener("ask", show)
-    return () => {
-      observer.disconnect()
-      removeEventListener("ask", show)
-    }
+    return () => removeEventListener("ask", show)
   }, [])
 
   useEffect(() => {
     if (!open) return
+    const opener = document.activeElement as HTMLElement | null
     // On a phone the keyboard would cover the answers, so it waits for a tap.
-    if (matchMedia("(pointer: fine)").matches) field.current?.focus()
+    if (matchMedia("(pointer: fine)").matches) field.current?.focus({ preventScroll: true })
     const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false)
     addEventListener("keydown", close)
-    const button = opener
     return () => {
       removeEventListener("keydown", close)
-      requestAnimationFrame(() => button.current?.focus({ preventScroll: true }))
+      opener?.focus({ preventScroll: true })
     }
   }, [open])
 
@@ -75,24 +63,7 @@ export function Assistant() {
     event.currentTarget.reset()
   }
 
-  if (!open)
-    return (
-      <div className={clear ? "dock ink" : "dock ink off"}>
-        <a href="#top" className="ask up" aria-label="Back to the top">
-          <Icon id="up" />
-        </a>
-        <button
-          ref={opener}
-          type="button"
-          className="ask mono"
-          aria-label="Ask me a question"
-          onClick={() => setOpen(true)}
-        >
-          <Icon id="chat" />
-          <span className="txt">Ask me</span>
-        </button>
-      </div>
-    )
+  if (!open) return null
 
   return (
     <section className="chat ink" role="dialog" aria-label="Questions and answers">

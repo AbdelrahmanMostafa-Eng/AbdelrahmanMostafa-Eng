@@ -2,7 +2,7 @@
 
 <h1>Abdelrahman Mostafa</h1>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typing-dark.svg"><img src="assets/icons/typing.svg" alt="Aspiring computer scientist and engineer. I make AI coding agents safer to use. I build security tools and simulations. Goal: Computer Science and AI, Gothenburg." width="577"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typing-dark.svg"><img src="assets/icons/typing.svg" alt="Aspiring computer scientist and engineer. I build security tools and web apps. I simulate how race cars behave. Goal: Computer Science and AI, Gothenburg." width="577"></picture>
 
 <p>
 <a href="https://github.com/AbdelrahmanMostafa-Eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/github-dark.svg"><img src="assets/icons/links/github.svg" alt="GitHub" width="106"></picture></a>
@@ -30,7 +30,7 @@
 
 I am a Grade 12 student in a Cognia-accredited American curriculum school. I like building software that simulates, analyses and secures real systems.
 
-My main work now is security and tools for AI coding agents. I am also into motorsport and Formula SAE, and have built telemetry and vehicle dynamics tools.
+I build security tools, web apps and engineering simulators. I am also into motorsport and Formula SAE, and have built telemetry and vehicle dynamics tools.
 
 **Interests**
 

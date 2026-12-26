@@ -16,7 +16,7 @@ export function Projects() {
   return (
     <section id="projects" className="ink" data-tone="ink" data-nav="#projects">
       <div className="opening">
-        <Mega w={4.5} fade>
+        <Mega w={4.595} lead={0.047} fade>
           Projects
         </Mega>
         <div className="g4 fold">
@@ -24,7 +24,7 @@ export function Projects() {
             <Label n="02">Main projects</Label>
           </div>
           <h2 className="h2 c3" data-r>
-            For people who <span className="acc">code with agents</span>
+            Released and <span className="acc">open source</span>
           </h2>
         </div>
       </div>

@@ -25,17 +25,34 @@ export function Reveals() {
     )
     document.querySelectorAll("[data-r]").forEach((element) => seen.observe(element))
 
-    // A link to a closed row also opens it.
-    const open = () => {
-      const target = location.hash && document.getElementById(location.hash.slice(1))
-      if (target instanceof HTMLDetailsElement) target.open = true
+    // A link to a closed row also opens it. The row above may close at the same time,
+    // so both change at once, without an animation, before the page moves to the row.
+    const open = (hash: string) => {
+      const target = hash.length > 1 && document.getElementById(hash.slice(1))
+      if (!(target instanceof HTMLDetailsElement) || target.open) return false
+      const list = target.parentElement
+      list?.classList.add("at-once")
+      target.open = true
+      target.getBoundingClientRect()
+      requestAnimationFrame(() => list?.classList.remove("at-once"))
+      return target
     }
-    open()
-    addEventListener("hashchange", open)
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element).closest?.('a[href^="#"]')
+      if (link) open(link.getAttribute("href") ?? "")
+    }
+    const onHash = () => {
+      const opened = open(location.hash)
+      if (opened) opened.scrollIntoView()
+    }
+    onHash()
+    addEventListener("click", onClick, true)
+    addEventListener("hashchange", onHash)
 
     return () => {
       seen.disconnect()
-      removeEventListener("hashchange", open)
+      removeEventListener("click", onClick, true)
+      removeEventListener("hashchange", onHash)
     }
   }, [])
   return null

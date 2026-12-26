@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, TASA_Orbiter } from "next/font/google"
+import { Cursor } from "@/components/cursor"
 import { site } from "@/lib/site"
 import { asset } from "@/lib/asset"
 import "./globals.css"
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
     "Abdelrahman Mostafa",
     "Pharaohs",
     "Diarist",
-    "AI agent safety",
     "Cybersecurity",
+    "Web development",
     "Computer Science",
     "Python",
     "TypeScript",
@@ -57,7 +58,7 @@ export const viewport: Viewport = {
 // Runs before the first paint, so neither the theme nor the reveals can flash.
 // If the scripts never load, "js" goes away again and everything stays visible.
 const boot = `(function(){var c=document.documentElement.classList;c.add("js");
-try{if(localStorage.getItem("theme")==="dark")c.add("dark");
+try{if(localStorage.getItem("theme")==="light")c.add("light");
 if(!sessionStorage.getItem("seen")&&!location.hash){sessionStorage.setItem("seen","1");c.add("intro");setTimeout(function(){c.remove("intro")},2200)}}catch(e){}
 setTimeout(function(){if(!window.__live)c.remove("js")},6000)})()`
 
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ))}
         </div>
         {children}
+        <Cursor />
       </body>
     </html>
   )

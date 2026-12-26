@@ -1,39 +1,13 @@
 import { agents, disciplines, learning, toolkit } from "@/lib/site"
-import { Icon, Label } from "../ui"
-
-// Empty, hatched cells, so that the board closes at 10, 6 and 4 columns.
-const GAPS = [2, 9, 12, 19, 22, 31, 36]
-const cells: ((typeof toolkit)[number] | null)[] = [...toolkit, ...agents]
-for (const place of GAPS) cells.splice(place, 0, null)
+import { Board } from "../board"
+import { Icon } from "../ui"
 
 const nameOf = (id: string) => [...toolkit, ...agents].find((tool) => tool.id === id)?.name ?? id
 
 export function Skills() {
   return (
     <section id="skills" className="sec ink lines" data-tone="ink" data-nav="#skills">
-      <div className="board">
-        <div className="title">
-          <Label n="04">Skills</Label>
-          <h2 className="h2">
-            My <span className="acc">toolkit</span>
-          </h2>
-        </div>
-        <ul className="cells">
-          {cells.map((cell, i) =>
-            cell ? (
-              <li key={cell.id} className={agents.includes(cell) ? "cell agent" : "cell"}>
-                <Icon id={cell.id} />
-                <span className="mono">{cell.name}</span>
-              </li>
-            ) : (
-              <li key={i} className={i === GAPS[0] ? "cell hatch" : "cell hatch hide-s"} aria-hidden="true" />
-            ),
-          )}
-        </ul>
-      </div>
-      <p className="mono mut para">
-        <span className="acc">■</span> AI agents I work with
-      </p>
+      <Board />
 
       <div className="g4 fold gap-lg">
         <div className="pad">

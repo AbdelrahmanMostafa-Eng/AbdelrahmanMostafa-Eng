@@ -6,16 +6,22 @@ import { nav, site } from "@/lib/site"
 import { Clock } from "./live"
 import { Icon } from "./ui"
 
+/** The browser's own bars take the colour of the page. */
+const paintBars = (light: boolean) =>
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f2f1e6" : "#070806")
+
 function ThemeToggle() {
+  useEffect(() => paintBars(document.documentElement.classList.contains("light")), [])
   return (
     <button
       type="button"
       className="icon"
       aria-label="Switch between light and dark"
       onClick={() => {
-        const dark = document.documentElement.classList.toggle("dark")
+        const light = document.documentElement.classList.toggle("light")
+        paintBars(light)
         try {
-          localStorage.setItem("theme", dark ? "dark" : "light")
+          localStorage.setItem("theme", light ? "light" : "dark")
         } catch {
           // The choice then lasts until the page is closed.
         }
@@ -97,6 +103,17 @@ export function Header({ home = true }: { home?: boolean }) {
               ))}
             </ul>
           </nav>
+          {home && (
+            <button
+              type="button"
+              className="ask mono"
+              aria-label="Ask me a question"
+              onClick={() => dispatchEvent(new Event("ask"))}
+            >
+              <Icon id="chat" />
+              <span className="txt">Ask me</span>
+            </button>
+          )}
           <ThemeToggle />
           <button
             type="button"

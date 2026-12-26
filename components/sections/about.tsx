@@ -4,7 +4,7 @@ import { Fact } from "../live"
 import { Label, Pill, vars } from "../ui"
 
 const statement =
-  "I started with race cars: calculators and simulators that show what a Formula SAE car does on track. Now I work on a newer kind of machine. AI agents can run commands on a real computer, so they need limits, a memory, and a person who can say no."
+  "I started with race cars: calculators and simulators that show what a Formula SAE car does on track. Since then I have built a crop planner on NASA data, a radar for scam links, and security tools for developers. All of their code is public."
 
 const BARS = 14
 
@@ -37,12 +37,12 @@ export function About() {
             fetchPriority="low"
           />
         </div>
-        <div className="from3 pad" data-r>
-          <p>
+        <div className="c2 pad words" data-r>
+          <p className="lead">
             I study in an American curriculum at a Cognia-accredited school, and my GPA has stayed at 4.0. Next I want
             to study Computer Science and AI at the University of Gothenburg, and I plan to apply for 2027.
           </p>
-          <p className="para">
+          <p className="para mut">
             I publish my projects with their source code, so you can check anything you read here. I have been on GitHub
             since <Fact of="since" />.
           </p>
@@ -75,7 +75,13 @@ export function About() {
                   <span className="bars" aria-hidden="true">
                     {Array.from({ length: BARS }, (_, bar) => {
                       const place = BARS - bar
-                      return <i key={bar} className={place === full ? "t" : place < full ? "f" : undefined} />
+                      return (
+                        <i
+                          key={bar}
+                          className={place === full ? "t" : place < full ? "f" : undefined}
+                          style={vars({ "--b": place })}
+                        />
+                      )
                     })}
                   </span>
                 </dd>

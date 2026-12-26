@@ -1,8 +1,8 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { useLive } from "@/lib/live"
 import { site } from "@/lib/site"
+import { useNetworks } from "../live"
 import { Icon, Label, Pixels } from "../ui"
 
 type Status = "idle" | "sending" | "sent" | "opened" | "error"
@@ -15,23 +15,12 @@ const messages: Record<Status, string> = {
   error: "That did not work, try again",
 }
 
-const networks: Record<string, { id: string; name: string }> = {
-  linkedin: { id: "linkedin", name: "LinkedIn" },
-  instagram: { id: "instagram", name: "Instagram" },
-  twitter: { id: "x", name: "X" },
-}
-
 const handle = (url: string) => `@${new URL(url).pathname.split("/").filter(Boolean).at(-1) ?? ""}`
 
 export function Contact() {
-  const { socials } = useLive()
+  const links = useNetworks()
   const [status, setStatus] = useState<Status>("idle")
   const [copied, setCopied] = useState(false)
-
-  const links = [
-    { id: "github", name: "GitHub", url: site.githubUrl },
-    ...socials.flatMap(({ provider, url }) => (networks[provider] ? [{ ...networks[provider], url }] : [])),
-  ]
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -71,7 +60,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="sec flame lines" data-tone="flame" data-nav="#contact">
+    <section id="contact" className="sec loud lines" data-tone="loud" data-nav="#contact">
       <div className="g4 fold">
         <div className="pad">
           <Label n="09">Contact</Label>

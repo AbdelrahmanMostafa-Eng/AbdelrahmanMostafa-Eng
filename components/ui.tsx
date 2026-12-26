@@ -55,11 +55,11 @@ export function Pill({ href, full, children }: { href: string; full?: boolean; c
   )
 }
 
-/** A word that fills the page from edge to edge. `w` is its width in ems. */
-export function Mega({ children, w, fade }: { children: string; w: number; fade?: boolean }) {
+/** A word that fills the page from edge to edge. `w` is its width in ems, `lead` the space before its first letter. */
+export function Mega({ children, w, lead = 0, fade }: { children: string; w: number; lead?: number; fade?: boolean }) {
   return (
     <div className="fit" aria-hidden="true">
-      <span className={fade ? "mega fade" : "mega"} style={vars({ "--w": w })}>
+      <span className={fade ? "mega fade" : "mega"} style={vars({ "--w": w, "--lead": lead })}>
         {children}
       </span>
     </div>

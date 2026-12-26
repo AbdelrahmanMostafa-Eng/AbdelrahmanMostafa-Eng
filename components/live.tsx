@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ago, day, lastPush, latestRelease, refresh, repoOf, useLive } from "@/lib/live"
-import { site } from "@/lib/site"
+import { mainProjects, moreProjects, site } from "@/lib/site"
 
 /** Starts the live updates once the page has settled. */
 export function LiveSync() {
@@ -91,7 +91,9 @@ export function Stars({ repo }: { repo: string }) {
     : null
 }
 
-const titles: Record<string, string> = { pharaohs: "Pharaohs", diarist: "Diarist", fieldshift: "FieldShift" }
+const titles: Record<string, string> = Object.fromEntries(
+  [...mainProjects, ...moreProjects].map((project) => [project.repo, project.title]),
+)
 export const titleOf = (repo: string) => titles[repo] ?? repo
 
 export function NewestRelease() {
@@ -112,4 +114,19 @@ export function LastPushed() {
       {titleOf(repo.name)}
     </a>
   )
+}
+
+const known: Record<string, { id: string; name: string }> = {
+  linkedin: { id: "linkedin", name: "LinkedIn" },
+  instagram: { id: "instagram", name: "Instagram" },
+  twitter: { id: "x", name: "X" },
+}
+
+/** GitHub, and the social accounts listed on my GitHub profile. */
+export function useNetworks() {
+  const { socials } = useLive()
+  return [
+    { id: "github", name: "GitHub", url: site.githubUrl },
+    ...socials.flatMap(({ provider, url }) => (known[provider] ? [{ ...known[provider], url }] : [])),
+  ]
 }

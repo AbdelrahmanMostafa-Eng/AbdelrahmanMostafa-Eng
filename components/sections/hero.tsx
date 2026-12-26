@@ -3,7 +3,7 @@ import { HeroObject } from "../hero-object"
 import { Fact, LastPushed, NewestRelease, Pushed } from "../live"
 import { Button, Mega, vars } from "../ui"
 
-const headline = ["I", "build", "tools", "that", "keep", "[AI agents]", "in", "check."]
+const headline = ["I", "build", "[security tools],", "web", "apps", "and", "simulators."]
 
 export function Hero() {
   const strip = [
@@ -13,8 +13,6 @@ export function Hero() {
   return (
     <>
       <section id="top" className="hero ink lines" data-tone="ink">
-        <HeroObject />
-
         <div className="g4 front">
           <h1 className="h1">
             {headline.map((word, i) => (
@@ -67,8 +65,8 @@ export function Hero() {
 
         <div className="g4 front intro-row">
           <p className="lead c2 pad">
-            I&apos;m Abdelrahman Mostafa, a Grade 12 student in Saudi Arabia. I write security tools, memory for coding
-            agents and engineering simulators, and I ship them in the open.
+            I&apos;m Abdelrahman Mostafa, a Grade 12 student in Saudi Arabia. I write software that spots risky commands
+            and scam links, plans crops with NASA data and models how a race car behaves.
           </p>
           <div className="cta">
             <Button href="#projects">See the projects</Button>
@@ -76,8 +74,12 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="front name" data-clear>
-          <Mega w={7.04}>Abdelrahman</Mega>
+        <HeroObject />
+
+        <div className="front name">
+          <Mega w={7.19} lead={-0.0156}>
+            Abdelrahman
+          </Mega>
         </div>
       </section>
 

@@ -51,7 +51,7 @@ I plan to keep building projects across AI, security, software and engineering.
 
 <table>
 <tr>
-<td width="30%"><strong>AI agents</strong></td>
+<td width="30%"><strong>Developer tools</strong></td>
 <td width="70%"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Pharaohs</a>, a risk check for AI coding agents<br><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Diarist</a>, encrypted, local memory for AI coding agents</td>
 </tr>
 <tr>

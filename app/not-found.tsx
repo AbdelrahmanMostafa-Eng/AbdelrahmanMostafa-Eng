@@ -12,7 +12,7 @@ export default function NotFound() {
     <>
       <Header home={false} />
       <main id="main" className="lost ink lines" data-tone="ink">
-        <Mega w={1.76} fade>
+        <Mega w={1.79} lead={0.016} fade>
           404
         </Mega>
         <div className="g4 fold">
