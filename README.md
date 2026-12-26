@@ -1,6 +1,6 @@
 <p><picture>
 <source media="(max-width: 600px)" srcset="assets/art/hero-mobile.svg">
-<img src="assets/art/hero.svg" alt="Abdelrahman Mostafa, aspiring computer scientist and engineer. Under each letter of the name hangs a string of beads that spells it in binary." width="100%">
+<img src="assets/art/hero.svg" alt="Abdelrahman Mostafa, aspiring computer scientist and engineer. The ASCII byte of each letter is printed under the name in hexadecimal." width="100%">
 </picture></p>
 
 I am an Egyptian student in Saudi Arabia, finishing high school and preparing to study computer science and AI. I build security tools, tools for AI coding agents, and simulation projects.
@@ -29,7 +29,7 @@ My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/art/pharaohs-mobile.svg">
-<img src="assets/art/pharaohs.svg" alt="Pharaohs weighs a task before an AI coding agent acts on it. A balance scale rates the command rm -rf ~ as critical." width="100%">
+<img src="assets/art/pharaohs.svg" alt="Pharaohs, a risk check for AI coding agents. Terminal output: rm -rf ~ is rated CRITICAL, and the Claude Code hook answers deny." width="100%">
 </picture>
 </a></p>
 
@@ -47,7 +47,7 @@ My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/art/diarist-mobile.svg">
-<img src="assets/art/diarist.svg" alt="Diarist, encrypted memory that AI coding agents can read back in every new session. A ledger of encrypted rows has one row unlocked: Use SQLite for the local memory store." width="100%">
+<img src="assets/art/diarist.svg" alt="Diarist, memory for AI coding agents. Terminal output: a decision is recorded, a text search of the database finds nothing, the stored payload is ciphertext, and diarist fetch reads the decision back." width="100%">
 </picture>
 </a></p>
 
@@ -204,12 +204,3 @@ I also have other, smaller projects, including [FieldShift](https://github.com/A
 | **Computing** | Computer science, artificial intelligence, software engineering, systems design |
 | **Security and systems** | Cybersecurity, secure systems, embedded systems |
 | **Data and motorsport** | Data analysis, simulation, vehicle dynamics, motorsport technology |
-
-<br>
-
-<p><picture>
-<source media="(max-width: 600px)" srcset="assets/art/footer-mobile.svg">
-<img src="assets/art/footer.svg" alt="A band of beads that spells my GitHub bio in binary" width="100%">
-</picture></p>
-
-<p align="center"><em>The beads spell my bio in binary: Js don't be average.</em></p>
