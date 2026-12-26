@@ -27,10 +27,10 @@ My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-
 ## Main projects
 
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">
-<p><picture>
+<picture>
 <source media="(max-width: 600px)" srcset="assets/art/pharaohs-mobile.svg">
 <img src="assets/art/pharaohs.svg" alt="Pharaohs weighs a task before an AI coding agent acts on it. A balance scale rates the command rm -rf ~ as critical." width="100%">
-</picture></p>
+</picture>
 </a></p>
 
 <p>A risk check for AI coding agents. It rates a task from low to critical, lists the controls it needs, and can block a dangerous command through a Claude Code hook.</p>
@@ -45,10 +45,10 @@ My main goal is the [BSc in Computer Science and AI](https://www.gu.se/en/study-
 <br>
 
 <p><a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">
-<p><picture>
+<picture>
 <source media="(max-width: 600px)" srcset="assets/art/diarist-mobile.svg">
 <img src="assets/art/diarist.svg" alt="Diarist, encrypted memory that AI coding agents can read back in every new session. A ledger of encrypted rows has one row unlocked: Use SQLite for the local memory store." width="100%">
-</picture></p>
+</picture>
 </a></p>
 
 <p>Encrypted, local memory for AI coding agents. Decisions and constraints stay in an encrypted SQLite database inside the project, with no server and no account.</p>
