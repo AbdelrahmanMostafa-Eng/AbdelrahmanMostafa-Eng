@@ -1,57 +1,79 @@
-# Roadmap
+<div align="center">
 
-My academic and technical plan. These are goals: I have not been admitted to either university named here.
+<h1>Roadmap</h1>
 
-## Academic path
+**My plan from high school to a master's in Computer Science**
 
-| When | Plan |
-| :--- | :--- |
-| **2026–2027** | Complete high school and prepare my university application |
-| **2027** | Apply to the University of Gothenburg for the BSc in Computer Science and AI |
-| **During my bachelor's** | Build computer science foundations and substantial projects, pursue research and internships, and explore international exchange |
-| **After graduation** | Apply to Aalto University for the MSc in Computer Science, with a focus on Secure Systems |
+<a href="#-the-path">Path</a> &nbsp;·&nbsp; <a href="#-goals-for-20262027">Goals</a> &nbsp;·&nbsp; <a href="#-what-i-am-building">Building</a> &nbsp;·&nbsp; <a href="#-academic-profile">Academic profile</a>
 
-### Target programmes
+<a href="README.md">Back to my profile</a>
 
-- **Bachelor's:** [Computer Science and AI, University of Gothenburg](https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai), Sweden. Application dates and requirements are on the programme page.
-- **Master's:** [Computer Science, Aalto University](https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology), Finland.
+</div>
 
-## Academic profile
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goal-dark.svg"><img src="assets/icons/ui/goal.svg" alt="goal icon" width="24" align="absmiddle"></picture>&nbsp; The path</h2>
 
-| | |
-| :--- | :--- |
-| **School** | Cognia-accredited American curriculum school in Saudi Arabia |
-| **GPA** | 4.0 |
-| **SAT** | 1490 in one sitting (710 EBRW + 780 Math) |
-| **ACT subject tests** | Math 1: 36, Biology: 34 |
-| **AP exams** | Not available through my school |
+<table>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="36" align="absmiddle"></picture></td>
+<td width="82%"><strong>Finish high school</strong> · 2026⁠–⁠2027<br>Complete Grade 12 and prepare my university application.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/university-of-gothenburg.png"><img src="assets/logos/universities/university-of-gothenburg.png" alt="University of Gothenburg seal" width="56" align="absmiddle"></picture></td>
+<td width="82%"><strong>Apply to the University of Gothenburg</strong>, Sweden · 2027<br><a href="https://www.gu.se/en/study-gothenburg/bachelors-programme-in-computer-science-and-ai-n1cai">BSc Computer Science and AI</a>, my main goal.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="36" align="absmiddle"></picture></td>
+<td width="82%"><strong>During my bachelor's</strong><br>Build strong foundations and substantial projects, pursue research and internships, and explore international exchange.</td>
+</tr>
+<tr>
+<td width="18%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/universities/aalto-university-dark.svg"><img src="assets/logos/universities/aalto-university.svg" alt="Aalto University logo" width="56" align="absmiddle"></picture></td>
+<td width="82%"><strong>Apply to Aalto University</strong>, Finland · after my bachelor's<br><a href="https://www.aalto.fi/en/study-options/computer-science-master-of-science-technology">MSc Computer Science</a>, with a focus on Secure Systems.</td>
+</tr>
+</table>
 
-## Goals for 2026–2027
+<sub>These are goals. I have not been admitted to either university, and neither endorses this profile. Dates and requirements are on the programme pages.</sub>
 
-- [x] Maintain a 4.0 GPA
-- [x] Build [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift) for the NASA Space Apps Challenge 2026
-- [ ] Complete high school
-- [ ] Apply to the University of Gothenburg
-- [ ] Reach 150–200+ volunteer hours on Schoolhouse.world
-- [ ] Develop Torqon, my automotive AI platform
-- [ ] Take part in more coding, AI and engineering competitions
-- [ ] Keep building projects across AI, software, security and engineering
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/checklist-dark.svg"><img src="assets/icons/ui/checklist.svg" alt="checklist icon" width="24" align="absmiddle"></picture>&nbsp; Goals for 2026–2027</h2>
 
-## Main projects
+<table>
+<tr>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 7 goals done" width="1000" height="10"></picture><br><sub>2 of 7 done</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Reach 150⁠–⁠200+ volunteer hours on Schoolhouse.world<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
+</tr>
+</table>
 
-| Project | What it is | Status |
-| :--- | :--- | :--- |
-| [Pharaohs](https://github.com/AbdelrahmanMostafa-Eng/pharaohs) | Risk check for AI coding agents | [Live](https://pharaohs-agents.vercel.app) |
-| [Diarist](https://github.com/AbdelrahmanMostafa-Eng/diarist) | Encrypted, local memory for AI coding agents | [Published on PyPI](https://pypi.org/project/diarist/) |
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; What I am building</h2>
 
-I also have other, smaller projects, including [FieldShift](https://github.com/AbdelrahmanMostafa-Eng/fieldshift), [LureRadar](https://github.com/AbdelrahmanMostafa-Eng/LureRadar), [FSAE Telemetry Simulator](https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator), [Vehicle Dynamics Calculator](https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator) and [Torqon](https://github.com/AbdelrahmanMostafa-Eng/torqon) (in development, no public code yet). [See all repositories](https://github.com/AbdelrahmanMostafa-Eng?tab=repositories).
+I plan to keep building projects across AI, security, software and engineering.
 
-## Interests
+<table>
+<tr>
+<td width="30%"><strong>AI agents</strong></td>
+<td width="70%"><img src="assets/icons/projects/pharaohs.svg" alt="Pharaohs icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/pharaohs">Pharaohs</a>, a risk check for AI coding agents<br><img src="assets/icons/projects/diarist.svg" alt="Diarist icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/diarist">Diarist</a>, encrypted, local memory for AI coding agents</td>
+</tr>
+<tr>
+<td width="30%"><strong>Security</strong></td>
+<td width="70%"><img src="assets/icons/projects/lureradar.svg" alt="LureRadar icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/LureRadar">LureRadar</a>, a radar for scam links and fake game downloads</td>
+</tr>
+<tr>
+<td width="30%"><strong>Data</strong></td>
+<td width="70%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers, built for the NASA Space Apps Challenge 2026</td>
+</tr>
+<tr>
+<td width="30%"><strong>Motorsport and cars</strong></td>
+<td width="70%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator">FSAE Telemetry Simulator</a>, simulates and plots race car telemetry<br><img src="assets/icons/projects/vehicle-dynamics-calculator.svg" alt="Vehicle Dynamics Calculator icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator">Vehicle Dynamics Calculator</a>, braking, weight transfer, tyre and aero<br><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon">Torqon</a>, an automotive AI platform, in development</td>
+</tr>
+</table>
 
-- **Computing:** computer science, artificial intelligence, software engineering, web development, systems design
-- **Security and systems:** cybersecurity, secure systems, embedded systems
-- **Data and motorsport:** data analysis, simulation, vehicle dynamics, motorsport technology
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="24" align="absmiddle"></picture>&nbsp; Academic profile</h2>
 
-## Contact
-
-[GitHub](https://github.com/AbdelrahmanMostafa-Eng) · [LinkedIn](https://www.linkedin.com/in/abdelrahmanmostafa-eng) · [Instagram](https://www.instagram.com/abdelrahman_abouelkhair/)
+<table>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/book-dark.svg"><img src="assets/icons/ui/book.svg" alt="book icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>School</strong></td><td width="58%">Cognia-accredited American curriculum school in Saudi Arabia</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/mortar-board-dark.svg"><img src="assets/icons/ui/mortar-board.svg" alt="mortar board icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>GPA</strong></td><td width="58%">4.0</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/pencil-dark.svg"><img src="assets/icons/ui/pencil.svg" alt="pencil icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>SAT</strong></td><td width="58%">1490 in one sitting: 780 Math and 710 Reading and Writing</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/beaker-dark.svg"><img src="assets/icons/ui/beaker.svg" alt="beaker icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>ACT subject tests</strong></td><td width="58%">Math 1: 36, the top score. Biology: 34</td></tr>
+<tr><td width="42%"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/checklist-dark.svg"><img src="assets/icons/ui/checklist.svg" alt="checklist icon" width="22" align="absmiddle"></picture>&nbsp;&nbsp; <strong>AP exams</strong></td><td width="58%">Not available through my school</td></tr>
+</table>
