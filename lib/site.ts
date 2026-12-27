@@ -196,6 +196,9 @@ const titles: Record<string, string> = {
   ...Object.fromEntries([...mainProjects, ...moreProjects].map((project) => [project.repo, project.title])),
   // This website and my GitHub profile share a repository.
   [GITHUB_USER]: "Portfolio",
+  // Not among the projects above, but the lists of the latest pushes show them.
+  drminasamuel: "Bioacademy",
+  bioenv: "BioEnv",
 }
 export const titleOf = (repo: string) => titles[repo] ?? repo
 
