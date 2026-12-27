@@ -8,8 +8,8 @@ name: Update README and website data
 #                   minutes between two of them. A new release does not wait.
 #
 # It runs after a push to main, and every five minutes with the help of clock.yml. The schedule below
-# is the safety net: GitHub often starts it hours late. Contributions do not wait for any of this,
-# see api/live.ts.
+# is the safety net: GitHub often starts it hours late. Contributions do not wait for any of this:
+# the website asks api/live.ts for them, and api/picture.ts draws them for the README.
 on:
   schedule:
     - cron: "3-58/5 * * * *"
@@ -58,7 +58,7 @@ jobs:
       - name: Commit if something changed
         if: steps.collect.outputs.main == 'true'
         run: |
-          git add README.md assets/icons/languages assets/live public/data public/shots
+          git add README.md assets/icons/languages public/data public/shots
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
