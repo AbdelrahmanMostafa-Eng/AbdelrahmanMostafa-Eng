@@ -24,7 +24,7 @@ Files ending in `-dark` are for GitHub's dark theme. Two of them are adjusted so
 - **Project icons** (`assets/icons/projects/`): the real icons of Pharaohs, Diarist and FieldShift, taken from their repositories. Projects without an icon use a plain Octicon.
 - **Language bar** (`assets/icons/languages/`): drawn by `.github/scripts/update-readme.py` from GitHub's language counts for the projects listed in that script.
 - **Typed line** (`assets/icons/typing.svg`): made for this profile. The lettering is [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License.
-- **Contribution calendar** (`assets/live/`): drawn by the same script from GitHub's contribution data.
+- **Contribution calendar and the four numbers under it**: drawn by `api/picture.ts` on my site, from the calendar on my GitHub profile, at the moment somebody looks.
 
 ## Website
 

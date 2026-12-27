@@ -6,11 +6,14 @@ Writes four things:
   public/data/github.json    the same, as the copy inside the website
   README.md                  only the text between <!-- live:NAME --> and
                              <!-- /live -->
-  assets/                    the language bar and the contribution calendar
+  assets/                    the language bar
 
 A part that cannot be fetched keeps its last good value. The last three are
 left alone when nothing has changed, or when they changed only a short time ago
 and there is no new release: each time, the website is deployed again.
+
+The contribution calendar and the four numbers under it are pictures in the README,
+drawn by api/picture.ts at the moment somebody looks.
 """
 
 import json
@@ -19,14 +22,14 @@ import re
 import sys
 import urllib.request
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
 DATA = ROOT / "public/data/github.json"
 ICONS = ROOT / "assets/icons/languages"
-LIVE = ROOT / "assets/live"
+PICTURES = "https://abdelrahmanmostafa-eng.vercel.app/api/picture/"
 # Each commit to main is a deployment, and Vercel allows 100 a day for all my projects together.
 # So the first ones of a day follow quickly and the rest at half an hour.
 PAUSE, SHORT, QUICK = timedelta(minutes=30), timedelta(minutes=10), 24
@@ -351,37 +354,13 @@ def draw_languages(shares):
     )
 
 
-def draw_calendar(calendar):
-    """One square a day, one column a week, starting on a Sunday."""
-    LIVE.mkdir(parents=True, exist_ok=True)
-    start = date.fromisoformat(calendar["from"])
-    offset = (start.weekday() + 1) % 7
-    weeks = (offset + len(calendar["levels"]) + 6) // 7
-    step, size, top = 15, 12, 20
-    width, height = weeks * step - (step - size), top + 7 * step - (step - size)
-    themes = {
-        "": ("#59636e", ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"]),
-        "-dark": ("#9198a1", ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]),
-    }
-    for suffix, (ink, shades) in themes.items():
-        cells, labels, last = [""] * 5, "", None
-        for index, level in enumerate(calendar["levels"]):
-            place = offset + index
-            x, y = place // 7 * step, top + place % 7 * step
-            cells[int(level)] += f"M{x} {y}h{size}v{size}h-{size}z"
-            day = start + timedelta(days=index)
-            if day.day == 1 and x < width - 24:
-                labels += f'<text x="{x}" y="11">{day:%b}</text>'
-        paths = "".join(
-            f'<path fill="{shade}" d="{cell}"/>' for shade, cell in zip(shades, cells) if cell
-        )
-        (LIVE / f"contributions{suffix}.svg").write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"'
-            f' width="{width}" height="{height}" role="img"><title>{calendar["total"]:,}'
-            " contributions in the last year</title>"
-            f'<g fill="{ink}" font-size="11" font-family="-apple-system,BlinkMacSystemFont,'
-            f"'Segoe UI',Helvetica,Arial,sans-serif\">{labels}</g>{paths}</svg>\n"
-        )
+def live_picture(of, alt, size):
+    """A picture that api/picture.ts draws at the moment somebody looks. The alt text is from the last update."""
+    source = f"{PICTURES}?of={of}"
+    return (
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="{source}&amp;theme=dark">'
+        f'<img src="{source}" alt="{alt}" {size}></picture>'
+    )
 
 
 def update_readme(data):
@@ -402,12 +381,12 @@ def update_readme(data):
         bar = f'<img src="assets/icons/languages/bar.svg" alt="{alt}" width="1000" height="10">'
         text = replace(text, "languages", f"\n{bar}\n<br>\n{chips}\n")
     if calendar := data["contributions"]:
-        draw_calendar(calendar)
+        total, line = f"{calendar['total']:,}", 'height="20" align="absmiddle"'
         facts = [
-            ("contributions in the last year", f"{calendar['total']:,}"),
-            ("active days", calendar["activeDays"]),
-            ("days in the current streak", calendar["currentStreak"]),
-            ("days in the longest streak", calendar["longestStreak"]),
+            ("contributions in the last year", live_picture("total", total, line)),
+            ("active days", live_picture("active", calendar["activeDays"], line)),
+            ("days in the current streak", live_picture("streak", calendar["currentStreak"], line)),
+            ("days in the longest streak", live_picture("longest", calendar["longestStreak"], line)),
         ]
         if kinds := calendar.get("kinds"):
             facts += [
@@ -421,14 +400,13 @@ def update_readme(data):
             for label, value in facts
         ]
         rows = "\n</tr>\n<tr>\n".join("\n".join(cells[i : i + 4]) for i in range(0, len(cells), 4))
-        alt = f"Contribution calendar: {facts[0][1]} contributions in the last year"
+        picture = live_picture(
+            "calendar", f"Contribution calendar: {total} contributions in the last year", 'width="1000"'
+        )
         text = replace(
             text,
             "activity",
-            '\n<tr>\n<td colspan="4"><picture><source media="(prefers-color-scheme: dark)"'
-            ' srcset="assets/live/contributions-dark.svg">'
-            f'<img src="assets/live/contributions.svg" alt="{alt}" width="1000"></picture></td>'
-            f"\n</tr>\n<tr>\n{rows}\n</tr>\n",
+            f'\n<tr>\n<td colspan="4">{picture}</td>\n</tr>\n<tr>\n{rows}\n</tr>\n',
         )
     README.write_text(text, encoding="utf-8")
 

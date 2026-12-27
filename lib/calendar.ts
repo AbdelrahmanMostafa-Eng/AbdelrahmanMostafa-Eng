@@ -138,12 +138,13 @@ export function drawCalendar({ from, levels, total }: Days, theme: Theme) {
   )
 }
 
-/** A number that looks like the bold text around it. */
+/** A number that looks like the bold text around it, also in the narrow cells on a phone. */
 export function drawNumber(value: number, theme: Theme) {
-  const [width, height] = [72, 20]
+  const text = says(value)
+  const width = text.length * 10 + 4
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img">` +
-    `<title>${says(value)}</title><text x="${width / 2}" y="15.5" text-anchor="middle" font-size="16" font-weight="600" ` +
-    `fill="${THEMES[theme].text}" font-family="${FONT}">${says(value)}</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 20" width="${width}" height="20" role="img">` +
+    `<title>${text}</title><text x="${width / 2}" y="14.5" text-anchor="middle" font-size="16" font-weight="600" ` +
+    `fill="${THEMES[theme].text}" font-family="${FONT}">${text}</text></svg>`
   )
 }
