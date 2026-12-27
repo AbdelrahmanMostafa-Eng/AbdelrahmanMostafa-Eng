@@ -1,4 +1,4 @@
-import { drawCalendar, drawNumber, newestOrBundled } from "../lib/calendar"
+import { drawCalendar, drawNumber, newestOrBundled } from "../lib/calendar.js"
 
 const NUMBERS = {
   total: "total",

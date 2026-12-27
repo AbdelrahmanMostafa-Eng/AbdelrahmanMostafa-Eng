@@ -1,4 +1,4 @@
-import snapshot from "../public/data/github.json"
+import snapshot from "../public/data/github.json" with { type: "json" }
 
 // Runs on Vercel, for the two addresses in api/. Reads the calendar that GitHub shows on my profile, for which
 // no key is needed, so a contribution is on the website and in the README within a minute of GitHub counting it.
