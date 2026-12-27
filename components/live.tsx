@@ -19,7 +19,7 @@ export function LiveSync() {
   useEffect(() => {
     const start = () => void refresh()
     if ("requestIdleCallback" in window) {
-      const id = requestIdleCallback(start, { timeout: 2500 })
+      const id = requestIdleCallback(start, { timeout: 500 })
       return () => cancelIdleCallback(id)
     }
     const id = setTimeout(start, 1200)

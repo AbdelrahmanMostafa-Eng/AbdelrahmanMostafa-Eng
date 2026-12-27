@@ -941,9 +941,10 @@ a:focus-visible > .mark {
 .object {
   position: absolute !important;
   z-index: 0;
-  right: 22%;
+  /* The widest shape ends just before the last column. */
+  right: 24.6%;
   bottom: 3%;
-  width: min(44vw, 78vh);
+  width: min(44vw, 78vh, 100vh - 12.5rem);
   aspect-ratio: 1;
   /* It sinks behind the name instead of ending there. */
   -webkit-mask: linear-gradient(#000 66%, transparent 88%);
