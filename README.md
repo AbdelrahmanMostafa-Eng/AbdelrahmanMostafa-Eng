@@ -107,17 +107,17 @@ I build security tools, web apps and developer tools. I am also into motorsport 
 <table>
 <!-- live:activity -->
 <tr>
-<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar" alt="Contribution calendar: 705 contributions in the last year" width="1000"></picture></td>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar" alt="Contribution calendar: 704 contributions in the last year" width="1000"></picture></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total" alt="705" height="20" align="absmiddle"></picture></strong><br><sub>contributions in the last year</sub></td>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active" alt="49" height="20" align="absmiddle"></picture></strong><br><sub>active days</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total" alt="704" height="20" align="absmiddle"></picture></strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active" alt="47" height="20" align="absmiddle"></picture></strong><br><sub>active days</sub></td>
 <td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak" alt="16" height="20" align="absmiddle"></picture></strong><br><sub>days in the current streak</sub></td>
 <td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest" alt="16" height="20" align="absmiddle"></picture></strong><br><sub>days in the longest streak</sub></td>
 </tr>
 <tr>
 <td align="center" width="25%"><strong>363</strong><br><sub>commits</sub></td>
-<td align="center" width="25%"><strong>121</strong><br><sub>pull requests opened</sub></td>
+<td align="center" width="25%"><strong>122</strong><br><sub>pull requests opened</sub></td>
 <td align="center" width="25%"><strong>93</strong><br><sub>issues opened</sub></td>
 <td align="center" width="25%"><strong>20</strong><br><sub>pull request reviews</sub></td>
 </tr>
@@ -132,13 +132,14 @@ I build security tools, web apps and developer tools. I am also into motorsport 
 <tr>
 <td colspan="2">
 <!-- live:languages -->
-<img src="assets/icons/languages/bar.svg" alt="Python 75%, TypeScript 12%, JavaScript 6%, CSS 5%, Astro 2%" width="1000" height="10">
+<img src="assets/icons/languages/bar.svg" alt="Python 74%, TypeScript 12%, JavaScript 6%, CSS 5%, Astro 2%, Other 1%" width="1000" height="10">
 <br>
-<kbd><img src="assets/icons/languages/python.svg" alt="" width="10" align="absmiddle">&nbsp;Python&nbsp;75%</kbd>
+<kbd><img src="assets/icons/languages/python.svg" alt="" width="10" align="absmiddle">&nbsp;Python&nbsp;74%</kbd>
 <kbd><img src="assets/icons/languages/typescript.svg" alt="" width="10" align="absmiddle">&nbsp;TypeScript&nbsp;12%</kbd>
 <kbd><img src="assets/icons/languages/javascript.svg" alt="" width="10" align="absmiddle">&nbsp;JavaScript&nbsp;6%</kbd>
 <kbd><img src="assets/icons/languages/css.svg" alt="" width="10" align="absmiddle">&nbsp;CSS&nbsp;5%</kbd>
 <kbd><img src="assets/icons/languages/astro.svg" alt="" width="10" align="absmiddle">&nbsp;Astro&nbsp;2%</kbd>
+<kbd><img src="assets/icons/languages/other.svg" alt="" width="10" align="absmiddle">&nbsp;Other&nbsp;1%</kbd>
 <!-- /live -->
 <br><sub>Share of code in Pharaohs, Diarist and FieldShift, by GitHub's count. Updates automatically.</sub>
 </td>
