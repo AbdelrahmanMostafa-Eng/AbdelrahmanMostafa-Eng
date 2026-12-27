@@ -74,7 +74,9 @@ export default async function ProjectPage(props: Props) {
           <Version repo={project.repo} />
         </p>
         <div className="g4 title">
-          <h1 className="c3">{project.title}</h1>
+          <h1 className="c3">
+            <span className="lit">{project.title}</span>
+          </h1>
           <Emblem repo={project.repo} />
         </div>
         <div className="g4 fold say-what">
@@ -144,7 +146,7 @@ export default async function ProjectPage(props: Props) {
             <Label n="02">How it works</Label>
           </div>
           <h2 className="h2 c3" data-r>
-            Four steps, <span className="acc">every time</span>
+            <span className="lit">Four steps,</span> <span className="acc">every time</span>
           </h2>
         </div>
         <ol className="g4 half steps flow gap">
@@ -204,7 +206,7 @@ export default async function ProjectPage(props: Props) {
             <Label n="03">Decisions</Label>
           </div>
           <h2 className="h2 c3" data-r>
-            Why it is built <span className="acc">this way</span>
+            <span className="lit">Why it is built</span> <span className="acc">this way</span>
           </h2>
         </div>
         <ul className="gap">
@@ -223,14 +225,16 @@ export default async function ProjectPage(props: Props) {
             <Label n="04">Numbers</Label>
           </div>
           <h2 className="h2 c3" data-r>
-            Measured, not claimed
+            <span className="lit">Measured, not claimed</span>
           </h2>
         </div>
         <dl className="g4 half numbers gap">
           {page.numbers.items.map((item, i) => (
             <div key={item.label} data-r style={vars({ "--d": i })}>
               <dt>{item.label}</dt>
-              <dd className="big">{item.value}</dd>
+              <dd className="big">
+                <span className="lit">{item.value}</span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -249,7 +253,7 @@ export default async function ProjectPage(props: Props) {
           </div>
           <div className="c3">
             <h2 className="h2" data-r>
-              What it <span className="acc">does not do</span>
+              <span className="lit">What it</span> <span className="acc">does not do</span>
             </h2>
             <ol className="limits gap">
               {page.limits.map((limit, i) => (
@@ -269,7 +273,7 @@ export default async function ProjectPage(props: Props) {
             <Label n="06">Releases</Label>
           </div>
           <h2 className="h2 c3" data-r>
-            Version <span className="acc">by version</span>
+            <span className="lit">Version</span> <span className="acc">by version</span>
           </h2>
         </div>
         <ReleasesOf repo={project.repo} />
@@ -279,7 +283,9 @@ export default async function ProjectPage(props: Props) {
         <div className="g4 fold">
           <div className="c2 pad">
             <p className="mono mut">Next project</p>
-            <h2 className="name">{next.title}</h2>
+            <h2 className="name">
+              <span className="lit">{next.title}</span>
+            </h2>
             <p className="lead">{next.line}</p>
           </div>
           <div className="frame c2" data-shot={next.repo}>

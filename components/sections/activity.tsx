@@ -163,7 +163,7 @@ export function Activity() {
           </p>
         </div>
         <h2 className="h2 c3" data-r>
-          Straight <span className="acc">from GitHub</span>
+          <span className="lit">Straight</span> <span className="acc">from GitHub</span>
         </h2>
       </div>
 
@@ -201,7 +201,9 @@ export function Activity() {
             <div key={of}>
               <dt className="mono mut">{name}</dt>
               <dd className="big">
-                <Fact of={of} />
+                <span className="lit">
+                  <Fact of={of} />
+                </span>
               </dd>
             </div>
           ))}

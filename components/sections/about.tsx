@@ -70,7 +70,9 @@ export function About() {
               <div key={score.label} className="score" style={vars({ "--i": i })} data-r>
                 <dt className="mono">{score.label}</dt>
                 <dd>
-                  <span className="big">{score.value}</span>
+                  <span className="big">
+                    <span className="lit">{score.value}</span>
+                  </span>
                   <span className="note mut">{score.detail}</span>
                   <span className="bars" aria-hidden="true">
                     {Array.from({ length: BARS }, (_, bar) => {

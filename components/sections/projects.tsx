@@ -26,7 +26,7 @@ export function Projects() {
             <Label n="02">Main projects</Label>
           </div>
           <h2 className="h2 c2" data-r>
-            Released and <span className="acc">open source</span>
+            <span className="lit">Released and</span> <span className="acc">open source</span>
           </h2>
           {/* The sand starts here and settles again in the space each project keeps for it. */}
           <div className="slot" data-slot aria-hidden="true" />
@@ -45,7 +45,7 @@ export function Projects() {
                   Project [0{i + 1}] <span className="acc">/</span> <Version repo={project.repo} />
                 </p>
                 <h3 id={`${project.repo}-title`} className="name">
-                  {project.title}
+                  <span className="lit">{project.title}</span>
                 </h3>
                 <p className="lead">{project.line}</p>
                 <p className="mut body">{project.body}</p>
@@ -107,7 +107,7 @@ export function MoreProjects() {
           <Label n="03">More projects</Label>
         </div>
         <h2 className="h2 c3" data-r>
-          Farms <span className="acc">and cars</span>
+          <span className="lit">Farms</span> <span className="acc">and cars</span>
         </h2>
       </div>
 

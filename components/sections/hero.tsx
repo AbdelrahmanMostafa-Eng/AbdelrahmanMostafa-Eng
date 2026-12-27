@@ -18,7 +18,7 @@ export function Hero() {
             {headline.map((word, i) => (
               <span key={word}>
                 <span className="word">
-                  <span style={vars({ "--i": i })}>{word.startsWith("[") ? <b>{word}</b> : word}</span>
+                  <span style={vars({ "--i": i })}>{word.startsWith("[") ? <b>{word}</b> : <span className="lit">{word}</span>}</span>
                 </span>{" "}
               </span>
             ))}
@@ -32,7 +32,9 @@ export function Hero() {
             </header>
             <div className="body">
               <p className="big">
-                <Fact of="total" />
+                <span className="lit">
+                  <Fact of="total" />
+                </span>
               </p>
               <p className="mono mut">contributions in the last year</p>
               <dl className="rows mono">
@@ -86,7 +88,9 @@ export function Hero() {
               <dt className="mono mut">{fact.label}</dt>
               <dd>
                 <a href={fact.href}>
-                  <strong>{fact.value}</strong>
+                  <strong>
+                    <span className="lit">{fact.value}</span>
+                  </strong>
                   <span className="mono mut">{fact.detail}</span>
                 </a>
               </dd>

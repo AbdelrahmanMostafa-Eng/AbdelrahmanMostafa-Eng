@@ -11,7 +11,7 @@ export function Faq() {
         </div>
         <div className="c3">
           <h2 className="h2" data-r>
-            Before you <span className="acc">write to me</span>
+            <span className="lit">Before you</span> <span className="acc">write to me</span>
           </h2>
           <div className="acc-list cards gap">
             {faq.map((item, i) => (

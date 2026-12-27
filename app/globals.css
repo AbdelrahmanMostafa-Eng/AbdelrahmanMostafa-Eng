@@ -31,6 +31,25 @@
   initial-value: 0px;
 }
 
+/* The face of large type, so that it can change softly. */
+@property --lift {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
+}
+
+@property --face {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3e8;
+}
+
+@property --sink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a9aa97;
+}
+
 /* ---------- Tokens ---------- */
 
 :root {
@@ -90,6 +109,32 @@ html:not(.light) .bone {
   --acc: var(--lime);
   --acc-t: var(--lime);
   --on-acc: var(--ink);
+}
+
+/* Large type is cut from stone, or from lime, and the light comes from above: --lift is its upper edge, --sink its foot. */
+.ink,
+html:not(.light) .bone {
+  --lift: #fffef8;
+  --face: #f1f0e3;
+  --sink: #a3a491;
+  --acc-lift: #ecffa0;
+  --acc-sink: #9ccf00;
+}
+
+html.light .bone {
+  --lift: #3d4230;
+  --face: #14160f;
+  --sink: #0b0c09;
+  --acc-lift: #5f8400;
+  --acc-sink: #456200;
+}
+
+.loud {
+  --lift: #39430f;
+  --face: #12140b;
+  --sink: #0b0c09;
+  --acc-lift: #39430f;
+  --acc-sink: #0b0c09;
 }
 
 /* The inks of the logo: six for the letter, from light to shade, three for the stone around it, and two that the
@@ -277,6 +322,28 @@ svg {
   font-size: clamp(1.35rem, 1.9vw, 1.9rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
+}
+
+/* It sits on the words themselves, so every line has its own light. The space at the sides is for letters that lean out. */
+.lit,
+.say span,
+.hero h1 b,
+:is(.h1, .h2) .acc {
+  padding: 0 0.07em 0 0.04em;
+  margin: 0 -0.07em 0 -0.04em;
+  background: linear-gradient(var(--lift) 21%, var(--face) 46%, var(--sink) 84%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+}
+
+.hero h1 b,
+:is(.h1, .h2) .acc {
+  --lift: var(--acc-lift);
+  --face: var(--acc);
+  --sink: var(--acc-sink);
 }
 
 .lead {
@@ -881,6 +948,7 @@ a:focus-visible > .mark {
   min-height: max(100svh, 46rem);
   padding: calc(var(--head) + clamp(2rem, 5.5vh, 4rem)) var(--gut) 0;
   overflow: hidden;
+  --object: min(44vw, 78vh, 100vh - 12.5rem);
   /* A finger that moves sideways plays with the sand. */
   touch-action: pan-y pinch-zoom;
 }
@@ -893,7 +961,6 @@ a:focus-visible > .mark {
 
 .hero h1 b {
   font-weight: inherit;
-  color: var(--acc);
   white-space: nowrap;
 }
 
@@ -947,7 +1014,7 @@ a:focus-visible > .mark {
   /* The widest shape ends just before the last column. */
   right: 24.6%;
   bottom: 3%;
-  width: min(44vw, 78vh, 100vh - 12.5rem);
+  width: var(--object);
   aspect-ratio: 1;
   /* It sinks behind the name instead of ending there. */
   -webkit-mask: linear-gradient(#000 66%, transparent 88%);
@@ -1093,17 +1160,57 @@ a:focus-visible > .mark {
   user-select: none;
   /* The letters are taller than their line, and must not cover what is above. */
   pointer-events: none;
-  /* Takes back the space in front of the first letter, so its edge meets the margin. */
-  margin-left: calc(var(--lead, 0) * -1em);
 }
 
-.fade {
-  padding: 0.05em 0.08em 0.05em 0;
-  margin-right: -0.08em;
-  background: linear-gradient(var(--fg) 20%, color-mix(in srgb, var(--fg) 8%, transparent) 95%);
+.mega {
+  --grain: url("./grain.png") 0 0 / 64px;
+  padding: 0.05em 0.08em 0.05em 0.03em;
+  margin: 0 -0.08em 0 calc(var(--lead, 0) * -1em - 0.03em);
+  background: var(--grain), var(--light);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.fade {
+  --light: linear-gradient(var(--lift) 8%, var(--face) 26%, color-mix(in srgb, var(--fg) 8%, transparent) 95%);
+}
+
+/* The name lies right under the sand, whose light falls on it. The light is a second layer, so that it can come up
+   without the letters being drawn again, and it follows the cursor a little: --sway. */
+.name .mega {
+  position: relative;
+  background-image: linear-gradient(#fffef8 8%, #e0dfce 50%, #83846f 96%);
+}
+
+.name .mega::after {
+  --from: calc(100% - 24.6vw - var(--object) / 2 + var(--gut) + var(--sway, 0) * 1%);
+  content: attr(data-word);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background:
+    var(--grain),
+    radial-gradient(
+      38% 150% at var(--from) -30%,
+      #e6ff8a,
+      rgb(201 255 31 / 0.87) 24%,
+      rgb(201 255 31 / 0.33) 50%,
+      rgb(201 255 31 / 0) 80%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: glow 2.2s var(--out) 0.5s backwards;
+}
+
+.intro .name .mega::after {
+  animation-delay: 1s;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0;
+  }
 }
 
 .strip {
@@ -2464,12 +2571,20 @@ details[open] .plus::after {
   line-height: 0.85;
   letter-spacing: -0.06em;
   text-transform: uppercase;
-  transition: color 0.35s;
+}
+
+.onward .lit {
+  transition:
+    --lift 0.35s,
+    --face 0.35s,
+    --sink 0.35s;
 }
 
 @media (hover: hover) {
-  .onward:hover .name {
-    color: var(--acc);
+  .onward:hover .lit {
+    --lift: var(--acc-lift);
+    --face: var(--acc);
+    --sink: var(--acc-sink);
   }
 }
 
@@ -3239,6 +3354,10 @@ details[open] .plus::after {
     margin: 1rem 0;
   }
 
+  .name .mega::after {
+    --from: 50%;
+  }
+
   .hero .shapes {
     order: 1;
     align-self: stretch;
@@ -3441,6 +3560,19 @@ details[open] .plus::after {
 /* ---------- On paper ---------- */
 
 /* Dark ink on white, everything shown, and nothing that floats over the text. */
+/* A forced background behind the tall letters would cover what is above them. */
+@media (forced-colors: active) {
+  .mega {
+    forced-color-adjust: none;
+    background: none;
+    color: CanvasText;
+  }
+
+  .mega::after {
+    display: none;
+  }
+}
+
 @media print {
   * {
     print-color-adjust: exact;
@@ -3458,6 +3590,24 @@ details[open] .plus::after {
     --acc: #456200;
     --acc-t: #456200;
     --on-acc: #fff;
+  }
+
+  .name .mega::after {
+    display: none;
+  }
+
+  .lit,
+  .mega,
+  .say span,
+  .hero h1 b,
+  :is(.h1, .h2) .acc {
+    background: none !important;
+    color: var(--fg);
+  }
+
+  .hero h1 b,
+  :is(.h1, .h2) .acc {
+    color: var(--acc);
   }
 
   html,

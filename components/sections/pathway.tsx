@@ -12,7 +12,7 @@ export function Pathway() {
         </div>
         <div className="c3">
           <h2 className="h2" data-r>
-            Saudi Arabia, Sweden, <span className="acc">Finland</span>
+            <span className="lit">Saudi Arabia, Sweden,</span> <span className="acc">Finland</span>
           </h2>
           <p className="lead para" data-r>
             This is the plan. I have not applied to or been admitted by either university yet.
@@ -52,7 +52,7 @@ export function Pathway() {
             Goals for 2026–27
           </h3>
           <p className="big para" data-r>
-            {done}
+            <span className="lit">{done}</span>
             <span className="mut">/{goals.length}</span>
           </p>
           <div className="para">
