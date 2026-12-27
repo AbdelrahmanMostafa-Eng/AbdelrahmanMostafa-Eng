@@ -9,8 +9,8 @@ Writes four things:
   assets/                    the language bar and the contribution calendar
 
 A part that cannot be fetched keeps its last good value. The last three are
-left alone when nothing has changed, or when they changed less than half an
-hour ago and there is no new release: each time, the website is deployed again.
+left alone when nothing has changed, or when they changed only a short time ago
+and there is no new release: each time, the website is deployed again.
 """
 
 import json
@@ -27,7 +27,9 @@ README = ROOT / "README.md"
 DATA = ROOT / "public/data/github.json"
 ICONS = ROOT / "assets/icons/languages"
 LIVE = ROOT / "assets/live"
-PAUSE = timedelta(minutes=30)
+# Each commit to main is a deployment, and Vercel allows 100 a day for all my projects together.
+# So the first ones of a day follow quickly and the rest at half an hour.
+PAUSE, SHORT, QUICK = timedelta(minutes=30), timedelta(minutes=10), 24
 OWNER = "AbdelrahmanMostafa-Eng"
 # Never shown, not even in the lists of the newest pushes, pull requests and issues.
 HIDDEN = ["LureRadar"]
@@ -211,6 +213,33 @@ def languages():
     ]
 
 
+def public_calendar():
+    """The calendar on my public profile page, as [(date, count, level)] and the total.
+
+    The API gives the key of a workflow a slightly lower total than my profile shows (681
+    and 683 at the same moment). api/live.ts reads this page too, so all places agree.
+    """
+    request = urllib.request.Request(f"https://github.com/users/{OWNER}/contributions")
+    request.add_header("Accept-Language", "en")
+    with urllib.request.urlopen(request, timeout=30) as response:
+        html = response.read().decode()
+    said = dict(
+        re.findall(r'<tool-tip[^>]*\sfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions?\b', html)
+    )
+    days = []
+    for cell in re.findall(r"<td[^>]*\sdata-date=[^>]*>", html):
+        value = dict(re.findall(r'\s([\w-]+)="([^"]*)"', cell))
+        count = said[value["id"]]
+        count = 0 if count == "No" else int(count.replace(",", ""))
+        days.append((value["data-date"], count, int(value["data-level"])))
+    days.sort()
+    heading = re.search(r"<h2[^>]*>\s*([\d,]+)\s+contributions?\s+in the last year", html)
+    total = int(heading[1].replace(",", ""))
+    if len(days) < 360 or sum(count for _, count, _ in days) != total:
+        raise ValueError("the profile page has changed")
+    return days, total
+
+
 def contributions():
     body = json.dumps({"query": CALENDAR, "variables": {"login": OWNER}}).encode()
     answer = call("graphql", body)
@@ -218,13 +247,22 @@ def contributions():
         raise RuntimeError(answer["errors"][0]["message"])
     collection = answer["data"]["user"]["contributionsCollection"]
     calendar = collection["contributionCalendar"]
-    days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
-    counts = [day["contributionCount"] for day in days]
+    total = calendar["totalContributions"]
+    days = [
+        (day["date"], day["contributionCount"], LEVELS[day["contributionLevel"]])
+        for week in calendar["weeks"]
+        for day in week["contributionDays"]
+    ]
+    try:
+        days, total = public_calendar()
+    except Exception as error:  # The API's calendar is close.
+        print(f"::warning::public calendar: {error}", file=sys.stderr)
+    counts = [count for _, count, _ in days]
     return {
-        "from": days[0]["date"],
-        "total": calendar["totalContributions"],
+        "from": days[0][0],
+        "total": total,
         "counts": counts,
-        "levels": "".join(str(LEVELS[day["contributionLevel"]]) for day in days),
+        "levels": "".join(str(level) for _, _, level in days),
         **streaks(counts),
         "kinds": {
             "commits": collection["totalCommitContributions"],
@@ -409,13 +447,24 @@ def write(path, data, now):
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def pause(now):
+    """How long to leave main alone, from the number of updates in the last 24 hours."""
+    day = (now - timedelta(days=1)).isoformat().replace("+00:00", "Z")
+    try:
+        done = repo_call(f"{OWNER}/commits?path=public/data/github.json&since={day}&per_page={QUICK}")
+        return SHORT if len(done) < QUICK else PAUSE
+    except Exception as error:
+        print(f"::warning::commits: {error}", file=sys.stderr)
+        return PAUSE
+
+
 def due(data, old, now):
     """Whether the README and the copy inside the website are written again."""
     if data == {key: value for key, value in old.items() if key != "generatedAt"}:
         return False
     if not old or data["releases"] != old.get("releases"):
         return True
-    return now - datetime.fromisoformat(old["generatedAt"].replace("Z", "+00:00")) >= PAUSE
+    return now - datetime.fromisoformat(old["generatedAt"].replace("Z", "+00:00")) >= pause(now)
 
 
 def main():
