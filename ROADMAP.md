@@ -59,8 +59,8 @@ I plan to keep building projects across AI, security, software and engineering.
 <td width="70%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers, built for the NASA Space Apps Challenge 2026</td>
 </tr>
 <tr>
-<td width="30%"><strong>Motorsport and cars</strong></td>
-<td width="70%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator">FSAE Telemetry Simulator</a>, simulates and plots race car telemetry<br><img src="assets/icons/projects/vehicle-dynamics-calculator.svg" alt="Vehicle Dynamics Calculator icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator">Vehicle Dynamics Calculator</a>, braking, weight transfer, tyre and aero<br><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon">Torqon</a>, an automotive AI platform, in development</td>
+<td width="30%"><strong>Cars</strong></td>
+<td width="70%"><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon">Torqon</a>, an automotive AI platform, in development</td>
 </tr>
 </table>
 

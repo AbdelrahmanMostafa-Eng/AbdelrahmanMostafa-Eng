@@ -3,7 +3,7 @@ import { HeroObject } from "../hero-object"
 import { Fact, LastThing, NewestRelease } from "../live"
 import { Button, Mega, vars } from "../ui"
 
-const headline = ["I", "build", "[security tools],", "web", "apps", "and", "simulators."]
+const headline = ["I", "build", "[security tools],", "web apps", "and", "developer", "tools."]
 
 export function Hero() {
   const strip = [
@@ -62,7 +62,7 @@ export function Hero() {
         <div className="g4 front intro-row">
           <p className="lead c2 pad">
             I&apos;m Abdelrahman Mostafa, a Grade 12 student in Saudi Arabia. I write software that spots risky
-            commands, plans crops with NASA data and models how a race car behaves.
+            commands, keeps a project&apos;s memory safe and plans crops with NASA data.
           </p>
           <div className="cta">
             <Button href="#projects">See the projects</Button>

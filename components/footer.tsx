@@ -32,7 +32,7 @@ export function Footer({ home = true }: { home?: boolean }) {
         <div className="sign pad">
           <Mark />
           <p className="h3">{site.name}</p>
-          <p className="mut">Security tools, web apps and race car simulators.</p>
+          <p className="mut">{site.headline}</p>
         </div>
         {columns.map((column) => (
           <nav key={column.name} aria-label={column.name}>

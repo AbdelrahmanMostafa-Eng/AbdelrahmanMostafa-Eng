@@ -23,7 +23,6 @@ export const metadata: Metadata = {
     "Computer Science",
     "Python",
     "TypeScript",
-    "Formula SAE",
     "Saudi Arabia",
   ],
   authors: [{ name: site.fullName, url: site.url }],

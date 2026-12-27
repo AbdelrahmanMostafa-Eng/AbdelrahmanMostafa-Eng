@@ -6,7 +6,7 @@ import { shapes as solid } from "@/lib/shapes"
 
 // The object of the opening: sand that turns from one project into the next by itself.
 
-const shapes = ["Pharaohs", "Diarist", "FieldShift", "Vehicle dynamics"]
+const shapes = ["Pharaohs", "Diarist", "FieldShift", "Torqon"]
 /** How far each shape is turned away from the reader. */
 const TURN = [0.66, 0.28, 0.5, 0.62]
 const HOLD = 4200
