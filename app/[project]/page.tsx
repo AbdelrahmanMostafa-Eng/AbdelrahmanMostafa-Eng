@@ -6,7 +6,7 @@ import { Emblem } from "@/components/sand"
 import { ReleasesOf } from "@/components/sections/news"
 import { Shell } from "@/components/shell"
 import { Label, Pill, vars } from "@/components/ui"
-import { asset } from "@/lib/asset"
+import { asset, stamped } from "@/lib/asset"
 import { pages } from "@/lib/pages"
 import { GITHUB_USER, mainProjects, site } from "@/lib/site"
 
@@ -28,7 +28,7 @@ async function load({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { project } = await load(props)
   const title = `${project.title}: ${project.line.replace(/\.$/, "")}`
-  const images = [{ url: `/images/share-${project.repo}.png`, width: 1200, height: 630, alt: title }]
+  const images = [{ url: stamped(`/images/share-${project.repo}.png`), width: 1200, height: 630, alt: title }]
   return {
     title,
     description: project.body,

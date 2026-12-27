@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist_Mono, TASA_Orbiter } from "next/font/google"
 import { Pointer } from "@/components/motion"
 import { mainProjects, site } from "@/lib/site"
-import { asset } from "@/lib/asset"
+import { asset, stamped } from "@/lib/asset"
 import "./globals.css"
 
 const sans = TASA_Orbiter({ subsets: ["latin"], variable: "--font-sans", adjustFontFallback: false })
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title,
     description: site.description,
     siteName: site.name,
-    images: [{ url: "/images/share.png", width: 1200, height: 630, alt: `${site.name}. ${site.headline}` }],
+    images: [{ url: stamped("/images/share.png"), width: 1200, height: 630, alt: `${site.name}. ${site.headline}` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -43,15 +43,14 @@ export const metadata: Metadata = {
     creator: "@AbdElRahmanm988",
     title,
     description: site.description,
-    images: ["/images/share.png"],
+    images: [stamped("/images/share.png")],
   },
   icons: {
     icon: [
-      // The number makes browsers fetch a new logo, which they otherwise keep for weeks.
-      { url: asset("/favicon.ico?5"), sizes: "16x16 32x32 48x48" },
-      { url: asset("/mark.svg?5"), type: "image/svg+xml" },
+      { url: asset("/favicon.ico"), sizes: "16x16 32x32 48x48" },
+      { url: asset("/mark.svg"), type: "image/svg+xml" },
     ],
-    apple: asset("/apple-icon.png?5"),
+    apple: asset("/apple-icon.png"),
   },
   manifest: asset("/site.webmanifest"),
   robots: { index: true, follow: true },

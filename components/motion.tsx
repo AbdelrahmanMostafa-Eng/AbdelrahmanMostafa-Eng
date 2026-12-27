@@ -33,7 +33,8 @@ export function Reveals() {
           seen.unobserve(entry.target)
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      // A finger flicks past faster than a wheel turns, so there it starts at the very edge.
+      { rootMargin: matchMedia("(hover: none)").matches ? "0px" : "0px 0px -8% 0px" },
     )
     document.querySelectorAll("[data-r]").forEach((element) => seen.observe(element))
 
@@ -60,11 +61,15 @@ export function Reveals() {
     onHash()
     addEventListener("click", onClick, true)
     addEventListener("hashchange", onHash)
+    // Safari on phones shows a pressed button only on pages that listen for a touch.
+    const touch = () => {}
+    addEventListener("touchstart", touch, { passive: true })
 
     return () => {
       seen.disconnect()
       removeEventListener("click", onClick, true)
       removeEventListener("hashchange", onHash)
+      removeEventListener("touchstart", touch)
     }
   }, [])
   return null

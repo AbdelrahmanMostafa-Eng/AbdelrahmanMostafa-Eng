@@ -18,13 +18,26 @@ function Tabs({
   const list = useRef<HTMLDivElement>(null)
   const id = useId()
 
+  /** Selects a tab and moves it to the middle of the strip, where its neighbours can be seen as well. */
+  const pick = (next: number) => {
+    setIndex(next)
+    const strip = list.current
+    const tab = strip?.querySelectorAll("button")[next]
+    if (!strip || !tab) return
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
+    strip.scrollTo({
+      left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+      behavior: calm ? "instant" : "smooth",
+    })
+    return tab
+  }
+
   const onKeyDown = (event: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
     if (!step) return
     event.preventDefault()
     const next = (index + step + names.length) % names.length
-    setIndex(next)
-    list.current?.querySelectorAll("button")[next]?.focus()
+    pick(next)?.focus({ preventScroll: true })
   }
 
   return (
@@ -39,7 +52,7 @@ function Tabs({
             aria-selected={i === index}
             aria-controls={`${id}-panel`}
             tabIndex={i === index ? 0 : -1}
-            onClick={() => setIndex(i)}
+            onClick={() => pick(i)}
           >
             {name}
           </button>
