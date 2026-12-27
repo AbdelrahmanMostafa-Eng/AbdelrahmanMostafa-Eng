@@ -496,6 +496,7 @@ export function run(
   let level = still ? SHARES.length - 1 : 1
   let top = SHARES.length - 1
   let share = SHARES[level]
+  let pace = 16.7
   let climbed = false
   let falls = 0
   let frames = 0
@@ -509,13 +510,16 @@ export function run(
     if (frames >= 20) {
       const usual = spent / frames
       frames = spent = 0
-      if (usual < 19) {
+      pace = Math.max(16.7, Math.min(pace, usual))
+      if (usual < pace * 1.14) {
         climbed = level < top
         if (climbed) level++
-      } else if (usual > 22) {
+      } else if (usual > pace * 1.32) {
         if (climbed && ++falls > 1) top = level - 1
         climbed = false
-        level = Math.max(0, level - 1)
+        // A phone that saves power never draws faster, no matter how little sand there is.
+        if (level) level--
+        else pace = usual
       }
     }
     if (share === SHARES[level]) return
