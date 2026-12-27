@@ -1,4 +1,4 @@
-import { newest } from "../lib/calendar"
+import { newest } from "../lib/calendar.js"
 
 /** The newest contributions and releases, for the website. */
 export async function GET() {

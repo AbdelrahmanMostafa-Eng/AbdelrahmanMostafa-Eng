@@ -105,7 +105,7 @@ export function useLive() {
 const RAW = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/live/github.json`
 const API = "https://api.github.com"
 /** GitHub Pages, which serves the site from a folder, cannot run api/live.ts and asks Vercel for it. */
-const NOW = `${process.env.NEXT_PUBLIC_BASE_PATH ? site.url : ""}/api/live`
+const NOW = `${process.env.NEXT_PUBLIC_BASE_PATH ? site.url : ""}/api/live/`
 
 /** How often the page looks for news. */
 export const FRESH = 30_000
