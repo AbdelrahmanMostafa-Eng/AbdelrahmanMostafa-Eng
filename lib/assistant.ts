@@ -62,7 +62,8 @@ function field(title: string) {
   }
 }
 
-const list = (items: string[]) => `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
+const list = (items: string[]) =>
+  items.length < 2 ? items.join() : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
 const studies = `${learning.slice(0, -1).join(", ")}, and ${learning.at(-1)}`
 
 /** The tool a question is about. GitHub is left out: it is where everything is, not only a tool. */
@@ -86,7 +87,7 @@ function aboutTool(name: string, { languages }: Live): Answer {
   return {
     text: learning.includes(name)
       ? `I am learning ${name} now. Most of my code is in Python and TypeScript.`
-      : `Yes, ${name} is in my toolkit.${share ? ` It is ${share}% of the code in my five main repositories.` : " Most of my code is in Python and TypeScript."}`,
+      : `Yes, ${name} is in my toolkit.${share ? ` It is ${share}% of the code in Pharaohs, Diarist and FieldShift.` : " Most of my code is in Python and TypeScript."}`,
     links: [{ label: "Toolkit", href: "#skills" }],
     live: !!share,
   }
@@ -122,8 +123,6 @@ const intents: Intent[] = [
     }),
   },
   { patterns: [/field ?shift|\bcrops?\b|\bfarm/i], answer: () => project("fieldshift") },
-  { patterns: [/telemetry|\bfsae\b|simulators?\b/i], answer: () => project("fsae-telemetry-simulator") },
-  { patterns: [/vehicle|dynamics/i], answer: () => project("vehicle-dynamics-calculator") },
   { patterns: [/torqon/i], answer: () => project("torqon") },
   {
     patterns: [/(this|the) (site|website|page|portfolio)/i, /how.*(built|made|updated?|up to date)/i, /source code/i],
@@ -230,15 +229,21 @@ const intents: Intent[] = [
   {
     patterns: [/projects?|repos?|portfolio|what.*(build|made?|working on)/i],
     answer: ({ profile }) => ({
-      text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift and two vehicle simulators. In total I have ${profile.publicRepos} public repositories.`,
+      text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift, a crop planner on NASA data, and I am working on Torqon. In total I have ${profile.publicRepos} public repositories.`,
       live: true,
       links: [projects, { label: "GitHub", href: site.githubUrl }],
     }),
   },
   { patterns: [/secur|cyber|hack/i], answer: () => field("Cybersecurity") },
   { patterns: [/web ?(dev|apps?|sites?)|front-?end/i], answer: () => field("Web development") },
-  { patterns: [/motorsport|formula|rac(e|ing)\b|\bcars?\b/i], answer: () => field("Simulation and vehicle dynamics") },
-  { patterns: [/data analysis|charts?\b/i], answer: () => field("Telemetry and data analysis") },
+  {
+    patterns: [/motorsport|formula|\bfsae\b|rac(e|ing)\b|\bcars?\b|vehicle|automotive/i],
+    answer: () => ({
+      text: "I am into motorsport and Formula SAE. My project for cars is Torqon, an automotive AI platform. It is in development, with no public code yet.",
+      links: [{ label: "More about it", href: "#torqon" }],
+    }),
+  },
+  { patterns: [/data analysis|charts?\b/i], answer: () => field("Data analysis") },
   {
     patterns: [/learn/i],
     answer: () => ({
@@ -254,7 +259,7 @@ const intents: Intent[] = [
   {
     patterns: [/who (are|is)|about (you|abdelrahman)|introduce|\bbio\b|yourself/i],
     answer: ({ profile }) => ({
-      text: `I'm ${site.fullName}, a Grade 12 student in ${profile.location ?? site.location}. I build security tools, web apps and engineering simulators. My GitHub bio says "${profile.bio?.trim() ?? "Js don't be average."}"`,
+      text: `I'm ${site.fullName}, a Grade 12 student in ${profile.location ?? site.location}. I build security tools, web apps and developer tools. My GitHub bio says "${profile.bio?.trim() ?? "Js don't be average."}"`,
       links: [{ label: "About", href: "#about" }],
     }),
   },

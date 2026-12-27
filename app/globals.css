@@ -3301,7 +3301,7 @@ details[open] .plus::after {
   }
 
   .hero h1 {
-    font-size: min(2.65rem, 10.7vw);
+    font-size: min(2.65rem, 10.5vw);
   }
 
   .board {

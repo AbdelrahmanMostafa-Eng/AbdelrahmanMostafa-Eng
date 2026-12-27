@@ -35,15 +35,9 @@ PICTURES = "https://abdelrahmanmostafa-eng.vercel.app/api/picture/"
 PAUSE, SHORT, QUICK = timedelta(minutes=30), timedelta(minutes=10), 24
 OWNER = "AbdelrahmanMostafa-Eng"
 # Never shown, not even in the lists of the newest pushes, pull requests and issues.
-HIDDEN = ["LureRadar"]
+HIDDEN = ["LureRadar", "fsae-telemetry-simulator", "vehicle-dynamics-calculator"]
 RELEASES = ["pharaohs", "diarist"]
-LANGUAGE_REPOS = [
-    "pharaohs",
-    "diarist",
-    "fieldshift",
-    "fsae-telemetry-simulator",
-    "vehicle-dynamics-calculator",
-]
+LANGUAGE_REPOS = ["pharaohs", "diarist", "fieldshift"]
 # GitHub's own language colours.
 COLOURS = {
     "Python": "#3572A5",

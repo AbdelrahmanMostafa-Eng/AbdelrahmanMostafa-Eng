@@ -1,15 +1,15 @@
 export const GITHUB_USER = "AbdelrahmanMostafa-Eng"
 
 /** Not shown anywhere on the site, also not in the live lists. */
-export const hidden = ["LureRadar"]
+export const hidden = ["LureRadar", "fsae-telemetry-simulator", "vehicle-dynamics-calculator"]
 
 export const site = {
   name: "Abdelrahman Mostafa",
   fullName: "Abdelrahman Mostafa Abouelkhair",
   role: "Aspiring Computer Scientist and Engineer",
-  headline: "Security tools, web apps and race car simulators.",
+  headline: "Security tools, web apps and developer tools.",
   description:
-    "Abdelrahman Mostafa is a Grade 12 student in Saudi Arabia who builds security tools, web apps and engineering simulators. Creator of Pharaohs, Diarist and FieldShift.",
+    "Abdelrahman Mostafa is a Grade 12 student in Saudi Arabia who builds security tools, web apps and developer tools. Creator of Pharaohs, Diarist and FieldShift.",
   location: "Saudi Arabia",
   timezone: "Asia/Riyadh",
   url: "https://abdelrahmanmostafa-eng.vercel.app",
@@ -170,20 +170,6 @@ export const moreProjects = [
     shot: "/shots/fieldshift.webp",
   },
   {
-    repo: "fsae-telemetry-simulator",
-    title: "FSAE Telemetry Simulator",
-    line: "Race car data without the race car",
-    body: "Generates and plots Formula SAE telemetry: lap times, speed traces, fuel use, tyre wear and the effect of a pit stop on race time.",
-    stack: ["Python", "NumPy", "Matplotlib"],
-  },
-  {
-    repo: "vehicle-dynamics-calculator",
-    title: "Vehicle Dynamics Calculator",
-    line: "The physics of a lap, in Python",
-    body: "Calculates braking distance, weight transfer, lateral acceleration, tyre behaviour, drag and downforce from a car's own parameters.",
-    stack: ["Python", "NumPy", "Matplotlib"],
-  },
-  {
     repo: "torqon",
     title: "Torqon",
     line: "An automotive AI platform",
@@ -216,16 +202,10 @@ export const disciplines = [
     seen: ["FieldShift", "The Pharaohs site", "This site"],
   },
   {
-    title: "Simulation and vehicle dynamics",
-    body: "Where I started. Models of braking, grip, aerodynamics and race strategy, inspired by Formula SAE.",
-    tools: ["python", "numpy", "matplotlib"],
-    seen: ["FSAE Telemetry Simulator", "Vehicle Dynamics Calculator"],
-  },
-  {
-    title: "Telemetry and data analysis",
-    body: "Turning raw numbers into something you can decide with: lap comparisons, climate records and clear charts.",
-    tools: ["python", "numpy", "matplotlib", "typescript"],
-    seen: ["FieldShift", "FSAE Telemetry Simulator"],
+    title: "Data analysis",
+    body: "Turning raw numbers into something you can decide with: climate and soil records, and scores that show their range.",
+    tools: ["typescript", "maplibre"],
+    seen: ["FieldShift"],
   },
   {
     title: "Developer tools",

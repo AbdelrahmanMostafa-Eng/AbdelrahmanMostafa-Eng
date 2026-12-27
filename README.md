@@ -2,7 +2,7 @@
 
 <h1>Abdelrahman Mostafa</h1>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typing-dark.svg"><img src="assets/icons/typing.svg" alt="Aspiring computer scientist and engineer. I build security tools and web apps. I simulate how race cars behave. Goal: Computer Science and AI, Gothenburg." width="577"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typing-dark.svg"><img src="assets/icons/typing.svg" alt="Aspiring computer scientist and engineer. I build security tools and web apps. I turn NASA data into crop plans. Goal: Computer Science and AI, Gothenburg." width="577"></picture>
 
 <p>
 <a href="https://github.com/AbdelrahmanMostafa-Eng"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/links/github-dark.svg"><img src="assets/icons/links/github.svg" alt="GitHub" width="106"></picture></a>
@@ -28,9 +28,9 @@
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/person-dark.svg"><img src="assets/icons/ui/person.svg" alt="person icon" width="24" align="absmiddle"></picture>&nbsp; About me</h2>
 
-I am a Grade 12 student in a Cognia-accredited American curriculum school. I like building software that simulates, analyses and secures real systems.
+I am a Grade 12 student in a Cognia-accredited American curriculum school. I like building software that analyses and secures real systems.
 
-I build security tools, web apps and engineering simulators. I am also into motorsport and Formula SAE, and have built telemetry and vehicle dynamics tools.
+I build security tools, web apps and developer tools. I am also into motorsport and Formula SAE.
 
 **Interests**
 
@@ -84,14 +84,6 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <tr>
 <td width="42%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift"><strong>FieldShift</strong></a></td>
 <td width="58%">Decision aid for farmers, built for the NASA Space Apps Challenge 2026. <a href="https://fieldshift-theta.vercel.app">Live&nbsp;site</a></td>
-</tr>
-<tr>
-<td width="42%"><img src="assets/icons/projects/fsae-telemetry-simulator.svg" alt="FSAE Telemetry Simulator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fsae-telemetry-simulator"><strong>FSAE Telemetry Simulator</strong></a></td>
-<td width="58%">Simulates and plots race car telemetry</td>
-</tr>
-<tr>
-<td width="42%"><img src="assets/icons/projects/vehicle-dynamics-calculator.svg" alt="Vehicle Dynamics Calculator icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/vehicle-dynamics-calculator"><strong>Vehicle Dynamics Calculator</strong></a></td>
-<td width="58%">Braking, weight transfer, tyre and aero calculations</td>
 </tr>
 <tr>
 <td width="42%"><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="28" align="absmiddle">&nbsp;&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon"><strong>Torqon</strong></a></td>
@@ -148,7 +140,7 @@ I build security tools, web apps and engineering simulators. I am also into moto
 <kbd><img src="assets/icons/languages/css.svg" alt="" width="10" align="absmiddle">&nbsp;CSS&nbsp;5%</kbd>
 <kbd><img src="assets/icons/languages/astro.svg" alt="" width="10" align="absmiddle">&nbsp;Astro&nbsp;2%</kbd>
 <!-- /live -->
-<br><sub>Share of code in the five projects above with public code, by GitHub's count. Updates automatically.</sub>
+<br><sub>Share of code in Pharaohs, Diarist and FieldShift, by GitHub's count. Updates automatically.</sub>
 </td>
 </tr>
 <tr>
@@ -223,7 +215,7 @@ I build security tools, web apps and engineering simulators. I am also into moto
 
 | Technology | Projects |
 | :--- | :--- |
-| Python | Pharaohs, Diarist, FSAE Telemetry Simulator, Vehicle Dynamics Calculator |
+| Python | Pharaohs, Diarist |
 | TypeScript | FieldShift, [Bioacademy](https://github.com/AbdelrahmanMostafa-Eng/drminasamuel), Pharaohs site, portfolio site |
 | JavaScript | Diarist site, FieldShift scripts |
 | Rust | [BioEnv](https://github.com/AbdelrahmanMostafa-Eng/bioenv) |
