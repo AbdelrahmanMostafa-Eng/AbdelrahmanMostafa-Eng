@@ -8,7 +8,7 @@ import { site, titleOf } from "@/lib/site"
 export function LiveSync() {
   useEffect(() => {
     const look = () => document.visibilityState === "visible" && void refresh()
-    const again = setInterval(look, FRESH + 1000)
+    const again = setInterval(look, FRESH)
     document.addEventListener("visibilitychange", look)
     return () => {
       clearInterval(again)

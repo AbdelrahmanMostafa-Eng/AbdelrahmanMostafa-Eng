@@ -1,0 +1,35 @@
+name: Clock
+
+# Waits five minutes and then starts update-readme.yml, which starts this again.
+#
+# The waiting is done by the environment "clock", whose wait timer uses no machine:
+#   Settings > Environments > clock > Wait timer: 5 minutes > Save protection rules
+# Without the timer this stops at once, and only the schedule of update-readme.yml is left.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: clock
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment:
+      name: clock
+      deployment: false
+    steps:
+      - name: Start the next update, if five minutes have really passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          if [ "$waited" -lt 240 ]; then
+            echo "::notice::The wait timer of the environment \"clock\" is not set, so the clock stops here."
+            exit 0
+          fi
+          gh workflow run update-readme.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -31,7 +31,7 @@ export const faq = [
   },
   {
     q: "How does this site stay up to date?",
-    a: "A GitHub workflow collects my contributions, releases, repositories and languages, up to every five minutes. Your browser also asks GitHub for anything newer, for as long as the page is open.",
+    a: "While a page is open, it checks GitHub for new contributions and releases every half minute, and for pushes, pull requests and issues every two minutes. A GitHub workflow collects the rest, such as languages.",
   },
 ]
 

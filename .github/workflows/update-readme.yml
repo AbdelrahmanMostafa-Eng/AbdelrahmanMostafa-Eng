@@ -1,12 +1,15 @@
 name: Update README and website data
 
-# As often as GitHub allows, which is every five minutes. GitHub skips runs when it is busy,
-# least often away from the full hour. A push to main also updates everything at once.
+# Collects everything that comes from GitHub and writes it in two places.
 #
 #   branch "live"   github.json, replaced on every run. The website reads it in the browser.
 #   branch "main"   the README, its pictures and the copy inside the website. Every commit here is
-#                   also a deployment, and Vercel allows 100 a day, so the script waits half an hour
-#                   between two of them. A new release does not wait.
+#                   also a deployment, of which Vercel allows 100 a day, so the script waits 10 to 30
+#                   minutes between two of them. A new release does not wait.
+#
+# It runs after a push to main, and every five minutes with the help of clock.yml. The schedule below
+# is the safety net: GitHub often starts it hours late. Contributions do not wait for any of this,
+# see api/live.ts.
 on:
   schedule:
     - cron: "3-58/5 * * * *"
@@ -15,6 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -61,3 +65,11 @@ jobs:
           git commit -m "Update live GitHub data"
           git pull --rebase
           git push
+      - name: Start the clock for the next run, unless it is running
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          going=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml/runs?per_page=5" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$going" = 0 ]; then gh workflow run clock.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
