@@ -66,7 +66,7 @@ export function Contact() {
           <Label n="10">Contact</Label>
         </div>
         <h2 className="h1 c3" data-r>
-          Have something worth building?
+          <span className="lit">Have something worth building?</span>
         </h2>
       </div>
 

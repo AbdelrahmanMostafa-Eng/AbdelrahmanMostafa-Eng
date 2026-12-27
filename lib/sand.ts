@@ -200,6 +200,7 @@ const NAMES = ["a", "na", "b", "nb", "seed", "push"]
 export function createSand(canvas: HTMLCanvasElement, shapes: Shape[], count: number, wind = 0) {
   const wish: WebGLContextAttributes = { alpha: true, antialias: false, powerPreference: "low-power" }
   let gl = canvas.getContext("webgl", { ...wish, failIfMajorPerformanceCaveat: true })
+  const card = !!gl
   if (!gl) {
     // Without a graphics card the processor has to draw, so there is less sand.
     gl = canvas.getContext("webgl", wish)
@@ -329,6 +330,9 @@ export function createSand(canvas: HTMLCanvasElement, shapes: Shape[], count: nu
   let drawn = count
 
   return {
+    /** Whether a graphics card draws, so there is time for more. */
+    card,
+
     /** The size of the drawing in pixels, and of a grain compared with the usual one. */
     resize(width: number, height: number, size = 1) {
       canvas.width = width

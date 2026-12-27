@@ -9,7 +9,7 @@ export function Achievements() {
           <Label n="07">Achievements</Label>
         </div>
         <h2 className="h2 c3" data-r>
-          The record <span className="acc">so far</span>
+          <span className="lit">The record</span> <span className="acc">so far</span>
         </h2>
       </div>
 
@@ -18,7 +18,7 @@ export function Achievements() {
           <div key={group.period} className="g4 fold">
             <p className="year h2">
               <i>[</i>
-              {group.period}
+              <span className="lit">{group.period}</span>
               <i>]</i>
             </p>
             <ul className="c3 from2">
@@ -44,7 +44,7 @@ export function Achievements() {
         {certificates.length > 0 && (
           <div id="certificates" className="g4 fold">
             <h3 className="year h2">
-              <i>[</i>Proof<i>]</i>
+              <i>[</i><span className="lit">Proof</span><i>]</i>
             </h3>
             <ul className="c3 from2">
               {certificates.map((certificate, i) => (

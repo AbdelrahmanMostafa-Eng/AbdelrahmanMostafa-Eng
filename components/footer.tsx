@@ -31,7 +31,9 @@ export function Footer({ home = true }: { home?: boolean }) {
       <div className="g4 half">
         <div className="sign pad">
           <Mark />
-          <p className="h3">{site.name}</p>
+          <p className="h3">
+            <span className="lit">{site.name}</span>
+          </p>
           <p className="mut">{site.headline}</p>
         </div>
         {columns.map((column) => (

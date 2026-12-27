@@ -19,7 +19,7 @@ export function Board() {
         <div className="title">
           <Label n="04">Skills</Label>
           <h2 className="h2">
-            My <span className="acc">toolkit</span>
+            <span className="lit">My</span> <span className="acc">toolkit</span>
           </h2>
         </div>
         <ul className="cells">

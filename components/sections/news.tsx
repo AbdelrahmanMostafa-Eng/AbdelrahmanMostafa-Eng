@@ -61,7 +61,7 @@ export function News() {
           <Label n="06">What&apos;s new</Label>
         </div>
         <h2 className="h2 c3" data-r>
-          Latest <span className="acc">releases</span>
+          <span className="lit">Latest</span> <span className="acc">releases</span>
         </h2>
       </div>
       <Releases releases={releases.slice(0, 5)} name="news" />

@@ -107,7 +107,7 @@ export function Pill({ href, full, children }: { href: string; full?: boolean; c
 export function Mega({ children, w, lead = 0, fade }: { children: string; w: number; lead?: number; fade?: boolean }) {
   return (
     <div className="fit" aria-hidden="true">
-      <span className={fade ? "mega fade" : "mega"} style={vars({ "--w": w, "--lead": lead })}>
+      <span className={fade ? "mega fade" : "mega"} data-word={children} style={vars({ "--w": w, "--lead": lead })}>
         {children}
       </span>
     </div>

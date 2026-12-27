@@ -15,7 +15,7 @@ export default function NotFound() {
           <i>[404]</i>Not found
         </p>
         <h1 className="h2 c2">
-          Off <span className="acc">track</span>
+          <span className="lit">Off</span> <span className="acc">track</span>
         </h1>
         <div>
           <p className="mut">This page does not exist. The start page leads to everything on this site.</p>

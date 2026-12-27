@@ -30,6 +30,10 @@ export function HeroObject() {
     const sand = createSand(canvas, forms, small ? 24000 : 60000, 0.05)
     if (!sand) return
 
+    // The light on the name below moves with the sand, in steps too small to see.
+    const name = sand.card ? box.closest(".hero")?.querySelector<HTMLElement>(".name .mega") : null
+    let sway = 0
+
     const eased = { x: 0, y: 0 }
     let clock = 0
     // From one shape to the next: how long the first has been held, and how far the change is.
@@ -66,6 +70,10 @@ export function HeroObject() {
         const follow = 1 - Math.exp(-passed * 0.0037)
         eased.x += (pointer.x - eased.x) * follow
         eased.y += (pointer.y - eased.y) * follow
+        if (name && Math.abs(eased.x * 24 - sway) > 0.8) {
+          sway = eased.x * 24
+          name.style.setProperty("--sway", sway.toFixed(1))
+        }
         const t = change * change * (3 - 2 * change)
         return {
           from,
