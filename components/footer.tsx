@@ -2,7 +2,7 @@
 
 import { asset } from "@/lib/asset"
 import { mainProjects, moreProjects, nav, site } from "@/lib/site"
-import { Clock, Pushed, useNetworks } from "./live"
+import { Clock, LastActive, useNetworks, Year } from "./live"
 import { Mark } from "./ui"
 import { YearLine } from "./year-line"
 
@@ -57,12 +57,14 @@ export function Footer({ home = true }: { home?: boolean }) {
       <YearLine />
 
       <div className="g4 half mono mut legal">
-        <p>© 2026 {site.name}</p>
+        <p>
+          © <Year /> {site.name}
+        </p>
         <p>
           {site.location} / <Clock />
         </p>
         <p>
-          Last push <Pushed />
+          Last active on GitHub <LastActive />
         </p>
         <p>
           <a className="link" href={home ? "#top" : asset("/")}>

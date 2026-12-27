@@ -192,9 +192,11 @@ export const moreProjects = [
   },
 ]
 
-const titles: Record<string, string> = Object.fromEntries(
-  [...mainProjects, ...moreProjects].map((project) => [project.repo, project.title]),
-)
+const titles: Record<string, string> = {
+  ...Object.fromEntries([...mainProjects, ...moreProjects].map((project) => [project.repo, project.title])),
+  // This website and my GitHub profile share a repository.
+  [GITHUB_USER]: "Portfolio",
+}
 export const titleOf = (repo: string) => titles[repo] ?? repo
 
 export const disciplines = [

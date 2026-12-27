@@ -2001,12 +2001,18 @@ details[open] .plus::after {
   gap: 0.75rem;
 }
 
-.threads a {
+.rows.threads a {
+  flex: 1;
   min-width: 0;
+  text-align: left;
 }
 
-.threads .mono:first-child {
-  display: block;
+/* The state goes under the name where both do not fit into one line. */
+.threads .mono {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1rem;
 }
 
 .threads .what {
@@ -2019,10 +2025,6 @@ details[open] .plus::after {
   .threads a:hover .what {
     color: var(--acc-t);
   }
-}
-
-.threads > * > :last-child {
-  flex: none;
 }
 
 /* ---------- What's new ---------- */

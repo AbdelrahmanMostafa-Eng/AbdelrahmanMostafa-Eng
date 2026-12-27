@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ago, day, FRESH, lastPush, latestRelease, refresh, repoOf, useLive } from "@/lib/live"
+import { ago, day, FRESH, lastThing, latestRelease, refresh, repoOf, useLive } from "@/lib/live"
 import { site, titleOf } from "@/lib/site"
 
 /** Starts the live updates once the page has settled, and repeats them while somebody is looking. */
@@ -90,9 +90,8 @@ export function Version({ repo }: { repo: string }) {
   )
 }
 
-export function Pushed({ repo }: { repo?: string }) {
-  const live = useLive()
-  const found = repo ? repoOf(live, repo) : lastPush(live)
+export function Pushed({ repo }: { repo: string }) {
+  const found = repoOf(useLive(), repo)
   return found ? <Ago iso={found.pushedAt} /> : null
 }
 
@@ -113,14 +112,31 @@ export function NewestRelease() {
   )
 }
 
-export function LastPushed() {
-  const repo = lastPush(useLive())
-  if (!repo) return null
+/** What happened last on my GitHub, and when. */
+export function LastThing() {
+  const thing = lastThing(useLive())
+  if (!thing) return null
   return (
-    <a href={repo.url} target="_blank" rel="noreferrer" className="link">
-      {titleOf(repo.name)}
-    </a>
+    <>
+      <a href={thing.url} target="_blank" rel="noreferrer" className="link">
+        {`${titleOf(thing.repo)} ${thing.what}`.trim()}
+      </a>
+      <span className="mut">
+        <br />
+        {thing.did} <Ago iso={thing.at} />
+      </span>
+    </>
   )
+}
+
+export function LastActive() {
+  const thing = lastThing(useLive())
+  return thing ? <Ago iso={thing.at} /> : null
+}
+
+/** From the data, so the page in the source and the page in the browser agree on New Year's Eve. */
+export function Year() {
+  return new Date(useLive().generatedAt).getUTCFullYear()
 }
 
 const known: Record<string, { id: string; name: string }> = {

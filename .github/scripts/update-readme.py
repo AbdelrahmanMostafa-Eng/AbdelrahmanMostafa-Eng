@@ -105,28 +105,53 @@ def socials():
     return call(f"users/{OWNER}/social_accounts")
 
 
-def repositories():
-    found = call(f"users/{OWNER}/repos?per_page=100&sort=pushed")
-    return [
-        {
-            "name": r["name"],
-            "url": r["html_url"],
-            "description": r["description"],
-            "homepage": r["homepage"] or None,
-            "language": r["language"],
-            "stars": r["stargazers_count"],
-            "forks": r["forks_count"],
-            "pushedAt": r["pushed_at"],
-        }
-        for r in found
-        # This repository is left out: the updates below would count as news.
-        if not r["fork"] and not r["archived"] and r["name"] not in [OWNER, *HIDDEN]
-    ]
+def my_last_push(repo):
+    """When I last pushed or merged something myself, or None."""
+    for entry in repo_call(f"{repo}/activity?actor={OWNER}&per_page=30"):
+        if entry["activity_type"] != "branch_deletion":
+            return entry["timestamp"]
+    return None
 
 
-def releases():
+def repositories(old):
+    """My repositories, the ones I pushed to last first.
+
+    GitHub's own `pushed_at` also counts programs: Dependabot in my projects, and the updates
+    below in this repository. So `movedAt` keeps that date, and when it changes, the list of
+    activities says whether it was me. In this repository it changes on every run.
+    """
+    before = {r["name"]: r for r in old.get("repos") or []}
+    repos = []
+    for r in call(f"users/{OWNER}/repos?per_page=100&sort=pushed"):
+        name, moved = r["name"], r["pushed_at"]
+        if r["fork"] or r["archived"] or name in HIDDEN:
+            continue
+        known = before.get(name, {})
+        if name != OWNER and known.get("movedAt") == moved:
+            pushed = known["pushedAt"]
+        else:
+            pushed = my_last_push(name) or known.get("pushedAt") or r["created_at"]
+        repos.append(
+            {
+                "name": name,
+                "url": r["html_url"],
+                "description": r["description"],
+                "homepage": r["homepage"] or None,
+                "language": r["language"],
+                "stars": r["stargazers_count"],
+                "forks": r["forks_count"],
+                "pushedAt": pushed,
+                **({} if name == OWNER else {"movedAt": moved}),
+            }
+        )
+    return sorted(repos, key=lambda r: r["pushedAt"], reverse=True)
+
+
+def releases(old):
+    """The newest releases of all my repositories. A new repository counts from the next run on."""
+    names = {*LANGUAGE_REPOS, *(r["name"] for r in old.get("repos") or [])} - set(HIDDEN)
     found = []
-    for repo in LANGUAGE_REPOS:
+    for repo in sorted(names):
         for r in repo_call(f"{repo}/releases?per_page=100"):
             # Version tags only, not a release that holds data.
             version = re.match(r"v?\d+\.\d+", r["tag_name"])
@@ -179,26 +204,28 @@ def highlights(notes, most=3):
 
 
 def threads():
-    """The newest pull requests and issues that I opened, outside this repository."""
+    """My pull requests and issues in which something happened last: opened, merged or closed."""
 
     def newest(kind, most):
         query = f"author:{OWNER}+is:public+is:{kind}"
-        found = call(f"search/issues?q={query}&sort=created&order=desc&per_page=50")["items"]
-        return [
-            {
-                "kind": kind,
-                "repo": t["repository_url"].rsplit("/", 1)[1],
-                "number": t["number"],
-                "title": t["title"],
-                "url": t["html_url"],
-                "state": "merged" if (t.get("pull_request") or {}).get("merged_at") else t["state"],
-                "at": t["created_at"],
-            }
-            for t in found
-            if t["repository_url"].rsplit("/", 1)[1] not in [OWNER, *HIDDEN]
-        ][:most]
+        found = []
+        for t in call(f"search/issues?q={query}&sort=updated&order=desc&per_page=50")["items"]:
+            merged = (t.get("pull_request") or {}).get("merged_at")
+            found.append(
+                {
+                    "kind": kind,
+                    "repo": t["repository_url"].rsplit("/", 1)[1],
+                    "number": t["number"],
+                    "title": t["title"],
+                    "url": t["html_url"],
+                    "state": "merged" if merged else t["state"],
+                    "at": merged or t["closed_at"] or t["created_at"],
+                }
+            )
+        found = [t for t in found if t["repo"] not in HIDDEN]
+        return sorted(found, key=lambda t: t["at"], reverse=True)[:most]
 
-    return newest("pr", 3) + newest("issue", 2)
+    return sorted(newest("pr", 3) + newest("issue", 2), key=lambda t: t["at"], reverse=True)
 
 
 def languages():
@@ -302,8 +329,8 @@ def collect(old):
     parts = {
         "profile": profile,
         "socials": socials,
-        "repos": repositories,
-        "releases": releases,
+        "repos": lambda: repositories(old),
+        "releases": lambda: releases(old),
         "languages": languages,
         "contributions": contributions,
         "threads": threads,

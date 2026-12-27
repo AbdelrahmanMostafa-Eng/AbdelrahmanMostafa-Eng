@@ -1,4 +1,4 @@
-import { ago, latestRelease, lastPush, type Live } from "./live"
+import { ago, lastThing, latestRelease, type Live } from "./live"
 import { achievements, agents, disciplines, goals, learning, moreProjects, site, titleOf, toolkit } from "./site"
 
 /** `live` marks an answer whose numbers come from GitHub. */
@@ -135,13 +135,13 @@ const intents: Intent[] = [
   {
     patterns: [/latest|recent|newest|last (push|commit|update)|release/i],
     answer: (live) => {
-      const repo = lastPush(live)
+      const last = lastThing(live)
       const release = live.releases[0]
       return {
-        text: `${repo ? `My last push was to ${titleOf(repo.name)}, ${ago(repo.pushedAt)}. ` : ""}${release ? `The newest release is ${titleOf(release.repo)} ${release.tag}, ${ago(release.publishedAt)}.` : ""}`,
+        text: `${last ? `The last thing on my GitHub is ${titleOf(last.repo)}${last.what && ` ${last.what}`}: ${last.did.replace("PR", "pull request").toLowerCase()} ${ago(last.at)}. ` : ""}${release ? `The newest release is ${titleOf(release.repo)} ${release.tag}, ${ago(release.publishedAt)}.` : ""}`,
         live: true,
         links: [
-          ...(repo ? [{ label: `Open ${titleOf(repo.name)}`, href: repo.url }] : []),
+          ...(last ? [{ label: `Open ${titleOf(last.repo)} ${last.what}`.trim(), href: last.url }] : []),
           { label: "Activity", href: "#activity" },
         ],
       }
