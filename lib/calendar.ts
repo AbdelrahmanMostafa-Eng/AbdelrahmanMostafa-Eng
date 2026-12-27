@@ -73,12 +73,29 @@ async function latestRelease(repo: string) {
   }
 }
 
+let highest: { at: number; calendar: Days } | null = null
+
+/**
+ * The servers of GitHub do not all count at the same moment: right after 701, one of them may still say 700.
+ * A lower number therefore has to last five minutes before it is believed.
+ */
+function steady(calendar: Days) {
+  const now = Date.now()
+  const older =
+    highest &&
+    highest.calendar.from === calendar.from &&
+    highest.calendar.total > calendar.total &&
+    now - highest.at < 300_000
+  if (!older) highest = { at: now, calendar }
+  return highest!.calendar
+}
+
 async function look(): Promise<Newest> {
   const [page, ...tags] = await Promise.all([ask(`users/${USER}/contributions`), ...RELEASES.map(latestRelease)])
   const calendar = page.ok ? readCalendar(await page.text()) : null
   if (!calendar) throw new Error(`GitHub answered ${page.status} without a calendar`)
   const latest = Object.fromEntries(RELEASES.flatMap((repo, i) => (tags[i] ? [[repo, decodeURIComponent(tags[i])]] : [])))
-  return { at: new Date().toISOString(), calendar, latest }
+  return { at: new Date().toISOString(), calendar: steady(calendar), latest }
 }
 
 let asked = 0
