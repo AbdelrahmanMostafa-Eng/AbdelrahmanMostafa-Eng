@@ -125,7 +125,7 @@ I build security tools, web apps and engineering simulators. I am also into moto
 </tr>
 <tr>
 <td align="center" width="25%"><strong>363</strong><br><sub>commits</sub></td>
-<td align="center" width="25%"><strong>119</strong><br><sub>pull requests opened</sub></td>
+<td align="center" width="25%"><strong>120</strong><br><sub>pull requests opened</sub></td>
 <td align="center" width="25%"><strong>93</strong><br><sub>issues opened</sub></td>
 <td align="center" width="25%"><strong>20</strong><br><sub>pull request reviews</sub></td>
 </tr>
