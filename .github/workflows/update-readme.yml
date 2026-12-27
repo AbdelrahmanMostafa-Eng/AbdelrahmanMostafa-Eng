@@ -7,9 +7,10 @@ name: Update README and website data
 #                   also a deployment, of which Vercel allows 100 a day, so the script waits 10 to 30
 #                   minutes between two of them. A new release does not wait.
 #
-# It runs after a push to main, and every five minutes with the help of clock.yml. The schedule below
-# is the safety net: GitHub often starts it hours late. Contributions do not wait for any of this:
-# the website asks api/live.ts for them, and api/picture.ts draws them for the README.
+# It runs after a push to main, and again and again with the help of clock.yml, whose timer sets the
+# pace. The schedule below is the safety net: GitHub often starts it hours late. Contributions do not
+# wait for any of this: the website asks api/live.ts for them, and api/picture.ts draws them for the
+# README.
 on:
   schedule:
     - cron: "3-58/5 * * * *"
