@@ -22,7 +22,7 @@ export function Releases({ releases, name }: { releases: Release[]; name: string
               <h3 className="h3">
                 {titleOf(release.repo)} <span className="ver">{release.tag}</span>
               </h3>
-              <span className="c2 first">{first ?? "Just released"}</span>
+              <span className="c2 first">{first ?? (release.notes ? "See the full release notes" : "Just released")}</span>
               <span className="plus" aria-hidden="true" />
             </summary>
             <div className="inside g4 fold">

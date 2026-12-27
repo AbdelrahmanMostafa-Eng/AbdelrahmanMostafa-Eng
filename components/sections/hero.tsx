@@ -1,6 +1,6 @@
 import { glance, moreProjects, mainProjects, site } from "@/lib/site"
 import { HeroObject } from "../hero-object"
-import { Fact, LastPushed, NewestRelease, Pushed } from "../live"
+import { Fact, LastThing, NewestRelease } from "../live"
 import { Button, Mega, vars } from "../ui"
 
 const headline = ["I", "build", "[security tools],", "web", "apps", "and", "simulators."]
@@ -43,13 +43,9 @@ export function Hero() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="mut">Last push</dt>
+                  <dt className="mut">Last activity</dt>
                   <dd>
-                    <LastPushed />
-                    <span className="mut">
-                      <br />
-                      <Pushed />
-                    </span>
+                    <LastThing />
                   </dd>
                 </div>
                 <div>

@@ -107,8 +107,9 @@ function records({ from, counts }: Calendar) {
 }
 
 /** What the contributions were, in the order from most to least. */
-function Kinds({ kinds }: { kinds: NonNullable<Calendar["kinds"]> }) {
-  const parts = (
+function Kinds({ kinds, total }: { kinds: NonNullable<Calendar["kinds"]>; total: number }) {
+  const named = Object.values(kinds).reduce((sum, count) => sum + count, 0)
+  const parts: [string, number][] = (
     [
       ["Commits", kinds.commits],
       ["Pull requests", kinds.pulls],
@@ -116,10 +117,12 @@ function Kinds({ kinds }: { kinds: NonNullable<Calendar["kinds"]> }) {
       ["Reviews", kinds.reviews],
       ["Repositories", kinds.repositories],
       ["Private", kinds.private],
-    ] as const
+    ] as [string, number][]
   )
     .filter(([, count]) => count > 0)
     .sort((a, b) => b[1] - a[1])
+    // GitHub does not say what every contribution was. With these the parts add up to the total.
+    .concat(total > named ? [["Other", total - named]] : [])
   return (
     <div className="kinds">
       <div className="langs" aria-hidden="true">
@@ -145,7 +148,7 @@ function Kinds({ kinds }: { kinds: NonNullable<Calendar["kinds"]> }) {
 export function Activity() {
   const live = useLive()
   const calendar = live.contributions
-  const pushes = [...live.repos].sort((a, b) => b.pushedAt.localeCompare(a.pushedAt)).slice(0, 5)
+  const pushes = live.repos.slice(0, 5)
 
   return (
     <section id="activity" className="sec bone lines" data-tone="bone" data-nav="#activity">
@@ -203,7 +206,7 @@ export function Activity() {
             </div>
           ))}
         </dl>
-        {calendar.kinds && <Kinds kinds={calendar.kinds} />}
+        {calendar.kinds && <Kinds kinds={calendar.kinds} total={calendar.total} />}
         <dl className="records mono">
           {records(calendar).map((record) => (
             <div key={record.name}>
@@ -239,13 +242,16 @@ export function Activity() {
               <li key={thread.url}>
                 <a href={thread.url} target="_blank" rel="noreferrer">
                   <span className="mono mut">
-                    {titleOf(thread.repo)} #{thread.number}
+                    <span>
+                      {titleOf(thread.repo)} #{thread.number}
+                    </span>{" "}
+                    <span className={thread.state === "merged" ? "acc-t" : undefined}>
+                      {thread.kind === "pr" ? "PR" : "Issue"} {thread.state === "open" ? "opened" : thread.state}{" "}
+                      <Ago iso={thread.at} />
+                    </span>
                   </span>
                   <span className="what">{thread.title}</span>
                 </a>
-                <span className={`mono ${thread.state === "merged" ? "acc-t" : "mut"}`}>
-                  {thread.kind === "pr" ? "PR" : "Issue"}, {thread.state}
-                </span>
               </li>
             ))}
           </ul>
