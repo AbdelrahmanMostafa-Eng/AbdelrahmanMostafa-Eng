@@ -9,7 +9,7 @@ import { shapes as solid } from "@/lib/shapes"
 const shapes = ["Pharaohs", "Diarist", "FieldShift", "Torqon"]
 /** How far each shape is turned away from the reader. */
 const TURN = [0.66, 0.28, 0.5, -0.62]
-const HOLD = 4200
+const HOLD = 6500
 const MORPH = 1400
 const ARRIVE = 1900
 

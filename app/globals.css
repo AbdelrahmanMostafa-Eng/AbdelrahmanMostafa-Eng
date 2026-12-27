@@ -881,6 +881,8 @@ a:focus-visible > .mark {
   min-height: max(100svh, 46rem);
   padding: calc(var(--head) + clamp(2rem, 5.5vh, 4rem)) var(--gut) 0;
   overflow: hidden;
+  /* A finger that moves sideways plays with the sand. */
+  touch-action: pan-y pinch-zoom;
 }
 
 .hero h1 {
@@ -940,7 +942,8 @@ a:focus-visible > .mark {
 
 .object {
   position: absolute !important;
-  z-index: 0;
+  /* In front of the headline, which comes before it, and behind the name, which comes after it. */
+  z-index: 1;
   /* The widest shape ends just before the last column. */
   right: 24.6%;
   bottom: 3%;
@@ -951,7 +954,8 @@ a:focus-visible > .mark {
   mask: linear-gradient(#000 66%, transparent 88%);
   opacity: 0;
   transition: opacity 1.4s;
-  touch-action: pan-y;
+  /* The text and the buttons under it can still be used. */
+  pointer-events: none;
 }
 
 .object.ready {

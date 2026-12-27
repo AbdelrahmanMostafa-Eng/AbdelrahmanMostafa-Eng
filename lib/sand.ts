@@ -143,7 +143,9 @@ void main() {
     look.x *= 0.2;
     look.z = 0.0;
     look.w *= 1.0 - max(loose, step(0.001, air));
-    gl_PointSize = look.w > 0.0 ? body * (0.35 + 0.65 * max(0.0, dot(way, normalize(vec3(-p.xy, w))))) * ${glsl(AWAY)} / w : 0.0;
+    // Dark places have fewer grains, so each one covers more. While the shape is apart, there is only air between them.
+    float cover = (2.7 - 1.45 * smoothstep(0.1, 0.75, tone)) * (1.0 - 0.9 * clamp(burst * 4.0, 0.0, 1.0));
+    gl_PointSize = look.w > 0.0 ? body * cover * (0.35 + 0.65 * max(0.0, dot(way, normalize(vec3(-p.xy, w))))) * ${glsl(AWAY)} / w : 0.0;
   }
 }`
 
@@ -163,7 +165,8 @@ void main() {
   float light = look.x * (0.13 + 0.05 * abs(n.y) + 1.25 * day + 0.28 * rim) + look.z * 0.8;
   vec3 color = mix(vec3(0.5, 0.62, 0.2), vec3(0.79, 1.0, 0.12), smoothstep(0.04, 0.5, light)) * min(light, 1.0);
   color = mix(color, vec3(0.95, 1.0, 0.74), clamp((light - 0.85) * 0.9, 0.0, 0.85));
-  float edge = look.w * (1.0 - smoothstep(0.6, 1.0, round));
+  // Packed sand has no soft edge, or the page would shine through between the grains.
+  float edge = look.w * (1.0 - bead * smoothstep(0.6, 1.0, round));
   gl_FragColor = vec4(color, 1.0) * edge;
 }`
 
