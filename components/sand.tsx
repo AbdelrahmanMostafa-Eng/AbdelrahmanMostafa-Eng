@@ -28,8 +28,8 @@ export function Swarm({ repos }: { repos: string[] }) {
     box.className = "swarm"
     box.append(canvas)
     rails[0].append(box)
-    const forms = [shapes.pyramid, ...repos.map((repo) => logos[repo]())]
-    const sand = createSand(canvas, forms, small() ? 2400 : 5200, small() ? 3000 : 6600)
+    const forms = [shapes.pyramid(), ...repos.map((repo) => logos[repo]())]
+    const sand = createSand(canvas, forms, small() ? 9000 : 20000)
     if (!sand) return () => box.remove()
     const still = calm()
 
@@ -114,7 +114,7 @@ export function Emblem({ repo }: { repo: string }) {
     const box = holder.current
     const canvas = box?.querySelector("canvas")
     if (!box || !canvas) return
-    const sand = createSand(canvas, [logos[repo]()], small() ? 3800 : 8200, small() ? 5000 : 11000)
+    const sand = createSand(canvas, [logos[repo]()], small() ? 7000 : 14000)
     if (!sand) return
     const still = calm()
     let clock = 0

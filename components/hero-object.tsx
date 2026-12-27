@@ -8,7 +8,7 @@ import { shapes as solid } from "@/lib/shapes"
 
 const shapes = ["Pharaohs", "Diarist", "FieldShift", "Torqon"]
 /** How far each shape is turned away from the reader. */
-const TURN = [0.66, 0.28, 0.5, 0.62]
+const TURN = [0.66, 0.28, 0.5, -0.62]
 const HOLD = 4200
 const MORPH = 1400
 const ARRIVE = 1900
@@ -26,8 +26,8 @@ export function HeroObject() {
     if (!box || !canvas) return
     const small = matchMedia("(max-width: 64rem)").matches
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-    const forms = [solid.pyramid, solid.book, solid.globe, solid.wheel]
-    const sand = createSand(canvas, forms, small ? 3400 : 7200, small ? 4800 : 11000)
+    const forms = [solid.pyramid(), solid.book(), solid.globe(), solid.wheel()]
+    const sand = createSand(canvas, forms, small ? 24000 : 60000, 0.05)
     if (!sand) return
 
     const eased = { x: 0, y: 0 }
@@ -80,7 +80,7 @@ export function HeroObject() {
           calm: arrival < 1,
         }
       },
-      { still, onReady: () => setReady(true) },
+      { still, grain: small ? 1.1 : 0.7, sharp: 2, onReady: () => setReady(true) },
     )
 
     show.current = (index) => {
