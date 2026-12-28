@@ -107,16 +107,16 @@ I build security tools, web apps and developer tools. I am also into motorsport 
 <table>
 <!-- live:activity -->
 <tr>
-<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar" alt="Contribution calendar: 718 contributions in the last year" width="1000"></picture></td>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar" alt="Contribution calendar: 719 contributions in the last year" width="1000"></picture></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total" alt="718" height="20" align="absmiddle"></picture></strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total" alt="719" height="20" align="absmiddle"></picture></strong><br><sub>contributions in the last year</sub></td>
 <td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active" alt="48" height="20" align="absmiddle"></picture></strong><br><sub>active days</sub></td>
 <td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak" alt="17" height="20" align="absmiddle"></picture></strong><br><sub>days in the current streak</sub></td>
 <td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest" alt="17" height="20" align="absmiddle"></picture></strong><br><sub>days in the longest streak</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>374</strong><br><sub>commits</sub></td>
+<td align="center" width="25%"><strong>375</strong><br><sub>commits</sub></td>
 <td align="center" width="25%"><strong>125</strong><br><sub>pull requests opened</sub></td>
 <td align="center" width="25%"><strong>93</strong><br><sub>issues opened</sub></td>
 <td align="center" width="25%"><strong>20</strong><br><sub>pull request reviews</sub></td>
