@@ -3081,42 +3081,37 @@ details[open] .plus::after {
 /* ---------- Cursor ---------- */
 
 /* The core of the cursor is drawn by the browser itself, so it keeps up with the hand.
-   Over a link it opens into a ring. The sand around it is components/cursor.tsx. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root,
-  .ink,
-  .bone {
-    --core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%23c9ff1f' stroke='%23070806' stroke-width='1.6'/%3E%3C/svg%3E");
-    --core-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23070806' stroke-width='4.4'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23c9ff1f' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23c9ff1f'/%3E%3C/svg%3E");
-  }
+   Over a link it opens into a ring. The sand around it is components/cursor.tsx.
+   The class "mouse" is set as soon as there is one: see app/layout.tsx and components/motion.tsx. */
+.mouse,
+.mouse .ink,
+.mouse .bone {
+  --core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%23c9ff1f' stroke='%23070806' stroke-width='1.6'/%3E%3C/svg%3E");
+  --core-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23070806' stroke-width='4.4'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23c9ff1f' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23c9ff1f'/%3E%3C/svg%3E");
+}
 
-  .loud {
-    --core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%230b0c09' stroke='%23c9ff1f' stroke-width='1.6'/%3E%3C/svg%3E");
-    --core-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23c9ff1f' stroke-width='4.4'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%230b0c09' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%230b0c09'/%3E%3C/svg%3E");
-  }
+.mouse .loud {
+  --core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%230b0c09' stroke='%23c9ff1f' stroke-width='1.6'/%3E%3C/svg%3E");
+  --core-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23c9ff1f' stroke-width='4.4'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%230b0c09' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%230b0c09'/%3E%3C/svg%3E");
+}
 
-  html,
-  .ink,
-  .bone,
-  .loud {
-    cursor:
-      var(--core) 12 12,
-      default;
-  }
+.mouse,
+.mouse .ink,
+.mouse .bone,
+.mouse .loud {
+  cursor:
+    var(--core) 12 12,
+    default;
+}
 
-  a,
-  button,
-  summary,
-  label {
-    cursor:
-      var(--core-link) 12 12,
-      pointer;
-  }
+:where(.mouse) :is(a, button, summary, label) {
+  cursor:
+    var(--core-link) 12 12,
+    pointer;
+}
 
-  input,
-  textarea {
-    cursor: text;
-  }
+:where(.mouse) :is(input, textarea) {
+  cursor: text;
 }
 
 /* Three equal drawings that change the page below them one after the other. */
