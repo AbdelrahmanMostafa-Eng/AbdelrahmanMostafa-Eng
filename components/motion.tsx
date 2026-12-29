@@ -9,13 +9,37 @@ declare global {
   }
 }
 
-/** The sand around the pointer, fetched only for a mouse, and only if motion is welcome. */
+/**
+ * The sand around the pointer, fetched only for a mouse. A laptop with a touchscreen may say that it has none, so
+ * there the first move of a real one decides.
+ */
 export function Pointer() {
   const [late, setLate] = useState<{ Cursor: typeof Cursor }>()
   useEffect(() => {
-    if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return
-    // The browser's own cursor stays if this fails.
-    import("./cursor").then(setLate, () => {})
+    const root = document.documentElement.classList
+    let asked = false
+    let tries = 0
+    const fetch = () => {
+      asked = true
+      root.add("mouse")
+      // If the connection fails, a later move asks again.
+      import("./cursor").then(
+        (cursor) => {
+          stop()
+          setLate(cursor)
+        },
+        () => {
+          if (++tries < 5) setTimeout(() => (asked = false), 2000)
+        },
+      )
+    }
+    const move = (event: PointerEvent) => {
+      if (!asked && event.pointerType === "mouse") fetch()
+    }
+    const stop = () => removeEventListener("pointermove", move)
+    addEventListener("pointermove", move, { passive: true })
+    if (root.contains("mouse")) fetch()
+    return stop
   }, [])
   return late && <late.Cursor />
 }

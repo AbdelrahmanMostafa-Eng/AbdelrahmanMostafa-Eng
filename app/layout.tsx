@@ -64,6 +64,7 @@ export const viewport: Viewport = {
 // Runs before the first paint, so neither the theme nor the reveals can flash.
 // If the scripts never load, "js" goes away again and everything stays visible.
 const boot = `(function(){var c=document.documentElement.classList;c.add("js");
+if(matchMedia("(hover: hover) and (pointer: fine)").matches)c.add("mouse");
 if(location.hash){c.add("jump");addEventListener("load",function(){setTimeout(function(){c.remove("jump")},300)})}
 try{if(localStorage.getItem("theme")==="light")c.add("light");
 if(!sessionStorage.getItem("seen")&&!location.hash){sessionStorage.setItem("seen","1");c.add("intro");setTimeout(function(){c.remove("intro")},2200)}}catch(e){}

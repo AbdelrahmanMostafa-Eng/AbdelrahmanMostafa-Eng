@@ -8,7 +8,9 @@ import { grainPaths, knot } from "@/lib/knot"
 // drawn here and only follow. They are a knot that keeps untying itself, run as
 // two opposite currents around whatever can be clicked, line up under a field,
 // become a gyroscope over the sand and burst on a click. Only for a mouse, and
-// it falls asleep, together with this code, when the mouse rests.
+// it falls asleep, together with this code, when the mouse rests. Whoever asked
+// their computer for less motion gets the same sand, but it never moves by itself:
+// it stays fastened to the pointer.
 //
 // The grains are the opposite of whatever is below them, to the pixel: lime on
 // black, black on lime, also halfway over an edge or a letter. For that they are
@@ -83,9 +85,11 @@ export function Cursor() {
     const grains = new Float32Array(GRAINS * 5)
     const own = Array.from({ length: GRAINS }, (_, i) => (i * 0.618034) % 1)
     const mouse = { x: 0, y: 0, down: false, here: false }
+    const less = matchMedia("(prefers-reduced-motion: reduce)")
     let over: Element | null = null
     let round = 0
-    let clock = 0
+    // Starts where the knot is seen from its best side.
+    let clock = 1800
     let pace = 1
     let strength = 0
     let moved = 0
@@ -243,9 +247,10 @@ export function Cursor() {
       const passed = Math.min(Math.max(time - last, 0), 34)
       last = time
       const dt = passed / 1000
-      const tired = time - moved > SLEEPY
-      pace += ((tired ? 0 : 1) - pace) * (1 - Math.exp(-dt * (tired ? 1.6 : 9)))
-      strength += ((mouse.here ? 1 : 0) - strength) * (1 - Math.exp(-dt * 11))
+      const still = less.matches
+      const tired = still || time - moved > SLEEPY
+      pace += ((tired ? 0 : 1) - pace) * (still ? 1 : 1 - Math.exp(-dt * (tired ? 1.6 : 9)))
+      strength += ((mouse.here ? 1 : 0) - strength) * (still ? 1 : 1 - Math.exp(-dt * 11))
       clock += passed * pace
 
       const shape = form()
@@ -255,14 +260,17 @@ export function Cursor() {
       let going = 0
       for (let i = 0, k = 0; i < GRAINS; i++, k += 5) {
         const [x, y, near] = wish(shape, i)
-        // Quick grains stay with the pointer, slow ones are its tail.
-        const pull = held ? 130 + 190 * own[i] : 170 + 620 * own[i] * own[i]
-        const slow = Math.exp(-dt * Math.sqrt(pull) * 1.55)
-        grains[k + 2] = (grains[k + 2] + (x - grains[k]) * pull * dt) * slow
-        grains[k + 3] = (grains[k + 3] + (y - grains[k + 1]) * pull * dt) * slow
-        grains[k] += grains[k + 2] * dt
-        grains[k + 1] += grains[k + 3] * dt
-        grains[k + 4] += (near - grains[k + 4]) * (1 - Math.exp(-dt * 12))
+        if (still) grains.set([x, y, 0, 0, near], k)
+        else {
+          // Quick grains stay with the pointer, slow ones are its tail.
+          const pull = held ? 130 + 190 * own[i] : 170 + 620 * own[i] * own[i]
+          const slow = Math.exp(-dt * Math.sqrt(pull) * 1.55)
+          grains[k + 2] = (grains[k + 2] + (x - grains[k]) * pull * dt) * slow
+          grains[k + 3] = (grains[k + 3] + (y - grains[k + 1]) * pull * dt) * slow
+          grains[k] += grains[k + 2] * dt
+          grains[k + 1] += grains[k + 3] * dt
+          grains[k + 4] += (near - grains[k + 4]) * (1 - Math.exp(-dt * 12))
+        }
         going = Math.max(going, Math.abs(grains[k + 2]) + Math.abs(grains[k + 3]))
 
         const px = grains[k]
