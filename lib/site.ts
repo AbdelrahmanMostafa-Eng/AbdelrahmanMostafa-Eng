@@ -272,7 +272,7 @@ export const achievements: {
     items: [
       {
         title: "NASA Space Apps Challenge",
-        detail: "Selected participant. I built FieldShift, a decision aid for farmers.",
+        detail: "Participant. I built FieldShift, a decision aid for farmers.",
         link: { label: "FieldShift", url: "https://fieldshift-theta.vercel.app" },
       },
       { title: "SAT 1490 in one sitting", detail: "780 in Math and 710 in Reading and Writing." },
