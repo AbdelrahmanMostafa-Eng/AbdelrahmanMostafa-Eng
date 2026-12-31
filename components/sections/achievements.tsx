@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset"
 import { achievements, certificates } from "@/lib/site"
 import { Label, vars } from "../ui"
 
@@ -44,20 +45,42 @@ export function Achievements() {
         {certificates.length > 0 && (
           <div id="certificates" className="g4 fold">
             <h3 className="year h2">
-              <i>[</i><span className="lit">Proof</span><i>]</i>
+              <i>[</i>
+              <span className="lit">Certificates</span>
+              <i>]</i>
             </h3>
             <ul className="c3 from2">
               {certificates.map((certificate, i) => (
                 <li key={certificate.title} className="win" data-r style={vars({ "--d": i })}>
                   <h4 className="h3">{certificate.title}</h4>
-                  <p className="mut">
-                    {certificate.by}, {certificate.date}.{" "}
-                    {certificate.url && (
-                      <a className="link fg" href={certificate.url} target="_blank" rel="noreferrer">
+                  <div className="mut">
+                    <p>
+                      {certificate.by}
+                      {certificate.date && `, ${certificate.date}`}. {certificate.note}
+                    </p>
+                    <p className="proofs">
+                      <a
+                        className="link fg"
+                        href={asset(certificate.image)}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`See the certificate: ${certificate.title}`}
+                      >
                         See the certificate
                       </a>
-                    )}
-                  </p>
+                      {certificate.check && (
+                        <a
+                          className="link fg"
+                          href={certificate.check.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${certificate.check.label}: ${certificate.title}`}
+                        >
+                          {certificate.check.label}
+                        </a>
+                      )}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>

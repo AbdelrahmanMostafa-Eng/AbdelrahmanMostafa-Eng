@@ -2207,6 +2207,19 @@ details[open] .plus::after {
   text-transform: none;
 }
 
+/* A long word in a narrow column. */
+#certificates .year {
+  font-size: min(2.85vw, 3.1rem);
+}
+
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.6rem;
+  white-space: nowrap;
+}
+
 /* ---------- Pathway ---------- */
 
 .ruler {
@@ -3319,6 +3332,10 @@ details[open] .plus::after {
   .year {
     position: static;
     margin: 2.5rem 0 1rem;
+  }
+
+  #certificates .year {
+    font-size: 2.2rem;
   }
 
   .step .push {
