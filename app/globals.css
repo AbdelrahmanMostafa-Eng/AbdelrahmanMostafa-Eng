@@ -452,7 +452,8 @@ svg {
 }
 
 .sec > *,
-.hero > * {
+.hero > *,
+.foot > * {
   position: relative;
 }
 
@@ -3140,6 +3141,11 @@ details[open] .plus::after {
   background: none;
   pointer-events: none;
   mix-blend-mode: overlay;
+}
+
+/* Around a part of the page the sand slides under the header with it. */
+.cursor[data-below] {
+  z-index: 40;
 }
 
 .cursor + .cursor {

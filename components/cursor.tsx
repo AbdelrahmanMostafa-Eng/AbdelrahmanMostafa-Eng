@@ -20,7 +20,8 @@ import { grainPaths, knot } from "@/lib/knot"
 //
 // Around a box the grains belong to the box. When it moves they move with it, all
 // at once, and as long as it scrolls with the page so do the drawings, which the
-// browser does by itself. Only their way to another box takes time.
+// browser does by itself. Only their way to another box takes time. They also end
+// where the box ends: whatever covers it covers them too.
 const INKS = ["#404040", "#c9ff1f", "#ffff28"]
 
 const GRAINS = 150
@@ -45,6 +46,17 @@ function scrolls(element: Element | null) {
     if (position === "sticky" && Math.abs(e.getBoundingClientRect().top - parseFloat(top)) < 1) return false
   }
   return true
+}
+
+/** What can hide a part of an element: the lists that it scrolls in, and the panel that slides over its own. */
+function covers(element: Element) {
+  const lists: Element[] = []
+  for (let e = element.parentElement; e && e !== document.body; e = e.parentElement) {
+    if (getComputedStyle(e).overflowY !== "visible") lists.push(e)
+  }
+  let next = element.closest(".panel")?.nextElementSibling
+  while (next && !next.matches(".panel")) next = next.nextElementSibling
+  return { lists, next }
 }
 
 /** The place `s` pixels along the edge of a rounded box, starting at the top left. */
@@ -104,6 +116,10 @@ export function Cursor() {
     let held: Element | null = null
     let was = { left: 0, top: 0, scroll: 0 }
     let along = false
+    let hidden: ReturnType<typeof covers> | null = null
+    // Whether the sand lies below the header and the chat, and since when it should not.
+    let below = false
+    let since = 0
     // The dialog they are in.
     let host: Element | null = null
 
@@ -238,9 +254,36 @@ export function Cursor() {
         if (Math.abs(rolled) > 1) along = host === null && Math.abs(y + rolled) < Math.abs(y)
       } else {
         held = now?.of ?? null
+        hidden = held && covers(held)
         along = host === null && !!held && scrolls(held)
       }
       if (box) was = { left: box.left, top: box.top, scroll }
+    }
+
+    /** Between which heights of the screen the box can be seen. */
+    const seen = (shape: Form) => {
+      let from = -Infinity
+      let to = Infinity
+      if (!hidden || !("box" in shape)) return [from, to]
+      for (const list of hidden.lists) {
+        const { top, bottom } = list.getBoundingClientRect()
+        if (shape.box.top < top - 1) from = Math.max(from, top)
+        if (shape.box.bottom > bottom + 1) to = Math.min(to, bottom)
+      }
+      if (hidden.next) to = Math.min(to, hidden.next.getBoundingClientRect().top)
+      return [from, to]
+    }
+
+    /** Puts the sand around a part of the page below the header, and all other sand above everything. */
+    const level = (time: number, top: number, still: boolean) => {
+      const bars = ".header, .chat"
+      const goal = !!held && !host && !held.closest(bars)
+      if (goal || !below) since = time
+      // On its way up it first comes out from under the header, or it would flash there.
+      const out = top >= (document.querySelector(".header")?.getBoundingClientRect().bottom ?? 0)
+      if (goal === below || !(goal || still || out || over?.closest(bars) || time - since > 500)) return
+      below = goal
+      for (const { canvas } of layers) canvas.toggleAttribute("data-below", below)
     }
 
     const loop = (time: number) => {
@@ -257,6 +300,7 @@ export function Cursor() {
       carry(shape)
       const paths = grainPaths()
       const edges = [Infinity, Infinity, -Infinity, -Infinity]
+      const [from, to] = seen(shape)
       let going = 0
       for (let i = 0, k = 0; i < GRAINS; i++, k += 5) {
         const [x, y, near] = wish(shape, i)
@@ -275,6 +319,7 @@ export function Cursor() {
 
         const px = grains[k]
         const py = grains[k + 1]
+        if (py < from || py > to) continue
         paths.add(px, py, grains[k + 4])
         if (px < edges[0]) edges[0] = px
         if (py < edges[1]) edges[1] = py
@@ -283,6 +328,8 @@ export function Cursor() {
       }
       const gone = !mouse.here && strength < 0.01
       if (gone) strength = 0
+      if (edges[0] === Infinity) edges.splice(0, 4, mouse.x, mouse.y, mouse.x, mouse.y)
+      level(time, edges[1], still)
       print(paths, edges, time)
       const asleep = tired && pace < 0.01 && going < 0.5
       frame = asleep || gone ? 0 : requestAnimationFrame(loop)
