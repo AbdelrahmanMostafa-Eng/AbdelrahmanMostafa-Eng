@@ -38,8 +38,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@AbdElRahmanm988",
-    creator: "@AbdElRahmanm988",
     title,
     description: site.description,
     images: [stamped("/images/share.png")],

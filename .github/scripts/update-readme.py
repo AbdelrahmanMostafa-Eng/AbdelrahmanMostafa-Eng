@@ -96,7 +96,8 @@ def profile():
 
 
 def socials():
-    return call(f"users/{OWNER}/social_accounts")
+    """The accounts on my GitHub profile, without X: it is not shown on the website."""
+    return [account for account in call(f"users/{OWNER}/social_accounts") if account["provider"] != "twitter"]
 
 
 def my_last_push(repo):
