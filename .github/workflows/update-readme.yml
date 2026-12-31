@@ -71,6 +71,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          going=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml/runs?per_page=5" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
-          if [ "$going" = 0 ]; then gh workflow run clock.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
+          # Asked again when GitHub answers with an error of its own.
+          for pause in 5 15 30 45 0; do
+            if going=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml/runs?per_page=5" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length'); then
+              [ "$going" = 0 ] || exit 0
+              gh workflow run clock.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            fi
+            sleep "$pause"
+          done
+          exit 1

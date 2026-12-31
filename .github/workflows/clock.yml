@@ -18,7 +18,7 @@ concurrency:
 jobs:
   wait:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     environment:
       name: clock
       deployment: false
@@ -27,11 +27,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          # Without an answer from GitHub it counts as waited: the next run looks again.
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at) || created="1 minute ago"
           waited=$(( $(date +%s) - $(date -d "$created" +%s) ))
           echo "Waited $waited seconds"
           if [ "$waited" -lt 55 ]; then
             echo "::notice::The wait timer of the environment \"clock\" is not set, so the clock stops here."
             exit 0
           fi
-          gh workflow run update-readme.yml --repo "$GITHUB_REPOSITORY" --ref main
+          # GitHub sometimes answers with an error of its own, and one of those would stop the clock.
+          for pause in 5 15 30 45 0; do
+            gh workflow run update-readme.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep "$pause"
+          done
+          exit 1
