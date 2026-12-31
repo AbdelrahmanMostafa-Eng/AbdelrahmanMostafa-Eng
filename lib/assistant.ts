@@ -8,7 +8,7 @@ export type Answer = { text: string; links?: { label: string; href: string }[]; 
 export const faq = [
   {
     q: "Are you open to internships?",
-    a: "Yes. I am open to internships, Formula SAE collaborations and open-source work. I am still in Grade 12, so tell me the dates and the place, or whether it is remote.",
+    a: "Yes. I am open to internships, collaborations and open-source work. I am still in Grade 12, so tell me the dates and the place, or whether it is remote.",
   },
   {
     q: "Are you already at a university?",
@@ -247,13 +247,6 @@ const intents: Intent[] = [
   },
   { patterns: [/secur|cyber|hack/i], answer: () => field("Cybersecurity") },
   { patterns: [/web ?(dev|apps?|sites?)|front-?end/i], answer: () => field("Web development") },
-  {
-    patterns: [/motorsport|formula|\bfsae\b|rac(e|ing)\b|\bcars?\b|vehicle|automotive/i],
-    answer: () => ({
-      text: "I am into motorsport and Formula SAE, and open to working with a team. None of the projects on this page is about cars.",
-      links: [contact],
-    }),
-  },
   { patterns: [/data analysis|charts?\b/i], answer: () => field("Data analysis") },
   {
     patterns: [/learn/i],
