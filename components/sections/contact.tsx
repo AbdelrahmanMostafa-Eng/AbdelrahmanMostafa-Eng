@@ -73,7 +73,7 @@ export function Contact() {
       <div className="g4 fold gap">
         <div className="c2 wide-pad">
           <p className="lead">
-            Internships, Formula SAE, open source, or a question about one of my projects. I read everything.
+            Internships, open source, or a question about one of my projects. I read everything.
           </p>
           <ul className="social para">
             {links.map((link) => (

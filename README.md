@@ -30,7 +30,7 @@
 
 I am a Grade 12 student in a Cognia-accredited American curriculum school. I like building software that analyses and secures real systems.
 
-I build security tools, web apps and developer tools. I am also into motorsport and Formula SAE.
+I build security tools, web apps and developer tools. One checks a command before it runs, one keeps a project's memory encrypted, and one plans crops with NASA data.
 
 **Interests**
 
@@ -44,9 +44,6 @@ I build security tools, web apps and developer tools. I am also into motorsport 
 <kbd>Web development</kbd>
 <kbd>Embedded systems</kbd>
 <kbd>Data analysis</kbd>
-<kbd>Simulation</kbd>
-<kbd>Vehicle dynamics</kbd>
-<kbd>Motorsport technology</kbd>
 </p>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/rocket-dark.svg"><img src="assets/icons/ui/rocket.svg" alt="rocket icon" width="24" align="absmiddle"></picture>&nbsp; Main projects</h2>
