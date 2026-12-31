@@ -1,5 +1,5 @@
 import { ago, lastThing, latestRelease, type Live } from "./live"
-import { achievements, agents, disciplines, goals, learning, moreProjects, site, titleOf, toolkit } from "./site"
+import { achievements, agents, certificates, disciplines, goals, learning, moreProjects, site, titleOf, toolkit } from "./site"
 
 /** `live` marks an answer whose numbers come from GitHub. */
 export type Answer = { text: string; links?: { label: string; href: string }[]; live?: boolean }
@@ -124,6 +124,18 @@ const intents: Intent[] = [
   },
   { patterns: [/field ?shift|\bcrops?\b|\bfarm/i], answer: () => project("fieldshift") },
   { patterns: [/torqon/i], answer: () => project("torqon") },
+  {
+    patterns: [
+      /certif|credential|credly|cisco|hugging ?face|dubai|prompters|galactic/i,
+      /^(?!.*(universit|gothenburg|aalto|bachelor|master)).*\bcourses?\b/i,
+    ],
+    answer: () => ({
+      text: `I have ${certificates.length} certificates. ${certificates
+        .map((item) => `${item.title}, from ${item.by}: ${item.note.charAt(0).toLowerCase()}${item.note.slice(1)}`)
+        .join(" ")}`,
+      links: [{ label: "Certificates", href: "#certificates" }],
+    }),
+  },
   {
     patterns: [/(this|the) (site|website|page|portfolio)/i, /how.*(built|made|updated?|up to date)/i, /source code/i],
     answer: () => ({

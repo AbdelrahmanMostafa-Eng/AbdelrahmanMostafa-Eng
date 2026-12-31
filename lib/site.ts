@@ -285,8 +285,48 @@ export const achievements: {
   },
 ]
 
-/** Shown under the achievements as soon as there is one. `url` is the page that proves it. */
-export const certificates: { title: string; by: string; date: string; url?: string }[] = []
+/**
+ * Shown under the achievements. Only what the certificate itself says: no `date` when there is none on it.
+ * `image` is a picture of it, `check` the page of the issuer that confirms it.
+ */
+export const certificates: {
+  title: string
+  by: string
+  date?: string
+  note: string
+  image: string
+  check?: { label: string; url: string }
+}[] = [
+  {
+    title: "Introduction to Cybersecurity",
+    by: "Cisco Networking Academy",
+    date: "10 December 2026",
+    note: "Course completed.",
+    image: "/images/certificate-cisco.webp",
+    check: { label: "Verify on Credly", url: "https://www.credly.com/badges/f53fec08-b764-4da6-bac3-89f460b2c3e4" },
+  },
+  {
+    title: "One Million Prompters",
+    by: "Dubai Future Foundation",
+    note: "Prompt engineering for AI systems, completed.",
+    image: "/images/certificate-dubai.webp",
+    check: { label: "Verify it", url: "https://omp.dub.ai/certificate/HYqzeEhqoN5S" },
+  },
+  {
+    title: "Fundamentals of Agents",
+    by: "Hugging Face",
+    date: "7 December 2026",
+    note: "Unit 1 of the Agents Course, completed.",
+    image: "/images/certificate-hugging-face.webp",
+  },
+  {
+    title: "Galactic Problem Solver",
+    by: "NASA Space Apps Challenge",
+    date: "14–15 November 2026",
+    note: "For taking part.",
+    image: "/images/certificate-nasa.webp",
+  },
+]
 
 export const pathway: {
   when: string
