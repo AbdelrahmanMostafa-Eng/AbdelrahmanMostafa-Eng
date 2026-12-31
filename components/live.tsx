@@ -142,7 +142,6 @@ export function Year() {
 const known: Record<string, { id: string; name: string }> = {
   linkedin: { id: "linkedin", name: "LinkedIn" },
   instagram: { id: "instagram", name: "Instagram" },
-  twitter: { id: "x", name: "X" },
 }
 
 /** GitHub, and the social accounts listed on my GitHub profile. */
