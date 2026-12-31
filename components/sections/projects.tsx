@@ -104,10 +104,10 @@ export function MoreProjects() {
     <section className="sec bone lines" data-tone="bone" data-nav="#projects">
       <div className="g4 fold">
         <div className="pad">
-          <Label n="03">More projects</Label>
+          <Label n="03">One more project</Label>
         </div>
         <h2 className="h2 c3" data-r>
-          <span className="lit">Farms</span> <span className="acc">and cars</span>
+          <span className="lit">Data</span> <span className="acc">for farmers</span>
         </h2>
       </div>
 

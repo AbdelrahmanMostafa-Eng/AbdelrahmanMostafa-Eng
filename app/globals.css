@@ -1039,10 +1039,10 @@ a:focus-visible > .mark {
   z-index: 1;
 }
 
-/* The names of the four shapes, in the last column, just above the big name. */
+/* The names of the three shapes, in the last column, just above the big name. */
 .shapes {
   display: grid;
-  grid-template-columns: repeat(2, auto);
+  grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   align-self: flex-end;
   width: 25%;
@@ -3175,9 +3175,12 @@ details[open] .plus::after {
   .header .clock {
     visibility: hidden;
   }
+}
 
-  .shapes {
-    grid-template-columns: auto;
+/* The three names stay in one row: without their numbers where the row is short. */
+@media (max-width: 23rem), (min-width: 64rem) and (max-width: 84rem) {
+  .shapes button i {
+    display: none;
   }
 }
 
