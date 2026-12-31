@@ -446,8 +446,8 @@ svg {
   width: fit-content;
 }
 
-/* The sand already fills these two, so the column lines only start them. */
-:is(.hero, .cover).lines::before {
+/* Sand or tall letters already fill these, so the column lines only start them. */
+:is(.hero, .cover, .lost).lines::before {
   --rule: linear-gradient(var(--line) var(--head), transparent calc(var(--head) + 5rem)) no-repeat;
 }
 
@@ -1264,7 +1264,7 @@ a:focus-visible > .mark {
 }
 
 .glance strong {
-  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-size: clamp(min(1.75rem, 7.4vw), 3vw, 3rem);
   line-height: 1;
   margin-bottom: 0.4rem;
 }
@@ -2872,6 +2872,11 @@ details[open] .plus::after {
   position: relative;
 }
 
+/* On a low screen the number gives way, so that the way back is always in sight. */
+.lost .mega {
+  font-size: min(100cqw / var(--w), max(7rem, (100svh - var(--head) - 19rem) / 0.82));
+}
+
 .foot li + li {
   margin-top: 0.45rem;
 }
@@ -3550,6 +3555,21 @@ details[open] .plus::after {
   .loud :is(.link, .social a):active {
     opacity: 0.6;
   }
+
+  /* A finger needs more room than one line of small letters. */
+  .link:not(.break) {
+    position: relative;
+  }
+
+  .link:not(.break)::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.4rem;
+  }
+
+  .link.off::before {
+    inset-block: -0.2rem;
+  }
 }
 
 /* ---------- Calm mode ---------- */
@@ -3583,7 +3603,8 @@ details[open] .plus::after {
 /* Dark ink on white, everything shown, and nothing that floats over the text. */
 /* A forced background behind the tall letters would cover what is above them. */
 @media (forced-colors: active) {
-  .mega {
+  .mega,
+  .name .mega {
     forced-color-adjust: none;
     background: none;
     color: CanvasText;

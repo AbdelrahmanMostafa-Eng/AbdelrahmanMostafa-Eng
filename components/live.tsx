@@ -136,7 +136,7 @@ export function LastActive() {
 
 /** From the data, so the page in the source and the page in the browser agree on New Year's Eve. */
 export function Year() {
-  return new Date(useLive().generatedAt).getUTCFullYear()
+  return new Date(useLive().generatedAt).toLocaleDateString("en-GB", { year: "numeric", timeZone: site.timezone })
 }
 
 const known: Record<string, { id: string; name: string }> = {

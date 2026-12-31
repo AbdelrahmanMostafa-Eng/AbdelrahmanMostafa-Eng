@@ -1,5 +1,5 @@
 import { ago, lastThing, latestRelease, type Live } from "./live"
-import { achievements, agents, certificates, disciplines, goals, learning, moreProjects, site, titleOf, toolkit } from "./site"
+import { achievements, agents, certificates, disciplines, goals, learning, mainProjects, moreProjects, site, titleOf, toolkit } from "./site"
 
 /** `live` marks an answer whose numbers come from GitHub. */
 export type Answer = { text: string; links?: { label: string; href: string }[]; live?: boolean }
@@ -99,6 +99,13 @@ const intents: Intent[] = [
     answer: () => ({ text: "Hello! Ask me about my projects, my results, my plans or how to reach me." }),
   },
   {
+    patterns: [/install|download (it|phara|diar)/i],
+    answer: () => ({
+      text: `${list(mainProjects.map((item) => item.title))} run on Linux, macOS and Windows. The install steps are in the README of each one.`,
+      links: mainProjects.map((item) => ({ label: `Install ${item.title}`, href: item.install })),
+    }),
+  },
+  {
     patterns: [/phara?oh?s?|pharoah/i],
     answer: (live) => ({
       text: `Pharaohs is a risk check for AI coding agents. It rates a command before it runs, then lets it through, asks you first or refuses. The latest release is ${latestRelease(live, "pharaohs")?.tag ?? "on GitHub"}.`,
@@ -124,6 +131,13 @@ const intents: Intent[] = [
   },
   { patterns: [/field ?shift|\bcrops?\b|\bfarm/i], answer: () => project("fieldshift") },
   {
+    patterns: [/nasa|space apps|hackathon/i],
+    answer: () => ({
+      text: "I took part in the NASA Space Apps Challenge 2026 and built FieldShift for it, a decision aid for farmers that uses NASA data.",
+      links: [...project("fieldshift").links, { label: "Certificate", href: "#certificates" }],
+    }),
+  },
+  {
     patterns: [
       /certif|credential|credly|cisco|hugging ?face|dubai|prompters|galactic/i,
       /^(?!.*(universit|gothenburg|aalto|bachelor|master)).*\bcourses?\b/i,
@@ -143,7 +157,7 @@ const intents: Intent[] = [
     }),
   },
   {
-    patterns: [/latest|recent|newest|last (push|commit|update)|release/i],
+    patterns: [/latest|recent|newest|last (push|commit|update|activity|active|seen)|release/i],
     answer: (live) => {
       const last = lastThing(live)
       const release = live.releases[0]
@@ -198,7 +212,7 @@ const intents: Intent[] = [
   },
   {
     patterns: [
-      /gothenburg|sweden|aalto|finland|universit|bachelor|master|pathway|roadmap|\bplans?\b|future|after (high )?school|admitted/i,
+      /gothenburg|sweden|aalto|finland|universit|bachelor|master|pathway|roadmap|\bplans?\b|future|after (high )?school|admitted|\bappl(y|ying|ied)\b/i,
     ],
     answer: () => ({
       text: "First, the BSc in Computer Science and AI at the University of Gothenburg, applying for 2027. After that, the MSc in Computer Science at Aalto University, with a focus on Secure Systems. I have not been admitted to either yet.",
@@ -231,7 +245,7 @@ const intents: Intent[] = [
     }),
   },
   {
-    patterns: [/achiev|award|nasa|hackathon/i],
+    patterns: [/achiev|award/i],
     answer: () => ({
       text: `${achievements.flatMap((group) => group.items.map((item) => item.title)).join(". ")}.`,
       links: [{ label: "Achievements", href: "#achievements" }],
@@ -268,8 +282,23 @@ const intents: Intent[] = [
     }),
   },
   {
+    patterns: [/linked ?in|instagram|git ?hub|socials?\b|follow/i],
+    answer: ({ socials }) => {
+      const names: Record<string, string> = { linkedin: "LinkedIn", instagram: "Instagram" }
+      const links = [
+        { label: "GitHub", href: site.githubUrl },
+        ...socials.flatMap(({ provider, url }) => (names[provider] ? [{ label: names[provider], href: url }] : [])),
+      ]
+      return { text: `You can find me on ${list(links.map((link) => link.label))}.`, links }
+    },
+  },
+  {
     patterns: [/thank|thx|cheers/i],
     answer: () => ({ text: "You're welcome.", links: [contact] }),
+  },
+  {
+    patterns: [/^(bye|goodbye|see you|good night)\b/i],
+    answer: () => ({ text: "Goodbye, and thanks for the visit.", links: [contact] }),
   },
 ]
 
