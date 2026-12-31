@@ -37,11 +37,11 @@
 
 <table>
 <tr>
-<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 6 goals done" width="1000" height="10"></picture><br><sub>2 of 6 done</sub></td>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/goals-bar-dark.svg"><img src="assets/icons/ui/goals-bar.svg" alt="2 of 5 goals done" width="1000" height="10"></picture><br><sub>2 of 5 done</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Keep a 4.0 GPA<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/check-circle-fill-dark.svg"><img src="assets/icons/ui/check-circle-fill.svg" alt="Done" width="18" align="absmiddle"></picture>&nbsp; Build FieldShift for NASA Space Apps 2026<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Complete high school</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Build Torqon, my automotive AI platform<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Apply to the University of Gothenburg<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ui/circle-dark.svg"><img src="assets/icons/ui/circle.svg" alt="To do" width="18" align="absmiddle"></picture>&nbsp; Enter more coding and AI competitions</td>
 </tr>
 </table>
 
@@ -57,10 +57,6 @@ I plan to keep building projects across AI, security, software and engineering.
 <tr>
 <td width="30%"><strong>Data</strong></td>
 <td width="70%"><img src="assets/icons/projects/fieldshift.svg" alt="FieldShift icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/fieldshift">FieldShift</a>, a decision aid for farmers, built for the NASA Space Apps Challenge 2026</td>
-</tr>
-<tr>
-<td width="30%"><strong>Cars</strong></td>
-<td width="70%"><img src="assets/icons/projects/torqon.svg" alt="Torqon icon" width="22" align="absmiddle">&nbsp; <a href="https://github.com/AbdelrahmanMostafa-Eng/torqon">Torqon</a>, an automotive AI platform, in development</td>
 </tr>
 </table>
 

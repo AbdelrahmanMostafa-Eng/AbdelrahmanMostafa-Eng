@@ -100,6 +100,9 @@ export function Hero() {
       </section>
       <nav className="strip bone" aria-label="Projects at a glance" data-tone="bone">
         <ul className="g4 half">
+          <li className="mono mut" aria-hidden="true">
+            Projects
+          </li>
           {strip.map((item) => (
             <li key={item.name}>
               <a href={item.href}>

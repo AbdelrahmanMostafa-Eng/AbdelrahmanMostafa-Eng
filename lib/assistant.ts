@@ -123,7 +123,6 @@ const intents: Intent[] = [
     }),
   },
   { patterns: [/field ?shift|\bcrops?\b|\bfarm/i], answer: () => project("fieldshift") },
-  { patterns: [/torqon/i], answer: () => project("torqon") },
   {
     patterns: [
       /certif|credential|credly|cisco|hugging ?face|dubai|prompters|galactic/i,
@@ -241,7 +240,7 @@ const intents: Intent[] = [
   {
     patterns: [/projects?|repos?|portfolio|what.*(build|made?|working on)/i],
     answer: ({ profile }) => ({
-      text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift, a crop planner on NASA data, and I am working on Torqon. In total I have ${profile.publicRepos} public repositories.`,
+      text: `My main projects are Pharaohs, a risk check for AI coding agents, and Diarist, their encrypted memory. I also built FieldShift, a crop planner on NASA data. In total I have ${profile.publicRepos} public repositories.`,
       live: true,
       links: [projects, { label: "GitHub", href: site.githubUrl }],
     }),
@@ -251,8 +250,8 @@ const intents: Intent[] = [
   {
     patterns: [/motorsport|formula|\bfsae\b|rac(e|ing)\b|\bcars?\b|vehicle|automotive/i],
     answer: () => ({
-      text: "I am into motorsport and Formula SAE. My project for cars is Torqon, an automotive AI platform. It is in development, with no public code yet.",
-      links: [{ label: "More about it", href: "#torqon" }],
+      text: "I am into motorsport and Formula SAE, and open to working with a team. None of the projects on this page is about cars.",
+      links: [contact],
     }),
   },
   { patterns: [/data analysis|charts?\b/i], answer: () => field("Data analysis") },

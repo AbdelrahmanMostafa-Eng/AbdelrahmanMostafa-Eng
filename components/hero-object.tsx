@@ -6,9 +6,9 @@ import { shapes as solid } from "@/lib/shapes"
 
 // The object of the opening: sand that turns from one project into the next by itself.
 
-const shapes = ["Pharaohs", "Diarist", "FieldShift", "Torqon"]
+const shapes = ["Pharaohs", "Diarist", "FieldShift"]
 /** How far each shape is turned away from the reader. */
-const TURN = [0.66, 0.28, 0.5, -0.62]
+const TURN = [0.66, 0.28, 0.5]
 const HOLD = 6500
 const MORPH = 1400
 const ARRIVE = 1900
@@ -26,7 +26,7 @@ export function HeroObject() {
     if (!box || !canvas) return
     const small = matchMedia("(max-width: 64rem)").matches
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-    const forms = [solid.pyramid(), solid.book(), solid.globe(), solid.wheel()]
+    const forms = [solid.pyramid(), solid.book(), solid.globe()]
     const sand = createSand(canvas, forms, small ? 24000 : 60000, 0.05)
     if (!sand) return
 

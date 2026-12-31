@@ -169,13 +169,6 @@ export const moreProjects = [
     site: "https://fieldshift-theta.vercel.app",
     shot: "/shots/fieldshift.webp",
   },
-  {
-    repo: "torqon",
-    title: "Torqon",
-    line: "An automotive AI platform",
-    body: "In development, with no public code yet.",
-    stack: ["In development"],
-  },
 ]
 
 const titles: Record<string, string> = {
@@ -366,6 +359,5 @@ export const goals = [
   { text: "Build FieldShift for NASA Space Apps 2026", done: true },
   { text: "Complete high school", done: false },
   { text: "Apply to the University of Gothenburg", done: false },
-  { text: "Build Torqon, my automotive AI platform", done: false },
   { text: "Enter more coding and AI competitions", done: false },
 ]
