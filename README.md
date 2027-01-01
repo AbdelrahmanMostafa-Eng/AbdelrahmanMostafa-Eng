@@ -101,16 +101,16 @@ I build security tools, web apps and developer tools. One checks a command befor
 <table>
 <!-- live:activity -->
 <tr>
-<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar" alt="Contribution calendar: 747 contributions in the last year" width="1000"></picture></td>
+<td colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=calendar" alt="Contribution calendar: 748 contributions in the last year" width="1000"></picture></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total" alt="747" height="20" align="absmiddle"></picture></strong><br><sub>contributions in the last year</sub></td>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active" alt="50" height="20" align="absmiddle"></picture></strong><br><sub>active days</sub></td>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak" alt="20" height="20" align="absmiddle"></picture></strong><br><sub>days in the current streak</sub></td>
-<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest" alt="20" height="20" align="absmiddle"></picture></strong><br><sub>days in the longest streak</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=total" alt="748" height="20" align="absmiddle"></picture></strong><br><sub>contributions in the last year</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=active" alt="51" height="20" align="absmiddle"></picture></strong><br><sub>active days</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=streak" alt="21" height="20" align="absmiddle"></picture></strong><br><sub>days in the current streak</sub></td>
+<td align="center" width="25%"><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest&amp;theme=dark"><img src="https://abdelrahmanmostafa-eng.vercel.app/api/picture/?of=longest" alt="21" height="20" align="absmiddle"></picture></strong><br><sub>days in the longest streak</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><strong>390</strong><br><sub>commits</sub></td>
+<td align="center" width="25%"><strong>391</strong><br><sub>commits</sub></td>
 <td align="center" width="25%"><strong>137</strong><br><sub>pull requests opened</sub></td>
 <td align="center" width="25%"><strong>93</strong><br><sub>issues opened</sub></td>
 <td align="center" width="25%"><strong>22</strong><br><sub>pull request reviews</sub></td>
